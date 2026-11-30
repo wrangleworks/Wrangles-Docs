@@ -12,7 +12,7 @@ import json
 from pathlib import Path
 import subprocess
 import sys
-from schema_functions import generated_docstrings
+from schema_functions import generated_docstrings, imported_modules, source_symbol
 
 
 class Extractor:
@@ -99,40 +99,53 @@ class Extractor:
                 continue
             tree = ast.parse(path.read_text())
             generated = generated_docstrings(tree, self.root)
-            for node in tree.body:
-                if isinstance(node, ast.FunctionDef) and not node.name.startswith('_'):
-                    key = node.name if path.stem in ('main', 'pandas') else path.stem + '.' + node.name
-                    if key == 'Try':
-                        key = 'try'
-                    args = node.args
-                    positional = args.posonlyargs + args.args
-                    defaults = [None] * (len(positional) - len(args.defaults)) + args.defaults
-                    parameters = []
-                    for arg, default in zip(positional + args.kwonlyargs, defaults + args.kw_defaults):
-                        parameter = {'name': arg.arg, 'required': default is None,
-                                     'kind': 'positional_only' if arg in args.posonlyargs else
-                                     'keyword_only' if arg in args.kwonlyargs else 'positional_or_keyword'}
-                        if arg.annotation:
-                            parameter['annotation'] = ast.unparse(arg.annotation)
-                        if default is not None:
-                            try:
-                                parameter['default'] = ast.literal_eval(default)
-                            except ValueError:
-                                # Preserve a non-JSON sentinel explicitly, never claim it is null.
-                                parameter['default_expression'] = ast.unparse(default)
-                        parameters.append(parameter)
-                    wrangles[key] = {'docstring': ast.get_docstring(node), 'signature': '(' + ast.unparse(args) + ')',
-                                     'python_symbol': 'wrangles.recipe_wrangles.' + path.stem + '.' + node.name,
-                                     'parameters': parameters,
-                                     'variadic': {'positional': args.vararg.arg if args.vararg else None,
-                                                  'keyword': args.kwarg.arg if args.kwarg else None},
-                                     'source_file': str(path.relative_to(self.root))}
-                    if node.name in generated:
-                        result = generated[node.name]
-                        if 'schema' in result:
-                            wrangles[key]['generated_schema'] = result['schema']
-                        else:
-                            wrangles[key]['schema_extraction_error'] = result['error']
+            imports = imported_modules(tree)
+            functions = [(node.name, node) for node in tree.body
+                         if isinstance(node, ast.FunctionDef) and not node.name.startswith('_')]
+            for assignment in tree.body:
+                if not (isinstance(assignment, ast.Assign) and len(assignment.targets) == 1
+                        and isinstance(assignment.targets[0], ast.Name)
+                        and assignment.targets[0].id in generated
+                        and isinstance(assignment.value, ast.Attribute)
+                        and isinstance(assignment.value.value, ast.Name)
+                        and assignment.value.value.id in imports):
+                    continue
+                function = source_symbol(self.root, imports[assignment.value.value.id], assignment.value.attr)
+                if isinstance(function, ast.FunctionDef):
+                    functions.append((assignment.targets[0].id, function))
+            for name, node in functions:
+                key = name if path.stem in ('main', 'pandas') else path.stem + '.' + name
+                if key == 'Try':
+                    key = 'try'
+                args = node.args
+                positional = args.posonlyargs + args.args
+                defaults = [None] * (len(positional) - len(args.defaults)) + args.defaults
+                parameters = []
+                for arg, default in zip(positional + args.kwonlyargs, defaults + args.kw_defaults):
+                    parameter = {'name': arg.arg, 'required': default is None,
+                                 'kind': 'positional_only' if arg in args.posonlyargs else
+                                 'keyword_only' if arg in args.kwonlyargs else 'positional_or_keyword'}
+                    if arg.annotation:
+                        parameter['annotation'] = ast.unparse(arg.annotation)
+                    if default is not None:
+                        try:
+                            parameter['default'] = ast.literal_eval(default)
+                        except ValueError:
+                            # Preserve a non-JSON sentinel explicitly, never claim it is null.
+                            parameter['default_expression'] = ast.unparse(default)
+                    parameters.append(parameter)
+                wrangles[key] = {'docstring': ast.get_docstring(node), 'signature': '(' + ast.unparse(args) + ')',
+                                 'python_symbol': 'wrangles.recipe_wrangles.' + path.stem + '.' + name,
+                                 'parameters': parameters,
+                                 'variadic': {'positional': args.vararg.arg if args.vararg else None,
+                                              'keyword': args.kwarg.arg if args.kwarg else None},
+                                 'source_file': str(path.relative_to(self.root))}
+                if name in generated:
+                    result = generated[name]
+                    if 'schema' in result:
+                        wrangles[key]['generated_schema'] = result['schema']
+                    else:
+                        wrangles[key]['schema_extraction_error'] = result['error']
         # Imported recipe aliases are public callable names too. Preserve each
         # name and its shared schema without importing/executing upstream code.
         def recipe_key(module, name):
