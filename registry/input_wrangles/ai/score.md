@@ -303,6 +303,9 @@ sources:
     resource: >-
       https://github.com/wrangleworks/WranglesPY/blob/bd5f88fba479ec406b409cb2880689c54e72b298/wrangles/recipe_wrangles/ai.py
     title: WranglesPY schema
+  - id: example-runtime
+    resource: https://github.com/wrangleworks/WranglesPY/blob/6d5a67eeae557c4db9703b32056543ae8fb0a8d8/docs/ai_answers.md
+    title: WranglesPY AI decision guide and examples
 configuration_schema:
   type: object
   additionalProperties: false
@@ -514,3 +517,49 @@ Define named questions with `instructions` and an ordered list of `criteria`. Th
 Column references in instructions can use `{{ column_name }}`. Use `for_each` when a question should evaluate candidates stored in a list or dictionary column.
 
 Guidance adapted from the [original AI Wrangles documentation](https://wrangles.io/en/python/recipes/wrangles/ai). Parameter tables and nested validation rules are generated from the pinned WranglesPY schema, not maintained separately here.
+
+## Examples
+
+### Score the severity of a support issue
+
+Set `TYPESAFE_API_KEY` in the recipe execution environment. Criteria positions start at zero. This illustrative score is `0 × 0.0 + 1 × 0.6 + 2 × 0.4 = 1.4`; it can fall between levels. The probability dictionary uses the exact criterion descriptions as keys. The input column remains in the result.
+
+AI scores, confidence, and probabilities can vary.
+
+```yaml
+wrangles:
+  - ai.score:
+      input: Message
+      api_key: ${TYPESAFE_API_KEY}
+      questions:
+        bug_severity:
+          instructions: How much does this issue prevent users from completing their work?
+          criteria:
+            - Appearance issue; work is unaffected.
+            - A feature fails; another method remains available.
+            - Work cannot continue using any available method.
+```
+
+<div className="ww-sample-grid">
+
+<div className="ww-sample-panel">
+
+##### Input Sample
+
+| Message |
+| --- |
+| Export crashes in Safari but works in Chrome. Some users cannot switch browsers. |
+
+</div>
+
+<div className="ww-sample-panel">
+
+##### Output Sample
+
+| bug_severity | bug_severity_confidence | bug_severity_probabilities |
+| --- | --- | --- |
+| 1.4 | 0.4 | `{"Appearance issue; work is unaffected.": 0.0, "A feature fails; another method remains available.": 0.6, "Work cannot continue using any available method.": 0.4}` |
+
+</div>
+
+</div>

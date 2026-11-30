@@ -385,12 +385,17 @@
     }
   ],
   "examples": [],
-  "guidance": "Apply instructions or a local Skill to the complete supplied dataframe using the optional local Copilot SDK and OpenAI BYOK.\n\nUsage guidance and examples have not yet been reviewed.",
+  "guidance": "Apply instructions or a local Skill to the complete supplied dataframe using the optional local Copilot SDK and OpenAI BYOK.\n\nSelect the columns with `input` and declare each destination column and its type in `output`. The agent receives the complete supplied dataframe, so it can compare and count values across rows. Original columns and row order are preserved.\n\nRunning this example requires the optional `wrangles[agent]` runtime and an `OPENAI_API_KEY` in the recipe execution environment. A hosted runner must have those dependencies and credentials configured before it can run this example.\n\n## Examples\n\n### Normalize product names and count matching rows\n\nThe output below illustrates the requested transformation. The agent uses dataframe tools for capitalization and counting; completing the live recipe requires the configured AI runtime.\n\n```yaml\nwrangles:\n  - ai.agent:\n      input: Description\n      output:\n        Name:\n          type: string\n          description: Product description in title case.\n        Count:\n          type: integer\n          description: Number of rows with the same normalized Name.\n      instructions: Title-case Description into Name. Count matching normalized names across\n        all supplied rows into Count.\n      api_key: ${OPENAI_API_KEY}\n```\n\n<div className=\"ww-sample-grid\">\n\n<div className=\"ww-sample-panel\">\n\n##### Input Sample\n\n| Description |\n| --- |\n| PUMP seal |\n| valve kit |\n| pump SEAL |\n\n</div>\n\n<div className=\"ww-sample-panel\">\n\n##### Output Sample\n\n| Name | Count |\n| --- | --- |\n| Pump Seal | 2 |\n| Valve Kit | 1 |\n| Pump Seal | 2 |\n\n</div>\n\n</div>",
   "sources": [
     {
       "id": "schema",
       "resource": "https://github.com/wrangleworks/WranglesPY/blob/6d5a67eeae557c4db9703b32056543ae8fb0a8d8/wrangles/recipe_wrangles/ai.py",
       "title": "WranglesPY schema"
+    },
+    {
+      "id": "example-runtime",
+      "resource": "https://github.com/wrangleworks/WranglesPY/blob/6d5a67eeae557c4db9703b32056543ae8fb0a8d8/tests/recipes/wrangles/test_ai_runtime.py",
+      "title": "WranglesPY dataframe agent acceptance examples"
     }
   ]
 }

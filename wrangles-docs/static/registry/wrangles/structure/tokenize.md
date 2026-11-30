@@ -80,6 +80,9 @@ sources:
     resource: >-
       https://github.com/wrangleworks/WranglesPY/blob/bb47671ab023b3d3eb76fc42f07da4aaed056e2e/wrangles/recipe_wrangles/structure.py
     title: WranglesPY schema
+  - id: example-runtime
+    resource: https://github.com/wrangleworks/WranglesPY/blob/6d5a67eeae557c4db9703b32056543ae8fb0a8d8/wrangles/recipe_wrangles/split.py
+    title: WranglesPY tokenization implementation
 configuration_schema:
   type: object
   catalog_id: '66'
@@ -130,4 +133,44 @@ schema_adjustments: []
 
 Split text into tokens. A variety of methods are available. The default method is to split on spaces.
 
-Usage guidance and examples have not yet been reviewed.
+Use `method: space` to split each cell into a list of words. Give a separate `output` column to keep the original text. Each input column requires one corresponding output column.
+
+## Examples
+
+### Split product descriptions into word lists
+
+Each `Tokens` cell contains a list. The original `Description` column remains in the result.
+
+```yaml
+wrangles:
+  - structure.tokenize:
+      input: Description
+      output: Tokens
+      method: space
+```
+
+<div className="ww-sample-grid">
+
+<div className="ww-sample-panel">
+
+##### Input Sample
+
+| Description |
+| --- |
+| red steel bolt |
+| blue plastic cap |
+
+</div>
+
+<div className="ww-sample-panel">
+
+##### Output Sample
+
+| Tokens |
+| --- |
+| `["red", "steel", "bolt"]` |
+| `["blue", "plastic", "cap"]` |
+
+</div>
+
+</div>

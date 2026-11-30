@@ -14,7 +14,41 @@ import CopyableCode from '@site/src/components/CopyableCode';
 
 Apply instructions or a local Skill to the complete supplied dataframe using the optional local Copilot SDK and OpenAI BYOK.
 
-Usage guidance and examples have not yet been reviewed.
+Apply a named local Skill using the same typed `output` format as `ai.agent`. `skill` selects the local Skill name. `model` selects the inference model. The recipe runs across the complete supplied dataframe and preserves the original columns and row order.
+
+Running this example requires the optional `wrangles[agent]` runtime and an `OPENAI_API_KEY` in the recipe execution environment. The Skill files must also be available on the computer or server that executes the recipe.
+
+Create this folder in the directory from which you run the recipe:
+
+```text
+product-skills/
+  plugin.json
+  skills/
+    normalize-products/
+      SKILL.md
+```
+
+Save the following as `product-skills/plugin.json`:
+
+```json
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "product-cleanup"
+}
+```
+
+Save the following as `product-skills/skills/normalize-products/SKILL.md`:
+
+```markdown
+---
+name: normalize-products
+description: Normalize product names and count matching rows.
+---
+
+Title-case Description into Name. Count matching normalized names across all supplied rows into Count.
+```
+
+Set `skill_package` to the folder containing `plugin.json`. Relative paths are resolved from the recipe process's working directory. You can also set `WRANGLES_AGENT_PLUGIN` to that folder and omit `skill_package`.
 
 <details className="ww-field-disclosure">
 
@@ -132,7 +166,51 @@ the [complete recipe schema](/schemas/recipes/registry/schema.json).
 
 </details>
 
+## Examples
 
+### Apply a reusable product cleanup Skill
+
+The output below illustrates the transformation defined by the local Skill. A hosted runner needs the same Skill folder at its configured path, along with the optional runtime and AI credentials.
+
+```yaml
+wrangles:
+  - ai.skill:
+      input: Description
+      output:
+        Name:
+          type: string
+          description: Product description in title case.
+        Count:
+          type: integer
+          description: Number of rows with the same normalized Name.
+      skill: normalize-products
+      skill_package: ./product-skills
+      api_key: ${OPENAI_API_KEY}
+```
+
+<div className="ww-sample-grid">
+
+<div className="ww-sample-panel ww-sample-panel--input" data-sample-role="input">
+
+| Description |
+| --- |
+| PUMP seal |
+| valve kit |
+| pump SEAL |
+
+</div>
+
+<div className="ww-sample-panel ww-sample-panel--output" data-sample-role="output">
+
+| Name | Count |
+| --- | --- |
+| Pump Seal | 2 |
+| Valve Kit | 1 |
+| Pump Seal | 2 |
+
+</div>
+
+</div>
 
 <details className="ww-field-disclosure">
 
@@ -200,5 +278,6 @@ a schema may require an argument even when Python provides a default.
 **Sources**
 
 - [WranglesPY schema](https://github.com/wrangleworks/WranglesPY/blob/6d5a67eeae557c4db9703b32056543ae8fb0a8d8/wrangles/recipe_wrangles/ai.py)
+- [WranglesPY local Skill package and acceptance examples](https://github.com/wrangleworks/WranglesPY/blob/6d5a67eeae557c4db9703b32056543ae8fb0a8d8/tests/recipes/wrangles/test_ai_runtime.py)
 
 </details>

@@ -21,7 +21,9 @@ AI wrangles, with recipe examples, parameters, and behavior.
 
 Apply instructions or a local Skill to the complete supplied dataframe using the optional local Copilot SDK and OpenAI BYOK.
 
-Usage guidance and examples have not yet been reviewed.
+Select the columns with `input` and declare each destination column and its type in `output`. The agent receives the complete supplied dataframe, so it can compare and count values across rows. Original columns and row order are preserved.
+
+Running this example requires the optional `wrangles[agent]` runtime and an `OPENAI_API_KEY` in the recipe execution environment. A hosted runner must have those dependencies and credentials configured before it can run this example.
 
 <details className="ww-field-disclosure">
 
@@ -187,7 +189,51 @@ the [complete recipe schema](/schemas/recipes/registry/schema.json).
 
 </details>
 
+### Examples
 
+### Normalize product names and count matching rows
+
+The output below illustrates the requested transformation. The agent uses dataframe tools for capitalization and counting; completing the live recipe requires the configured AI runtime.
+
+```yaml
+wrangles:
+  - ai.agent:
+      input: Description
+      output:
+        Name:
+          type: string
+          description: Product description in title case.
+        Count:
+          type: integer
+          description: Number of rows with the same normalized Name.
+      instructions: Title-case Description into Name. Count matching normalized names across
+        all supplied rows into Count.
+      api_key: ${OPENAI_API_KEY}
+```
+
+<div className="ww-sample-grid">
+
+<div className="ww-sample-panel ww-sample-panel--input" data-sample-role="input">
+
+| Description |
+| --- |
+| PUMP seal |
+| valve kit |
+| pump SEAL |
+
+</div>
+
+<div className="ww-sample-panel ww-sample-panel--output" data-sample-role="output">
+
+| Name | Count |
+| --- | --- |
+| Pump Seal | 2 |
+| Valve Kit | 1 |
+| Pump Seal | 2 |
+
+</div>
+
+</div>
 
 <details className="ww-field-disclosure">
 
@@ -256,6 +302,7 @@ a schema may require an argument even when Python provides a default.
 **Sources**
 
 - [WranglesPY schema](https://github.com/wrangleworks/WranglesPY/blob/6d5a67eeae557c4db9703b32056543ae8fb0a8d8/wrangles/recipe_wrangles/ai.py)
+- [WranglesPY dataframe agent acceptance examples](https://github.com/wrangleworks/WranglesPY/blob/6d5a67eeae557c4db9703b32056543ae8fb0a8d8/tests/recipes/wrangles/test_ai_runtime.py)
 
 </details>
 
@@ -269,6 +316,8 @@ Answers any combination of `choose`, `score`, and `true_false` questions about t
 Combine `choose`, `score`, and `true_false` questions in one wrangle. Each question must declare its `type`; its other rules follow that question type. Named questions for the same row share one provider request.
 
 Guidance adapted from the [original AI Wrangles documentation](https://wrangles.io/en/python/recipes/wrangles/ai). Parameter tables and nested validation rules are generated from the pinned WranglesPY schema, not maintained separately here.
+
+Use `ai.decisions` for new recipes. `ai.answers` is its legacy compatibility name and accepts the same questions and output definitions.
 
 <details className="ww-field-disclosure">
 
@@ -814,7 +863,54 @@ the [complete recipe schema](/schemas/recipes/registry/schema.json).
 
 </details>
 
+### Examples
 
+### Run a mixed question recipe with the legacy name
+
+Set `TYPESAFE_API_KEY` in the recipe execution environment. Declare `type` inside every question and quote the `"true"` and `"false"` criterion keys. `is_repeat_contact` contains a probability from 0 to 1. The input column remains in the result.
+
+The output below is illustrative. AI answers, confidence, and probabilities can vary.
+
+```yaml
+wrangles:
+  - ai.answers:
+      input: Message
+      api_key: ${TYPESAFE_API_KEY}
+      questions:
+        issue_type:
+          type: choose
+          instructions: Which kind of issue is being reported?
+          criteria:
+            Bug: A feature behaves incorrectly or fails.
+            Account: Sign-in, access, or account administration.
+            Other: A request outside those categories.
+        is_repeat_contact:
+          type: true_false
+          instructions: Has the customer contacted support about this before?
+          criteria:
+            'true': Mentions an earlier attempt to contact support.
+            'false': Gives no indication of an earlier contact.
+```
+
+<div className="ww-sample-grid">
+
+<div className="ww-sample-panel ww-sample-panel--input" data-sample-role="input">
+
+| Message |
+| --- |
+| Export crashes in Safari. I have reported this twice already. |
+
+</div>
+
+<div className="ww-sample-panel ww-sample-panel--output" data-sample-role="output">
+
+| issue_type | issue_type_confidence | issue_type_probabilities | is_repeat_contact | is_repeat_contact_true_criteria |
+| --- | --- | --- | --- | --- |
+| Bug | 1.0 | `{"Bug": 1.0, "Account": 0.0, "Other": 0.0}` | 0.97 | Mentions an earlier attempt to contact support. |
+
+</div>
+
+</div>
 
 <details className="ww-field-disclosure">
 
@@ -887,6 +983,7 @@ a schema may require an argument even when Python provides a default.
 
 - [AI Wrangles — original documentation](https://wrangles.io/en/python/recipes/wrangles/ai)
 - [WranglesPY schema](https://github.com/wrangleworks/WranglesPY/blob/bd5f88fba479ec406b409cb2880689c54e72b298/wrangles/recipe_wrangles/ai.py)
+- [WranglesPY AI decision guide and compatibility examples](https://github.com/wrangleworks/WranglesPY/blob/6d5a67eeae557c4db9703b32056543ae8fb0a8d8/docs/ai_answers.md)
 
 </details>
 
@@ -1163,7 +1260,47 @@ the [complete recipe schema](/schemas/recipes/registry/schema.json).
 
 </details>
 
+### Examples
 
+### Route a support message
+
+Set `TYPESAFE_API_KEY` in the recipe execution environment. The question label creates the three output column names. The input column remains in the result.
+
+The output below is illustrative. AI choices, confidence, and probabilities can vary.
+
+```yaml
+wrangles:
+  - ai.choose:
+      input: Message
+      api_key: ${TYPESAFE_API_KEY}
+      questions:
+        department:
+          instructions: Which department should handle this message?
+          criteria:
+            Billing: Charges, invoices, and refunds for payment errors.
+            Delivery: Parcel tracking and delivery problems.
+            Returns: Returning or exchanging a product.
+```
+
+<div className="ww-sample-grid">
+
+<div className="ww-sample-panel ww-sample-panel--input" data-sample-role="input">
+
+| Message |
+| --- |
+| The invoice lists two charges for one order. Please refund the extra charge. |
+
+</div>
+
+<div className="ww-sample-panel ww-sample-panel--output" data-sample-role="output">
+
+| department | department_confidence | department_probabilities |
+| --- | --- | --- |
+| Billing | 1.0 | `{"Billing": 1.0, "Delivery": 0.0, "Returns": 0.0}` |
+
+</div>
+
+</div>
 
 <details className="ww-field-disclosure">
 
@@ -1236,6 +1373,7 @@ a schema may require an argument even when Python provides a default.
 
 - [AI Wrangles — original documentation](https://wrangles.io/en/python/recipes/wrangles/ai)
 - [WranglesPY schema](https://github.com/wrangleworks/WranglesPY/blob/bd5f88fba479ec406b409cb2880689c54e72b298/wrangles/recipe_wrangles/ai.py)
+- [WranglesPY AI decision guide and examples](https://github.com/wrangleworks/WranglesPY/blob/6d5a67eeae557c4db9703b32056543ae8fb0a8d8/docs/ai_answers.md)
 
 </details>
 
@@ -1246,7 +1384,7 @@ a schema may require an argument even when Python provides a default.
 
 Answers any combination of `choose`, `score`, and `true_false` questions about the input with structured results. Accepts multiple named questions in one provider request per row. Question labels determine default output names. Configuration and cache identity retain the existing `ai.answers` role.
 
-Usage guidance and examples have not yet been reviewed.
+Combine named questions with `type: choose`, `type: score`, or `type: true_false`. Each question follows the output rules of its type. Questions for one row share a provider request.
 
 <details className="ww-field-disclosure">
 
@@ -1792,7 +1930,54 @@ the [complete recipe schema](/schemas/recipes/registry/schema.json).
 
 </details>
 
+### Examples
 
+### Classify an issue and identify repeat contact
+
+Set `TYPESAFE_API_KEY` in the recipe execution environment. Declare `type` inside every question and quote the `"true"` and `"false"` criterion keys. `is_repeat_contact` contains a probability from 0 to 1. The input column remains in the result.
+
+The output below is illustrative. AI answers, confidence, and probabilities can vary.
+
+```yaml
+wrangles:
+  - ai.decisions:
+      input: Message
+      api_key: ${TYPESAFE_API_KEY}
+      questions:
+        issue_type:
+          type: choose
+          instructions: Which kind of issue is being reported?
+          criteria:
+            Bug: A feature behaves incorrectly or fails.
+            Account: Sign-in, access, or account administration.
+            Other: A request outside those categories.
+        is_repeat_contact:
+          type: true_false
+          instructions: Has the customer contacted support about this before?
+          criteria:
+            'true': Mentions an earlier attempt to contact support.
+            'false': Gives no indication of an earlier contact.
+```
+
+<div className="ww-sample-grid">
+
+<div className="ww-sample-panel ww-sample-panel--input" data-sample-role="input">
+
+| Message |
+| --- |
+| Export crashes in Safari. I have reported this twice already. |
+
+</div>
+
+<div className="ww-sample-panel ww-sample-panel--output" data-sample-role="output">
+
+| issue_type | issue_type_confidence | issue_type_probabilities | is_repeat_contact | is_repeat_contact_true_criteria |
+| --- | --- | --- | --- | --- |
+| Bug | 1.0 | `{"Bug": 1.0, "Account": 0.0, "Other": 0.0}` | 0.97 | Mentions an earlier attempt to contact support. |
+
+</div>
+
+</div>
 
 <details className="ww-field-disclosure">
 
@@ -1864,6 +2049,7 @@ a schema may require an argument even when Python provides a default.
 **Sources**
 
 - [WranglesPY schema](https://github.com/wrangleworks/WranglesPY/blob/6d5a67eeae557c4db9703b32056543ae8fb0a8d8/wrangles/recipe_wrangles/ai.py)
+- [WranglesPY AI decision guide and compatibility examples](https://github.com/wrangleworks/WranglesPY/blob/6d5a67eeae557c4db9703b32056543ae8fb0a8d8/docs/ai_answers.md)
 
 </details>
 
@@ -2123,7 +2309,47 @@ the [complete recipe schema](/schemas/recipes/registry/schema.json).
 
 </details>
 
+### Examples
 
+### Score the severity of a support issue
+
+Set `TYPESAFE_API_KEY` in the recipe execution environment. Criteria positions start at zero. This illustrative score is `0 × 0.0 + 1 × 0.6 + 2 × 0.4 = 1.4`; it can fall between levels. The probability dictionary uses the exact criterion descriptions as keys. The input column remains in the result.
+
+AI scores, confidence, and probabilities can vary.
+
+```yaml
+wrangles:
+  - ai.score:
+      input: Message
+      api_key: ${TYPESAFE_API_KEY}
+      questions:
+        bug_severity:
+          instructions: How much does this issue prevent users from completing their work?
+          criteria:
+            - Appearance issue; work is unaffected.
+            - A feature fails; another method remains available.
+            - Work cannot continue using any available method.
+```
+
+<div className="ww-sample-grid">
+
+<div className="ww-sample-panel ww-sample-panel--input" data-sample-role="input">
+
+| Message |
+| --- |
+| Export crashes in Safari but works in Chrome. Some users cannot switch browsers. |
+
+</div>
+
+<div className="ww-sample-panel ww-sample-panel--output" data-sample-role="output">
+
+| bug_severity | bug_severity_confidence | bug_severity_probabilities |
+| --- | --- | --- |
+| 1.4 | 0.4 | `{"Appearance issue; work is unaffected.": 0.0, "A feature fails; another method remains available.": 0.6, "Work cannot continue using any available method.": 0.4}` |
+
+</div>
+
+</div>
 
 <details className="ww-field-disclosure">
 
@@ -2196,6 +2422,7 @@ a schema may require an argument even when Python provides a default.
 
 - [AI Wrangles — original documentation](https://wrangles.io/en/python/recipes/wrangles/ai)
 - [WranglesPY schema](https://github.com/wrangleworks/WranglesPY/blob/bd5f88fba479ec406b409cb2880689c54e72b298/wrangles/recipe_wrangles/ai.py)
+- [WranglesPY AI decision guide and examples](https://github.com/wrangleworks/WranglesPY/blob/6d5a67eeae557c4db9703b32056543ae8fb0a8d8/docs/ai_answers.md)
 
 </details>
 
@@ -2206,7 +2433,41 @@ a schema may require an argument even when Python provides a default.
 
 Apply instructions or a local Skill to the complete supplied dataframe using the optional local Copilot SDK and OpenAI BYOK.
 
-Usage guidance and examples have not yet been reviewed.
+Apply a named local Skill using the same typed `output` format as `ai.agent`. `skill` selects the local Skill name. `model` selects the inference model. The recipe runs across the complete supplied dataframe and preserves the original columns and row order.
+
+Running this example requires the optional `wrangles[agent]` runtime and an `OPENAI_API_KEY` in the recipe execution environment. The Skill files must also be available on the computer or server that executes the recipe.
+
+Create this folder in the directory from which you run the recipe:
+
+```text
+product-skills/
+  plugin.json
+  skills/
+    normalize-products/
+      SKILL.md
+```
+
+Save the following as `product-skills/plugin.json`:
+
+```json
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "product-cleanup"
+}
+```
+
+Save the following as `product-skills/skills/normalize-products/SKILL.md`:
+
+```markdown
+---
+name: normalize-products
+description: Normalize product names and count matching rows.
+---
+
+Title-case Description into Name. Count matching normalized names across all supplied rows into Count.
+```
+
+Set `skill_package` to the folder containing `plugin.json`. Relative paths are resolved from the recipe process's working directory. You can also set `WRANGLES_AGENT_PLUGIN` to that folder and omit `skill_package`.
 
 <details className="ww-field-disclosure">
 
@@ -2324,7 +2585,51 @@ the [complete recipe schema](/schemas/recipes/registry/schema.json).
 
 </details>
 
+### Examples
 
+### Apply a reusable product cleanup Skill
+
+The output below illustrates the transformation defined by the local Skill. A hosted runner needs the same Skill folder at its configured path, along with the optional runtime and AI credentials.
+
+```yaml
+wrangles:
+  - ai.skill:
+      input: Description
+      output:
+        Name:
+          type: string
+          description: Product description in title case.
+        Count:
+          type: integer
+          description: Number of rows with the same normalized Name.
+      skill: normalize-products
+      skill_package: ./product-skills
+      api_key: ${OPENAI_API_KEY}
+```
+
+<div className="ww-sample-grid">
+
+<div className="ww-sample-panel ww-sample-panel--input" data-sample-role="input">
+
+| Description |
+| --- |
+| PUMP seal |
+| valve kit |
+| pump SEAL |
+
+</div>
+
+<div className="ww-sample-panel ww-sample-panel--output" data-sample-role="output">
+
+| Name | Count |
+| --- | --- |
+| Pump Seal | 2 |
+| Valve Kit | 1 |
+| Pump Seal | 2 |
+
+</div>
+
+</div>
 
 <details className="ww-field-disclosure">
 
@@ -2392,6 +2697,7 @@ a schema may require an argument even when Python provides a default.
 **Sources**
 
 - [WranglesPY schema](https://github.com/wrangleworks/WranglesPY/blob/6d5a67eeae557c4db9703b32056543ae8fb0a8d8/wrangles/recipe_wrangles/ai.py)
+- [WranglesPY local Skill package and acceptance examples](https://github.com/wrangleworks/WranglesPY/blob/6d5a67eeae557c4db9703b32056543ae8fb0a8d8/tests/recipes/wrangles/test_ai_runtime.py)
 
 </details>
 

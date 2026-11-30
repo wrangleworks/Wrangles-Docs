@@ -18,6 +18,8 @@ Combine `choose`, `score`, and `true_false` questions in one wrangle. Each quest
 
 Guidance adapted from the [original AI Wrangles documentation](https://wrangles.io/en/python/recipes/wrangles/ai). Parameter tables and nested validation rules are generated from the pinned WranglesPY schema, not maintained separately here.
 
+Use `ai.decisions` for new recipes. `ai.answers` is its legacy compatibility name and accepts the same questions and output definitions.
+
 <details className="ww-field-disclosure">
 
 <summary>Complete configuration schema</summary>
@@ -562,7 +564,54 @@ the [complete recipe schema](/schemas/recipes/registry/schema.json).
 
 </details>
 
+## Examples
 
+### Run a mixed question recipe with the legacy name
+
+Set `TYPESAFE_API_KEY` in the recipe execution environment. Declare `type` inside every question and quote the `"true"` and `"false"` criterion keys. `is_repeat_contact` contains a probability from 0 to 1. The input column remains in the result.
+
+The output below is illustrative. AI answers, confidence, and probabilities can vary.
+
+```yaml
+wrangles:
+  - ai.answers:
+      input: Message
+      api_key: ${TYPESAFE_API_KEY}
+      questions:
+        issue_type:
+          type: choose
+          instructions: Which kind of issue is being reported?
+          criteria:
+            Bug: A feature behaves incorrectly or fails.
+            Account: Sign-in, access, or account administration.
+            Other: A request outside those categories.
+        is_repeat_contact:
+          type: true_false
+          instructions: Has the customer contacted support about this before?
+          criteria:
+            'true': Mentions an earlier attempt to contact support.
+            'false': Gives no indication of an earlier contact.
+```
+
+<div className="ww-sample-grid">
+
+<div className="ww-sample-panel ww-sample-panel--input" data-sample-role="input">
+
+| Message |
+| --- |
+| Export crashes in Safari. I have reported this twice already. |
+
+</div>
+
+<div className="ww-sample-panel ww-sample-panel--output" data-sample-role="output">
+
+| issue_type | issue_type_confidence | issue_type_probabilities | is_repeat_contact | is_repeat_contact_true_criteria |
+| --- | --- | --- | --- | --- |
+| Bug | 1.0 | `{"Bug": 1.0, "Account": 0.0, "Other": 0.0}` | 0.97 | Mentions an earlier attempt to contact support. |
+
+</div>
+
+</div>
 
 <details className="ww-field-disclosure">
 
@@ -635,5 +684,6 @@ a schema may require an argument even when Python provides a default.
 
 - [AI Wrangles — original documentation](https://wrangles.io/en/python/recipes/wrangles/ai)
 - [WranglesPY schema](https://github.com/wrangleworks/WranglesPY/blob/bd5f88fba479ec406b409cb2880689c54e72b298/wrangles/recipe_wrangles/ai.py)
+- [WranglesPY AI decision guide and compatibility examples](https://github.com/wrangleworks/WranglesPY/blob/6d5a67eeae557c4db9703b32056543ae8fb0a8d8/docs/ai_answers.md)
 
 </details>

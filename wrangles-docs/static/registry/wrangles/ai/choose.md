@@ -308,6 +308,9 @@ sources:
     resource: >-
       https://github.com/wrangleworks/WranglesPY/blob/bd5f88fba479ec406b409cb2880689c54e72b298/wrangles/recipe_wrangles/ai.py
     title: WranglesPY schema
+  - id: example-runtime
+    resource: https://github.com/wrangleworks/WranglesPY/blob/6d5a67eeae557c4db9703b32056543ae8fb0a8d8/docs/ai_answers.md
+    title: WranglesPY AI decision guide and examples
 configuration_schema:
   type: object
   additionalProperties: false
@@ -524,3 +527,49 @@ Define named questions with `instructions` and a `criteria` object whose keys ar
 Use `api_key: ${TYPESAFE_API_KEY}` to supply your Typesafe credential. The key can also be read from the `TYPESAFE_API_KEY` environment variable.
 
 Guidance adapted from the [original AI Wrangles documentation](https://wrangles.io/en/python/recipes/wrangles/ai). Parameter tables and nested validation rules are generated from the pinned WranglesPY schema, not maintained separately here.
+
+## Examples
+
+### Route a support message
+
+Set `TYPESAFE_API_KEY` in the recipe execution environment. The question label creates the three output column names. The input column remains in the result.
+
+The output below is illustrative. AI choices, confidence, and probabilities can vary.
+
+```yaml
+wrangles:
+  - ai.choose:
+      input: Message
+      api_key: ${TYPESAFE_API_KEY}
+      questions:
+        department:
+          instructions: Which department should handle this message?
+          criteria:
+            Billing: Charges, invoices, and refunds for payment errors.
+            Delivery: Parcel tracking and delivery problems.
+            Returns: Returning or exchanging a product.
+```
+
+<div className="ww-sample-grid">
+
+<div className="ww-sample-panel">
+
+##### Input Sample
+
+| Message |
+| --- |
+| The invoice lists two charges for one order. Please refund the extra charge. |
+
+</div>
+
+<div className="ww-sample-panel">
+
+##### Output Sample
+
+| department | department_confidence | department_probabilities |
+| --- | --- | --- |
+| Billing | 1.0 | `{"Billing": 1.0, "Delivery": 0.0, "Returns": 0.0}` |
+
+</div>
+
+</div>

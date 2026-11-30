@@ -127,6 +127,9 @@ sources:
     resource: >-
       https://github.com/wrangleworks/WranglesPY/blob/bb47671ab023b3d3eb76fc42f07da4aaed056e2e/wrangles/recipe_wrangles/structure.py
     title: WranglesPY schema
+  - id: example-runtime
+    resource: https://github.com/wrangleworks/WranglesPY/blob/6d5a67eeae557c4db9703b32056543ae8fb0a8d8/wrangles/recipe_wrangles/split.py
+    title: WranglesPY dictionary splitting implementation
 configuration_schema:
   type: object
   catalog_id: '63'
@@ -199,4 +202,47 @@ The dictionary keys will be returned as the new column headers.
 Dictionary keys are case-sensitive. With multiple input columns,
 later dictionaries overwrite earlier keys before defaults are applied.
 
-Usage guidance and examples have not yet been reviewed.
+Use `output` to select keys and optionally rename the destination columns. With multiple input columns, later dictionaries take precedence. `default` fills missing or null top-level keys using their original names.
+
+## Examples
+
+### Extract product fields and fill a missing brand
+
+The original `Product` column remains in the result. The `brand` default is applied before the key is renamed to `Brand`.
+
+```yaml
+wrangles:
+  - structure.split_dictionary:
+      input: Product
+      output:
+        - brand: Brand
+        - code: Code
+      default:
+        brand: Unknown
+```
+
+<div className="ww-sample-grid">
+
+<div className="ww-sample-panel">
+
+##### Input Sample
+
+| Product |
+| --- |
+| `{"brand": "Acme", "code": "P-100"}` |
+| `{"code": "V-200"}` |
+
+</div>
+
+<div className="ww-sample-panel">
+
+##### Output Sample
+
+| Brand | Code |
+| --- | --- |
+| Acme | P-100 |
+| Unknown | V-200 |
+
+</div>
+
+</div>
