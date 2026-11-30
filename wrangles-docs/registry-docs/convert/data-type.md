@@ -185,7 +185,7 @@ a schema may require an argument even when Python provides a default.
 | Documentation group | `convert` |
 | Aliases | None |
 | Runtime symbol | `wrangles.recipe_wrangles.convert.data_type` |
-| Accepted schema revision | `bb47671ab023b3d3eb76fc42f07da4aaed056e2e` |
+| Accepted schema revision | `6d5a67eeae557c4db9703b32056543ae8fb0a8d8` |
 | Legacy UUID | `52384f01-7164-404f-8615-063e7677a588` |
 
 **Sources**

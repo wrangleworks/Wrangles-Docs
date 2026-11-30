@@ -159,7 +159,7 @@ a schema may require an argument even when Python provides a default.
 | Documentation group | `create` |
 | Aliases | None |
 | Runtime symbol | `wrangles.recipe_wrangles.create.index` |
-| Accepted schema revision | `bb47671ab023b3d3eb76fc42f07da4aaed056e2e` |
+| Accepted schema revision | `6d5a67eeae557c4db9703b32056543ae8fb0a8d8` |
 | Legacy UUID | `0a4909ca-6e14-4da7-8a70-a7fd106d6944` |
 
 **Sources**

@@ -55,22 +55,34 @@ parameters:
       description: Name or list of output columns.
     runtime_required: false
   - name: trim
-    description: Whether to trim leading and trailing spaces. Default True.
+    description: >-
+      Trim leading and trailing whitespace after normalization, including boundary tabs and newlines
+      even when remove_literals is false.
     required: false
     param_group: Options
     runtime_default: true
     schema:
       type: boolean
-      description: Whether to trim leading and trailing spaces. Default True.
+      default: true
+      description: >-
+        Trim leading and trailing whitespace after normalization, including boundary tabs and
+        newlines even when remove_literals is false.
     runtime_required: false
   - name: remove_literals
-    description: Whether to remove special space characters such as new lines etc. Default True.
+    description: >-
+      Convert tabs and line-break characters to spaces. When false, normalize Unicode space
+      characters and U+0081 while preserving internal tabs and line breaks. This option does not
+      interpret backslash escape sequences.
     required: false
     param_group: Options
     runtime_default: true
     schema:
       type: boolean
-      description: Whether to remove special space characters such as new lines etc. Default True.
+      default: true
+      description: >-
+        Convert tabs and line-break characters to spaces. When false, normalize Unicode space
+        characters and U+0081 while preserving internal tabs and line breaks. This option does not
+        interpret backslash escape sequences.
     runtime_required: false
 examples: []
 sources:
@@ -87,8 +99,10 @@ configuration_schema:
   catalog_id: '72'
   status: active
   description: >-
-    Condense multiple spaces to a single space and convert special space characters to a standard
-    space.
+    Collapse runs of Unicode whitespace, including single tabs, newlines and nonbreaking spaces, to
+    one standard space. Also converts the legacy U+0081 control character to a space. Non-string
+    values are preserved. Does not decode HTML or backslash escape sequences, remove zero-width
+    formatting characters, or deduplicate text.
   additionalProperties: false
   required:
     - input
@@ -106,10 +120,17 @@ configuration_schema:
       description: Name or list of output columns.
     trim:
       type: boolean
-      description: Whether to trim leading and trailing spaces. Default True.
+      default: true
+      description: >-
+        Trim leading and trailing whitespace after normalization, including boundary tabs and
+        newlines even when remove_literals is false.
     remove_literals:
       type: boolean
-      description: Whether to remove special space characters such as new lines etc. Default True.
+      default: true
+      description: >-
+        Convert tabs and line-break characters to spaces. When false, normalize Unicode space
+        characters and U+0081 while preserving internal tabs and line breaks. This option does not
+        interpret backslash escape sequences.
     if:
       $ref: '#/$defs/wrangles/commonProperties/if'
     where:

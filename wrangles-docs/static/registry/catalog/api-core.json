@@ -6,23 +6,42 @@
     "system": "API Core",
     "repository": "https://github.com/wrangleworks/API-Core",
     "table": "public.wrangles_catalog",
-    "data_updated_through": "2026-11-07T08:31:58Z"
+    "data_updated_through": "2026-11-30T10:54:36Z"
   },
-  "entry_count": 152,
+  "entry_count": 154,
   "entries": [
     {
-      "catalog_id": "149",
-      "catalog_key": "ai.answers",
+      "catalog_id": "155",
+      "catalog_key": "ai.agent",
       "kind": "wrangle",
-      "wrangle_key": "ai.answers",
-      "runtime_key": "ai.answers",
+      "wrangle_key": "ai.agent",
+      "runtime_key": "ai.agent",
       "history": {},
       "title": null,
       "registry_path": null,
       "status": "active",
       "source": "API Core",
+      "created_at": "2026-11-30T10:54:36Z",
+      "updated_at": "2026-11-30T10:54:35Z"
+    },
+    {
+      "catalog_id": "149",
+      "catalog_key": "ai.answers",
+      "kind": "wrangle",
+      "wrangle_key": "ai.answers",
+      "runtime_key": "ai.decisions",
+      "history": {
+        "ai.answers": {
+          "status": "legacy",
+          "catalog_key": "ai.answers"
+        }
+      },
+      "title": null,
+      "registry_path": null,
+      "status": "active",
+      "source": "API Core",
       "created_at": "2026-10-18T10:01:30Z",
-      "updated_at": "2026-10-18T10:01:30Z"
+      "updated_at": "2026-11-30T10:54:36Z"
     },
     {
       "catalog_id": "150",
@@ -79,6 +98,20 @@
       "source": "API Core",
       "created_at": "2026-10-18T10:01:30Z",
       "updated_at": "2026-10-18T10:01:30Z"
+    },
+    {
+      "catalog_id": "156",
+      "catalog_key": "ai.skill",
+      "kind": "wrangle",
+      "wrangle_key": "ai.skill",
+      "runtime_key": "ai.skill",
+      "history": {},
+      "title": null,
+      "registry_path": null,
+      "status": "active",
+      "source": "API Core",
+      "created_at": "2026-11-30T10:54:36Z",
+      "updated_at": "2026-11-30T10:54:35Z"
     },
     {
       "catalog_id": "152",

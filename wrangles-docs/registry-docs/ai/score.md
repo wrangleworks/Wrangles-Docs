@@ -196,7 +196,7 @@ the [complete recipe schema](/schemas/recipes/registry/schema.json).
     },
     "api_key": {
       "type": "string",
-      "description": "Typesafe API key; defaults to TYPESAFE_API_KEY."
+      "description": "Provider API key; defaults to TYPESAFE_API_KEY or OPENROUTER_API_KEY for the selected provider."
     },
     "model": {
       "type": "string",
@@ -205,14 +205,16 @@ the [complete recipe schema](/schemas/recipes/registry/schema.json).
     "provider": {
       "type": "string",
       "enum": [
-        "typesafe"
+        "typesafe",
+        "openrouter"
       ],
-      "description": "Provider resolved through the AI catalog; currently typesafe."
+      "description": "The packaged default is TypeSafe. Composite decisions also accept Microsoft as the model owner."
     },
     "protocol": {
       "type": "string",
       "enum": [
-        "systemone"
+        "systemone",
+        "decisions"
       ],
       "description": "Provider protocol selected through the AI catalog."
     },
@@ -231,9 +233,15 @@ the [complete recipe schema](/schemas/recipes/registry/schema.json).
       "minimum": 0,
       "description": "Additional attempts for retryable failures; defaults to the AI catalog."
     },
+    "decimals": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 2,
+      "description": "Decimal places for returned scores, confidence, and probabilities, including for_each answers. The packaged default is 2. Applies to output only."
+    },
     "cache": {
       "type": "boolean",
-      "description": "Reuse identical successful requests through the shared AI cache. Off by default for Typesafe; set true to enable."
+      "description": "Reuse identical successful requests through the shared AI cache. Off by default for these wrangles; set true to enable."
     },
     "cache_ttl": {
       "type": "number",
@@ -269,15 +277,16 @@ the [complete recipe schema](/schemas/recipes/registry/schema.json).
 | `input` | Input column(s) sent as the shared provider state; omit to supply all columns. Question templates and for_each sources can reference other columns in the row. | string, integer, array | `null` | No |
 | <span className="ww-param-group-label">Options</span> |  |  |  |  |
 | `questions` | Questions to answer for each input row, keyed by their distinct labels. | object | — | Yes |
-| `api_key` | Typesafe API key; defaults to TYPESAFE_API_KEY. | string | `null` | No |
+| `api_key` | Provider API key; defaults to TYPESAFE_API_KEY or OPENROUTER_API_KEY for the selected provider. | string | `null` | No |
 | `model` | Model ID; defaults to this wrangle's AI catalog selection. | string | `null` | No |
-| `provider` | Provider resolved through the AI catalog; currently typesafe. | string; one of:<ul className="ww-param-enum-values"><li>typesafe</li></ul> | `null` | No |
-| `protocol` | Provider protocol selected through the AI catalog. | string; one of:<ul className="ww-param-enum-values"><li>systemone</li></ul> | `null` | No |
+| `provider` | The packaged default is TypeSafe. Composite decisions also accept Microsoft as the model owner. | string; one of:<ul className="ww-param-enum-values"><li>typesafe</li><li>openrouter</li></ul> | `null` | No |
+| `protocol` | Provider protocol selected through the AI catalog. | string; one of:<ul className="ww-param-enum-values"><li>systemone</li><li>decisions</li></ul> | `null` | No |
 | `threads` | Maximum row requests in parallel; defaults to the AI catalog. | integer | `null` | No |
 | `timeout` | Per-attempt request timeout in seconds; defaults to the AI catalog. | number | `null` | No |
 | `retries` | Additional attempts for retryable failures; defaults to the AI catalog. | integer | `null` | No |
-| `cache` | Reuse identical successful requests through the shared AI cache. Off by default for Typesafe; set true to enable. | boolean | `null` | No |
+| `cache` | Reuse identical successful requests through the shared AI cache. Off by default for these wrangles; set true to enable. | boolean | `null` | No |
 | `cache_ttl` | Override the cache result lifetime in seconds. | number | `null` | No |
+| `decimals` | Decimal places for returned scores, confidence, and probabilities, including for_each answers. The packaged default is 2. Applies to output only. | integer | `2` | No |
 | <span className="ww-param-group-label">Conditions</span> |  |  |  |  |
 | `if` | Condition that determines whether the wrangle runs as a whole. Recipe variables may be referenced with `${variable}`. | string | — | No |
 | `where` | Filter rows before applying the wrangle using SQL-like criteria, such as `column1 = 123 OR column2 = 'abc'`. | string | — | No |
@@ -320,7 +329,7 @@ a schema may require an argument even when Python provides a default.
 | Documentation group | `ai` |
 | Aliases | None |
 | Runtime symbol | `wrangles.recipe_wrangles.ai.score` |
-| Accepted schema revision | `bb47671ab023b3d3eb76fc42f07da4aaed056e2e` |
+| Accepted schema revision | `6d5a67eeae557c4db9703b32056543ae8fb0a8d8` |
 | Legacy UUID | None |
 
 **Sources**

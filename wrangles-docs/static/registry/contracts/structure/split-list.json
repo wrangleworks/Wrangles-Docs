@@ -88,7 +88,7 @@
   ],
   "schema_source": {
     "repository": "https://github.com/wrangleworks/WranglesPY",
-    "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+    "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
     "version": "1.20.5",
     "extraction": "static-python-ast"
   },
@@ -153,7 +153,7 @@
     }
   ],
   "examples": [],
-  "guidance": "Split a list in a single column to multiple columns.\n\nUsage guidance and examples have not yet been reviewed.",
+  "guidance": "Split a list in a single column to multiple columns.\n\n## Examples\n\n### Split names into two columns\n\n```yaml\nwrangles:\n  - structure.split_list:\n      input: Names\n      output:\n        - First\n        - Second\n```\n\n<div className=\"ww-sample-grid\">\n\n<div className=\"ww-sample-panel\">\n\n##### Input Sample\n\n| Names |\n| --- |\n| [\"Thomas\", \"Baver\"] |\n| [\"Eric\", \"Maria\"] |\n\n</div>\n\n<div className=\"ww-sample-panel\">\n\n##### Output Sample\n\n| First | Second |\n| --- | --- |\n| Thomas | Baver |\n| Eric | Maria |\n\n</div>\n\n</div>",
   "sources": [
     {
       "id": "schema",

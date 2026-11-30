@@ -225,7 +225,7 @@ a schema may require an argument even when Python provides a default.
 | Documentation group | `search` |
 | Aliases | None |
 | Runtime symbol | `wrangles.recipe_wrangles.search.find_links` |
-| Accepted schema revision | `bb47671ab023b3d3eb76fc42f07da4aaed056e2e` |
+| Accepted schema revision | `6d5a67eeae557c4db9703b32056543ae8fb0a8d8` |
 | Legacy UUID | `ec1f661b-2cbc-4a47-88e3-646179104376` |
 
 **Sources**

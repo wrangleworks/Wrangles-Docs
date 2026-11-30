@@ -3,15 +3,15 @@
 Generated file. Do not edit directly.
 
 - Catalog source: `public.wrangles_catalog`
-- Catalog data updated through: `2026-11-07T08:31:58Z`
-- Catalog rows: 152
-- Callable Registry entries: 111
-- Identity matches: 111
+- Catalog data updated through: `2026-11-30T10:54:36Z`
+- Catalog rows: 154
+- Callable Registry entries: 114
+- Identity matches: 114
 - Connector matches: 46
 - Identity conflicts: 0
 - Lifecycle/status differences: 2
 - Runtime binding differences requiring review: 0
-- Missing catalog registry paths: 111
+- Missing catalog registry paths: 114
 - Catalog-only rows: 1
 
 The compiler joins callable entries to API Core by `wrangle_key`. Missing rows

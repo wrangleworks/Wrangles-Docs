@@ -10,7 +10,7 @@ toc_max_heading_level: 3
 
 import CopyableCode from '@site/src/components/CopyableCode';
 
-# Answers <CopyableCode value="ai.answers" />
+# Answers <span className="ww-legacy-help"><span className="ww-legacy-pill" tabIndex={0}>Legacy</span><span className="ww-legacy-tooltip">This wrangle is planned for deprecation. Your existing recipes will continue to work. For new recipes, use <a href="/py/namespaces/ai#answers">ai.decisions</a>.</span></span> <CopyableCode value="ai.answers" />
 
 Answers any combination of `choose`, `score`, and `true_false` questions about the input with structured results. Accepts multiple named questions in one provider request per row. Question labels determine default output names.
 
@@ -36,8 +36,8 @@ the [complete recipe schema](/schemas/recipes/registry/schema.json).
     "questions"
   ],
   "catalog_id": "149",
-  "status": "active",
-  "description": "Answers any combination of `choose`, `score`, and `true_false` questions about the input with structured results. Accepts multiple named questions in one provider request per row. Question labels determine default output names.",
+  "status": "legacy",
+  "description": "Compatibility alias for `ai.decisions`. Answers any combination of `choose`, `score`, and `true_false` questions about the input with structured results. Accepts multiple named questions in one provider request per row. Question labels determine default output names. Configuration and cache identity retain the existing `ai.answers` role.",
   "properties": {
     "input": {
       "type": [
@@ -494,7 +494,7 @@ the [complete recipe schema](/schemas/recipes/registry/schema.json).
     },
     "api_key": {
       "type": "string",
-      "description": "Typesafe API key; defaults to TYPESAFE_API_KEY."
+      "description": "Provider API key; defaults to TYPESAFE_API_KEY or OPENROUTER_API_KEY for the selected provider."
     },
     "model": {
       "type": "string",
@@ -503,14 +503,17 @@ the [complete recipe schema](/schemas/recipes/registry/schema.json).
     "provider": {
       "type": "string",
       "enum": [
-        "typesafe"
+        "typesafe",
+        "openrouter",
+        "microsoft"
       ],
-      "description": "Provider resolved through the AI catalog; currently typesafe."
+      "description": "The packaged default is TypeSafe. Composite decisions also accept Microsoft as the model owner."
     },
     "protocol": {
       "type": "string",
       "enum": [
-        "systemone"
+        "systemone",
+        "decisions"
       ],
       "description": "Provider protocol selected through the AI catalog."
     },
@@ -529,9 +532,15 @@ the [complete recipe schema](/schemas/recipes/registry/schema.json).
       "minimum": 0,
       "description": "Additional attempts for retryable failures; defaults to the AI catalog."
     },
+    "decimals": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 2,
+      "description": "Decimal places for returned scores, confidence, and probabilities, including for_each answers. The packaged default is 2. Applies to output only."
+    },
     "cache": {
       "type": "boolean",
-      "description": "Reuse identical successful requests through the shared AI cache. Off by default for Typesafe; set true to enable."
+      "description": "Reuse identical successful requests through the shared AI cache. Off by default for these wrangles; set true to enable."
     },
     "cache_ttl": {
       "type": "number",
@@ -567,15 +576,16 @@ the [complete recipe schema](/schemas/recipes/registry/schema.json).
 | `input` | Input column(s) sent as the shared provider state; omit to supply all columns. Question templates and for_each sources can reference other columns in the row. | string, integer, array | `null` | No |
 | <span className="ww-param-group-label">Options</span> |  |  |  |  |
 | `questions` | Questions to answer for each input row, keyed by their distinct labels. | object | — | Yes |
-| `api_key` | Typesafe API key; defaults to TYPESAFE_API_KEY. | string | `null` | No |
+| `api_key` | Provider API key; defaults to TYPESAFE_API_KEY or OPENROUTER_API_KEY for the selected provider. | string | `null` | No |
 | `model` | Model ID; defaults to this wrangle's AI catalog selection. | string | `null` | No |
-| `provider` | Provider resolved through the AI catalog; currently typesafe. | string; one of:<ul className="ww-param-enum-values"><li>typesafe</li></ul> | `null` | No |
-| `protocol` | Provider protocol selected through the AI catalog. | string; one of:<ul className="ww-param-enum-values"><li>systemone</li></ul> | `null` | No |
+| `provider` | The packaged default is TypeSafe. Composite decisions also accept Microsoft as the model owner. | string; one of:<ul className="ww-param-enum-values"><li>typesafe</li><li>openrouter</li><li>microsoft</li></ul> | `null` | No |
+| `protocol` | Provider protocol selected through the AI catalog. | string; one of:<ul className="ww-param-enum-values"><li>systemone</li><li>decisions</li></ul> | `null` | No |
 | `threads` | Maximum row requests in parallel; defaults to the AI catalog. | integer | `null` | No |
 | `timeout` | Per-attempt request timeout in seconds; defaults to the AI catalog. | number | `null` | No |
 | `retries` | Additional attempts for retryable failures; defaults to the AI catalog. | integer | `null` | No |
-| `cache` | Reuse identical successful requests through the shared AI cache. Off by default for Typesafe; set true to enable. | boolean | `null` | No |
+| `cache` | Reuse identical successful requests through the shared AI cache. Off by default for these wrangles; set true to enable. | boolean | `null` | No |
 | `cache_ttl` | Override the cache result lifetime in seconds. | number | `null` | No |
+| `decimals` | Decimal places for returned scores, confidence, and probabilities, including for_each answers. The packaged default is 2. Applies to output only. | integer | — | No |
 | <span className="ww-param-group-label">Conditions</span> |  |  |  |  |
 | `if` | Condition that determines whether the wrangle runs as a whole. Recipe variables may be referenced with `${variable}`. | string | — | No |
 | `where` | Filter rows before applying the wrangle using SQL-like criteria, such as `column1 = 123 OR column2 = 'abc'`. | string | — | No |
@@ -618,7 +628,7 @@ a schema may require an argument even when Python provides a default.
 | Documentation group | `ai` |
 | Aliases | None |
 | Runtime symbol | `wrangles.recipe_wrangles.ai.answers` |
-| Accepted schema revision | `bb47671ab023b3d3eb76fc42f07da4aaed056e2e` |
+| Accepted schema revision | `6d5a67eeae557c4db9703b32056543ae8fb0a8d8` |
 | Legacy UUID | None |
 
 **Sources**

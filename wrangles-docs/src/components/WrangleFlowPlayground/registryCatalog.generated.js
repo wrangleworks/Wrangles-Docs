@@ -1950,14 +1950,14 @@ const GENERATED_REGISTRY_CATALOG = [
         "label": "Remove Literals",
         "type": "boolean",
         "required": false,
-        "helper": "Whether to remove special space characters such as new lines etc. Default True."
+        "helper": "Convert tabs and line-break characters to spaces. When false, normalize Unicode space characters and U+0081 while preserving internal tabs and line breaks. This option does not interpret backslash escape sequences."
       },
       {
         "key": "trim",
         "label": "Trim",
         "type": "boolean",
         "required": false,
-        "helper": "Whether to trim leading and trailing spaces. Default True."
+        "helper": "Trim leading and trailing whitespace after normalization, including boundary tabs and newlines even when remove_literals is false."
       }
     ]
   },
@@ -5195,7 +5195,7 @@ const GENERATED_REGISTRY_CATALOG = [
       "id": "",
       "queries": "",
       "api_key": null,
-      "client": "serpapi",
+      "client": null,
       "country": "",
       "device": "",
       "gl": "",
@@ -5203,7 +5203,7 @@ const GENERATED_REGISTRY_CATALOG = [
       "include_raw_response": false,
       "language": "",
       "location": "",
-      "threads": 10
+      "threads": ""
     },
     "fields": [
       {
@@ -6597,10 +6597,102 @@ const GENERATED_REGISTRY_CATALOG = [
     ]
   },
   {
+    "type": "ai.agent",
+    "catalogId": "155",
+    "catalogKey": "ai.agent",
+    "registryRoute": "/py/namespaces/ai#agent",
+    "recipeWriterEligible": false,
+    "label": "Agent",
+    "category": "Ai",
+    "description": "Apply instructions or a local Skill to the complete supplied dataframe using the optional local Copilot SDK and OpenAI BYOK.",
+    "color": "slate",
+    "defaults": {
+      "input": [
+        "Column A",
+        "Column B"
+      ],
+      "output": "{}",
+      "api_key": null,
+      "instructions": null,
+      "model": "gpt-5-mini",
+      "skill": null,
+      "skill_package": null,
+      "skills": null,
+      "timeout": 120
+    },
+    "fields": [
+      {
+        "key": "input",
+        "label": "Input",
+        "type": "list",
+        "required": true,
+        "helper": "The input parameter.",
+        "placeholder": "Column A"
+      },
+      {
+        "key": "output",
+        "label": "Output",
+        "type": "json",
+        "required": true,
+        "helper": "The output parameter.",
+        "placeholder": "{}"
+      },
+      {
+        "key": "api_key",
+        "label": "Api Key",
+        "type": "text",
+        "required": false,
+        "helper": "OpenAI BYOK key; defaults to OPENAI_API_KEY."
+      },
+      {
+        "key": "instructions",
+        "label": "Instructions",
+        "type": "text",
+        "required": false,
+        "helper": "The instructions parameter."
+      },
+      {
+        "key": "model",
+        "label": "Model",
+        "type": "text",
+        "required": false,
+        "helper": "OpenAI inference model ID; distinct from the Skill name."
+      },
+      {
+        "key": "skill",
+        "label": "Skill",
+        "type": "text",
+        "required": false,
+        "helper": "The skill parameter."
+      },
+      {
+        "key": "skill_package",
+        "label": "Skill Package",
+        "type": "text",
+        "required": false,
+        "helper": "Agent Plugins directory. Defaults to WRANGLES_AGENT_PLUGIN."
+      },
+      {
+        "key": "skills",
+        "label": "Skills",
+        "type": "list",
+        "required": false,
+        "helper": "The skills parameter."
+      },
+      {
+        "key": "timeout",
+        "label": "Timeout",
+        "type": "number",
+        "required": false,
+        "helper": "The timeout parameter."
+      }
+    ]
+  },
+  {
     "type": "ai.answers",
     "catalogId": "149",
     "catalogKey": "ai.answers",
-    "registryRoute": "/py/namespaces/ai#answers",
+    "registryRoute": "/py/namespaces/ai#legacy-ai-answers",
     "recipeWriterEligible": false,
     "label": "Answers",
     "category": "Ai",
@@ -6612,6 +6704,7 @@ const GENERATED_REGISTRY_CATALOG = [
       "api_key": null,
       "cache": null,
       "cache_ttl": null,
+      "decimals": "",
       "model": null,
       "protocol": null,
       "provider": null,
@@ -6640,14 +6733,14 @@ const GENERATED_REGISTRY_CATALOG = [
         "label": "Api Key",
         "type": "text",
         "required": false,
-        "helper": "Typesafe API key; defaults to TYPESAFE_API_KEY."
+        "helper": "Provider API key; defaults to TYPESAFE_API_KEY or OPENROUTER_API_KEY for the selected provider."
       },
       {
         "key": "cache",
         "label": "Cache",
         "type": "boolean",
         "required": false,
-        "helper": "Reuse identical successful requests through the shared AI cache. Off by default for Typesafe; set true to enable."
+        "helper": "Reuse identical successful requests through the shared AI cache. Off by default for these wrangles; set true to enable."
       },
       {
         "key": "cache_ttl",
@@ -6655,6 +6748,13 @@ const GENERATED_REGISTRY_CATALOG = [
         "type": "number",
         "required": false,
         "helper": "Override the cache result lifetime in seconds."
+      },
+      {
+        "key": "decimals",
+        "label": "Decimals",
+        "type": "number",
+        "required": false,
+        "helper": "Decimal places for returned scores, confidence, and probabilities, including for_each answers. The packaged default is 2. Applies to output only."
       },
       {
         "key": "model",
@@ -6673,6 +6773,10 @@ const GENERATED_REGISTRY_CATALOG = [
           {
             "value": "systemone",
             "label": "Systemone"
+          },
+          {
+            "value": "decisions",
+            "label": "Decisions"
           }
         ]
       },
@@ -6681,11 +6785,19 @@ const GENERATED_REGISTRY_CATALOG = [
         "label": "Provider",
         "type": "select",
         "required": false,
-        "helper": "Provider resolved through the AI catalog; currently typesafe.",
+        "helper": "The packaged default is TypeSafe. Composite decisions also accept Microsoft as the model owner.",
         "options": [
           {
             "value": "typesafe",
             "label": "Typesafe"
+          },
+          {
+            "value": "openrouter",
+            "label": "Openrouter"
+          },
+          {
+            "value": "microsoft",
+            "label": "Microsoft"
           }
         ]
       },
@@ -6728,6 +6840,7 @@ const GENERATED_REGISTRY_CATALOG = [
       "api_key": null,
       "cache": null,
       "cache_ttl": null,
+      "decimals": 2,
       "model": null,
       "protocol": null,
       "provider": null,
@@ -6756,14 +6869,14 @@ const GENERATED_REGISTRY_CATALOG = [
         "label": "Api Key",
         "type": "text",
         "required": false,
-        "helper": "Typesafe API key; defaults to TYPESAFE_API_KEY."
+        "helper": "Provider API key; defaults to TYPESAFE_API_KEY or OPENROUTER_API_KEY for the selected provider."
       },
       {
         "key": "cache",
         "label": "Cache",
         "type": "boolean",
         "required": false,
-        "helper": "Reuse identical successful requests through the shared AI cache. Off by default for Typesafe; set true to enable."
+        "helper": "Reuse identical successful requests through the shared AI cache. Off by default for these wrangles; set true to enable."
       },
       {
         "key": "cache_ttl",
@@ -6771,6 +6884,13 @@ const GENERATED_REGISTRY_CATALOG = [
         "type": "number",
         "required": false,
         "helper": "Override the cache result lifetime in seconds."
+      },
+      {
+        "key": "decimals",
+        "label": "Decimals",
+        "type": "number",
+        "required": false,
+        "helper": "Decimal places for returned scores, confidence, and probabilities, including for_each answers. The packaged default is 2. Applies to output only."
       },
       {
         "key": "model",
@@ -6789,6 +6909,10 @@ const GENERATED_REGISTRY_CATALOG = [
           {
             "value": "systemone",
             "label": "Systemone"
+          },
+          {
+            "value": "decisions",
+            "label": "Decisions"
           }
         ]
       },
@@ -6797,11 +6921,151 @@ const GENERATED_REGISTRY_CATALOG = [
         "label": "Provider",
         "type": "select",
         "required": false,
-        "helper": "Provider resolved through the AI catalog; currently typesafe.",
+        "helper": "The packaged default is TypeSafe. Composite decisions also accept Microsoft as the model owner.",
         "options": [
           {
             "value": "typesafe",
             "label": "Typesafe"
+          },
+          {
+            "value": "openrouter",
+            "label": "Openrouter"
+          }
+        ]
+      },
+      {
+        "key": "retries",
+        "label": "Retries",
+        "type": "number",
+        "required": false,
+        "helper": "Additional attempts for retryable failures; defaults to the AI catalog."
+      },
+      {
+        "key": "threads",
+        "label": "Threads",
+        "type": "number",
+        "required": false,
+        "helper": "Maximum row requests in parallel; defaults to the AI catalog."
+      },
+      {
+        "key": "timeout",
+        "label": "Timeout",
+        "type": "number",
+        "required": false,
+        "helper": "Per-attempt request timeout in seconds; defaults to the AI catalog."
+      }
+    ]
+  },
+  {
+    "type": "ai.decisions",
+    "catalogId": "149",
+    "catalogKey": "ai.answers",
+    "registryRoute": "/py/namespaces/ai#answers",
+    "recipeWriterEligible": false,
+    "label": "Decisions",
+    "category": "Ai",
+    "description": "Answers any combination of `choose`, `score`, and `true_false` questions about the input with structured results. Accepts multiple named questions in one provider request per row. Question labels determine default output names. Configuration and cache identity retain the existing `ai.answers` role.",
+    "color": "slate",
+    "defaults": {
+      "input": null,
+      "questions": "{}",
+      "api_key": null,
+      "cache": null,
+      "cache_ttl": null,
+      "decimals": "",
+      "model": null,
+      "protocol": null,
+      "provider": null,
+      "retries": null,
+      "threads": null,
+      "timeout": null
+    },
+    "fields": [
+      {
+        "key": "input",
+        "label": "Input",
+        "type": "list",
+        "required": false,
+        "helper": "Input column(s) sent as the shared provider state; omit to supply all columns. Question templates and for_each sources can reference other columns in the row.",
+        "placeholder": "Column A"
+      },
+      {
+        "key": "questions",
+        "label": "Questions",
+        "type": "json",
+        "required": true,
+        "helper": "Questions to answer for each input row, keyed by their distinct labels."
+      },
+      {
+        "key": "api_key",
+        "label": "Api Key",
+        "type": "text",
+        "required": false,
+        "helper": "Provider API key; defaults to TYPESAFE_API_KEY or OPENROUTER_API_KEY for the selected provider."
+      },
+      {
+        "key": "cache",
+        "label": "Cache",
+        "type": "boolean",
+        "required": false,
+        "helper": "Reuse identical successful requests through the shared AI cache. Off by default for these wrangles; set true to enable."
+      },
+      {
+        "key": "cache_ttl",
+        "label": "Cache Ttl",
+        "type": "number",
+        "required": false,
+        "helper": "Override the cache result lifetime in seconds."
+      },
+      {
+        "key": "decimals",
+        "label": "Decimals",
+        "type": "number",
+        "required": false,
+        "helper": "Decimal places for returned scores, confidence, and probabilities, including for_each answers. The packaged default is 2. Applies to output only."
+      },
+      {
+        "key": "model",
+        "label": "Model",
+        "type": "text",
+        "required": false,
+        "helper": "Model ID; defaults to this wrangle's AI catalog selection."
+      },
+      {
+        "key": "protocol",
+        "label": "Protocol",
+        "type": "select",
+        "required": false,
+        "helper": "Provider protocol selected through the AI catalog.",
+        "options": [
+          {
+            "value": "systemone",
+            "label": "Systemone"
+          },
+          {
+            "value": "decisions",
+            "label": "Decisions"
+          }
+        ]
+      },
+      {
+        "key": "provider",
+        "label": "Provider",
+        "type": "select",
+        "required": false,
+        "helper": "The packaged default is TypeSafe. Composite decisions also accept Microsoft as the model owner.",
+        "options": [
+          {
+            "value": "typesafe",
+            "label": "Typesafe"
+          },
+          {
+            "value": "openrouter",
+            "label": "Openrouter"
+          },
+          {
+            "value": "microsoft",
+            "label": "Microsoft"
           }
         ]
       },
@@ -6844,6 +7108,7 @@ const GENERATED_REGISTRY_CATALOG = [
       "api_key": null,
       "cache": null,
       "cache_ttl": null,
+      "decimals": 2,
       "model": null,
       "protocol": null,
       "provider": null,
@@ -6872,14 +7137,14 @@ const GENERATED_REGISTRY_CATALOG = [
         "label": "Api Key",
         "type": "text",
         "required": false,
-        "helper": "Typesafe API key; defaults to TYPESAFE_API_KEY."
+        "helper": "Provider API key; defaults to TYPESAFE_API_KEY or OPENROUTER_API_KEY for the selected provider."
       },
       {
         "key": "cache",
         "label": "Cache",
         "type": "boolean",
         "required": false,
-        "helper": "Reuse identical successful requests through the shared AI cache. Off by default for Typesafe; set true to enable."
+        "helper": "Reuse identical successful requests through the shared AI cache. Off by default for these wrangles; set true to enable."
       },
       {
         "key": "cache_ttl",
@@ -6887,6 +7152,13 @@ const GENERATED_REGISTRY_CATALOG = [
         "type": "number",
         "required": false,
         "helper": "Override the cache result lifetime in seconds."
+      },
+      {
+        "key": "decimals",
+        "label": "Decimals",
+        "type": "number",
+        "required": false,
+        "helper": "Decimal places for returned scores, confidence, and probabilities, including for_each answers. The packaged default is 2. Applies to output only."
       },
       {
         "key": "model",
@@ -6905,6 +7177,10 @@ const GENERATED_REGISTRY_CATALOG = [
           {
             "value": "systemone",
             "label": "Systemone"
+          },
+          {
+            "value": "decisions",
+            "label": "Decisions"
           }
         ]
       },
@@ -6913,11 +7189,15 @@ const GENERATED_REGISTRY_CATALOG = [
         "label": "Provider",
         "type": "select",
         "required": false,
-        "helper": "Provider resolved through the AI catalog; currently typesafe.",
+        "helper": "The packaged default is TypeSafe. Composite decisions also accept Microsoft as the model owner.",
         "options": [
           {
             "value": "typesafe",
             "label": "Typesafe"
+          },
+          {
+            "value": "openrouter",
+            "label": "Openrouter"
           }
         ]
       },
@@ -6945,6 +7225,90 @@ const GENERATED_REGISTRY_CATALOG = [
     ]
   },
   {
+    "type": "ai.skill",
+    "catalogId": "156",
+    "catalogKey": "ai.skill",
+    "registryRoute": "/py/namespaces/ai#skill",
+    "recipeWriterEligible": false,
+    "label": "Skill",
+    "category": "Ai",
+    "description": "Apply instructions or a local Skill to the complete supplied dataframe using the optional local Copilot SDK and OpenAI BYOK.",
+    "color": "slate",
+    "defaults": {
+      "input": [
+        "Column A",
+        "Column B"
+      ],
+      "output": "{}",
+      "api_key": null,
+      "model": "gpt-5-mini",
+      "model_id": null,
+      "skill": null,
+      "skill_package": null,
+      "timeout": 120
+    },
+    "fields": [
+      {
+        "key": "input",
+        "label": "Input",
+        "type": "list",
+        "required": true,
+        "helper": "The input parameter.",
+        "placeholder": "Column A"
+      },
+      {
+        "key": "output",
+        "label": "Output",
+        "type": "json",
+        "required": true,
+        "helper": "The output parameter.",
+        "placeholder": "{}"
+      },
+      {
+        "key": "api_key",
+        "label": "Api Key",
+        "type": "text",
+        "required": false,
+        "helper": "OpenAI BYOK key; defaults to OPENAI_API_KEY."
+      },
+      {
+        "key": "model",
+        "label": "Model",
+        "type": "text",
+        "required": false,
+        "helper": "OpenAI inference model ID; distinct from the Skill name."
+      },
+      {
+        "key": "model_id",
+        "label": "Model Id",
+        "type": "text",
+        "required": false,
+        "helper": "The model_id parameter."
+      },
+      {
+        "key": "skill",
+        "label": "Skill",
+        "type": "text",
+        "required": false,
+        "helper": "The skill parameter."
+      },
+      {
+        "key": "skill_package",
+        "label": "Skill Package",
+        "type": "text",
+        "required": false,
+        "helper": "Agent Plugins directory. Defaults to WRANGLES_AGENT_PLUGIN."
+      },
+      {
+        "key": "timeout",
+        "label": "Timeout",
+        "type": "number",
+        "required": false,
+        "helper": "The timeout parameter."
+      }
+    ]
+  },
+  {
     "type": "ai.true_false",
     "catalogId": "152",
     "catalogKey": "ai.true_false",
@@ -6960,6 +7324,7 @@ const GENERATED_REGISTRY_CATALOG = [
       "api_key": null,
       "cache": null,
       "cache_ttl": null,
+      "decimals": 2,
       "model": null,
       "protocol": null,
       "provider": null,
@@ -6988,14 +7353,14 @@ const GENERATED_REGISTRY_CATALOG = [
         "label": "Api Key",
         "type": "text",
         "required": false,
-        "helper": "Typesafe API key; defaults to TYPESAFE_API_KEY."
+        "helper": "Provider API key; defaults to TYPESAFE_API_KEY or OPENROUTER_API_KEY for the selected provider."
       },
       {
         "key": "cache",
         "label": "Cache",
         "type": "boolean",
         "required": false,
-        "helper": "Reuse identical successful requests through the shared AI cache. Off by default for Typesafe; set true to enable."
+        "helper": "Reuse identical successful requests through the shared AI cache. Off by default for these wrangles; set true to enable."
       },
       {
         "key": "cache_ttl",
@@ -7003,6 +7368,13 @@ const GENERATED_REGISTRY_CATALOG = [
         "type": "number",
         "required": false,
         "helper": "Override the cache result lifetime in seconds."
+      },
+      {
+        "key": "decimals",
+        "label": "Decimals",
+        "type": "number",
+        "required": false,
+        "helper": "Decimal places for returned scores, confidence, and probabilities, including for_each answers. The packaged default is 2. Applies to output only."
       },
       {
         "key": "model",
@@ -7021,6 +7393,10 @@ const GENERATED_REGISTRY_CATALOG = [
           {
             "value": "systemone",
             "label": "Systemone"
+          },
+          {
+            "value": "decisions",
+            "label": "Decisions"
           }
         ]
       },
@@ -7029,11 +7405,15 @@ const GENERATED_REGISTRY_CATALOG = [
         "label": "Provider",
         "type": "select",
         "required": false,
-        "helper": "Provider resolved through the AI catalog; currently typesafe.",
+        "helper": "The packaged default is TypeSafe. Composite decisions also accept Microsoft as the model owner.",
         "options": [
           {
             "value": "typesafe",
             "label": "Typesafe"
+          },
+          {
+            "value": "openrouter",
+            "label": "Openrouter"
           }
         ]
       },

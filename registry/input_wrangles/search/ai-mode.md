@@ -94,7 +94,7 @@ parameters:
       default: serpapi
     runtime_required: false
     required: false
-    runtime_default: serpapi
+    runtime_default: null
   - name: api_key
     description: Search key; defaults to SERPAPI_API_KEY.
     param_group: Options
@@ -113,7 +113,6 @@ parameters:
       default: 10
     runtime_required: false
     required: false
-    runtime_default: 10
   - name: include_raw_response
     description: >-
       Retain the untouched Markdown response including frontmatter under metadata.raw_response for
@@ -127,7 +126,6 @@ parameters:
         trial capture and replay.
     runtime_required: false
     required: false
-    runtime_default: false
   - name: country
     description: 'Optional country code. Alias: gl. Null or empty means omit.'
     param_group: Options
