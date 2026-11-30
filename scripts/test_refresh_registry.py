@@ -77,6 +77,59 @@ def schema(kind):
         self.assertEqual(result['properties']['input']['anyOf'][1], {'type': 'null'})
         self.assertEqual(result['description'], 'questions, input')
 
+    def test_package_reexports_and_generated_schema_aliases(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            files = {
+                'wrangles/connectors/__init__.py': '',
+                'wrangles/ai.py': 'raise RuntimeError("The package takes precedence")\n',
+                'wrangles/ai/__init__.py': 'from .definitions import FIELDS as _FIELDS, agent\n',
+                'wrangles/ai/definitions.py': '''
+FIELDS = ("first", "second")
+def agent(df, input, output, instructions=None):
+    raise RuntimeError("This function must never execute")
+''',
+                'wrangles/recipe_wrangles/ai.py': '''
+from .. import ai as _ai
+_FIELDS = _ai._FIELDS
+agent = _ai.agent
+def answers(df, input):
+    raise RuntimeError("This function must never execute")
+for name, catalog_id in (("answers", "149"), ("agent", "155")):
+    definition = {"type": "object", "catalog_id": catalog_id, "status": "active"}
+    definition["description"] = "Alias" if name == "answers" else "Agent"
+    definition["description"] += "."
+    definition["required"] = [field for field in _FIELDS]
+    if name == "answers":
+        definition["status"] = "legacy"
+    globals()[name].__doc__ = _yaml.safe_dump(definition)
+''',
+                'wrangles/config.py': '',
+                'schema/generate_recipe_schema.py': '',
+                'schema/recipe_base_schema.json': '{}',
+                'setup.py': 'setup(version="test")',
+            }
+            for name, content in files.items():
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(content)
+            with patch('extract_wranglespy_schema.subprocess.check_output', return_value='revision'):
+                definitions = Extractor(root).extract()['wrangle_definitions']
+        self.assertEqual(definitions['ai.answers']['generated_schema'], {
+            'type': 'object', 'catalog_id': '149', 'status': 'legacy',
+            'description': 'Alias.', 'required': ['first', 'second'],
+        })
+        agent = definitions['ai.agent']
+        self.assertEqual(agent['generated_schema'], {
+            'type': 'object', 'catalog_id': '155', 'status': 'active',
+            'description': 'Agent.', 'required': ['first', 'second'],
+        })
+        self.assertEqual(agent['python_symbol'], 'wrangles.recipe_wrangles.ai.agent')
+        self.assertEqual(agent['source_file'], 'wrangles/recipe_wrangles/ai.py')
+        self.assertEqual(agent['parameters'][-1],
+                         {'name': 'instructions', 'required': False,
+                          'kind': 'positional_or_keyword', 'default': None})
+
     def test_schema_builder_rejects_code_execution(self):
         tree = ast.parse('def schema():\n return __import__("os").system("false")')
         with self.assertRaises((ValueError, KeyError)):
