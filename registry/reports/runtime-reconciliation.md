@@ -3,13 +3,13 @@
 Generated file. Do not edit directly.
 
 - Runtime version: `1.20.5`
-- Runtime source: [`bb47671ab023b3d3eb76fc42f07da4aaed056e2e`](https://github.com/wrangleworks/WranglesPY/commit/bb47671ab023b3d3eb76fc42f07da4aaed056e2e)
+- Runtime source: [`6d5a67eeae557c4db9703b32056543ae8fb0a8d8`](https://github.com/wrangleworks/WranglesPY/commit/6d5a67eeae557c4db9703b32056543ae8fb0a8d8)
 - Registry version: `0.3.1`
-- Runtime entries: 111
-- Embedded Python schema docstrings: 109
-- Registry entries: 111
-- Verified Registry entries: 111
-- Unmodified upstream schemas (plus shared controls): 105
+- Runtime entries: 114
+- Embedded Python schema docstrings: 112
+- Registry entries: 114
+- Verified Registry entries: 114
+- Unmodified upstream schemas (plus shared controls): 108
 - Upstream schemas with explicit syntax corrections: 5
 - Explicit alias/signature-derived fallbacks: 2
 - Runtime entries without Registry entries: 0
@@ -25,9 +25,12 @@ separately below, not counted as Registry drift or silently discarded.
 | Registry key | Matched runtime key | Status | Runtime issues | Embedded schema differences |
 | --- | --- | --- | ---: | ---: |
 | `accordion` | `accordion` | verified | 0 | 0 |
+| `ai.agent` | `ai.agent` | verified | 0 | 0 |
 | `ai.answers` | `ai.answers` | verified | 0 | 0 |
 | `ai.choose` | `ai.choose` | verified | 0 | 0 |
+| `ai.decisions` | `ai.decisions` | verified | 0 | 0 |
 | `ai.score` | `ai.score` | verified | 0 | 0 |
+| `ai.skill` | `ai.skill` | verified | 0 | 0 |
 | `ai.true_false` | `ai.true_false` | verified | 0 | 0 |
 | `batch` | `batch` | verified | 0 | 0 |
 | `classify` | `classify` | verified | 0 | 0 |

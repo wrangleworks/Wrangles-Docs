@@ -153,7 +153,7 @@ a schema may require an argument even when Python provides a default.
 | Documentation group | `merge` |
 | Aliases | None |
 | Runtime symbol | `wrangles.recipe_wrangles.merge.to_list` |
-| Accepted schema revision | `bb47671ab023b3d3eb76fc42f07da4aaed056e2e` |
+| Accepted schema revision | `6d5a67eeae557c4db9703b32056543ae8fb0a8d8` |
 | Legacy UUID | `d5300fe7-c8a4-4a41-8f12-f2c1698678cc` |
 
 **Sources**

@@ -206,7 +206,7 @@ a schema may require an argument even when Python provides a default.
 | Documentation group | `extract` |
 | Aliases | None |
 | Runtime symbol | `wrangles.recipe_wrangles.extract.html` |
-| Accepted schema revision | `bb47671ab023b3d3eb76fc42f07da4aaed056e2e` |
+| Accepted schema revision | `6d5a67eeae557c4db9703b32056543ae8fb0a8d8` |
 | Legacy UUID | `728fc87a-a20d-4efa-833a-612e0b5eadc3` |
 
 **Sources**

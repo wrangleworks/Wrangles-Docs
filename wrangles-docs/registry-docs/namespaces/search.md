@@ -168,10 +168,10 @@ the [complete recipe schema](/schemas/recipes/registry/schema.json).
 | <span className="ww-param-group-label">Options</span> |  |  |  |  |
 | `queries` | Column containing one query string per row. Explode query lists before searching. | string | — | Yes |
 | `id` | Input row ID column, retained in metadata.input_row_id. | string | — | Yes |
-| `client` | The client parameter. | string; one of:<ul className="ww-param-enum-values"><li>serpapi</li></ul> | `"serpapi"` | No |
+| `client` | The client parameter. | string; one of:<ul className="ww-param-enum-values"><li>serpapi</li></ul> | `null` | No |
 | `api_key` | Search key; defaults to SERPAPI_API_KEY. | string | `null` | No |
-| `threads` | The threads parameter. | integer | `10` | No |
-| `include_raw_response` | Retain the untouched Markdown response including frontmatter under metadata.raw_response for trial capture and replay. | boolean | `false` | No |
+| `threads` | The threads parameter. | integer | — | No |
+| `include_raw_response` | Retain the untouched Markdown response including frontmatter under metadata.raw_response for trial capture and replay. | boolean | — | No |
 | `country` | Optional country code. Alias: gl. Null or empty means omit. | string, null | — | No |
 | `gl` | Optional country code; omitted unless supplied. | string, null | — | No |
 | `language` | Optional language code. Alias: hl. Null or empty means omit. | string, null | — | No |
@@ -220,7 +220,7 @@ a schema may require an argument even when Python provides a default.
 | Documentation group | `search` |
 | Aliases | None |
 | Runtime symbol | `wrangles.recipe_wrangles.search.ai_mode` |
-| Accepted schema revision | `bb47671ab023b3d3eb76fc42f07da4aaed056e2e` |
+| Accepted schema revision | `6d5a67eeae557c4db9703b32056543ae8fb0a8d8` |
 | Legacy UUID | None |
 
 **Sources**
@@ -447,7 +447,7 @@ a schema may require an argument even when Python provides a default.
 | Documentation group | `search` |
 | Aliases | None |
 | Runtime symbol | `wrangles.recipe_wrangles.search.find_links` |
-| Accepted schema revision | `bb47671ab023b3d3eb76fc42f07da4aaed056e2e` |
+| Accepted schema revision | `6d5a67eeae557c4db9703b32056543ae8fb0a8d8` |
 | Legacy UUID | `ec1f661b-2cbc-4a47-88e3-646179104376` |
 
 **Sources**
@@ -668,7 +668,7 @@ a schema may require an argument even when Python provides a default.
 | Documentation group | `search` |
 | Aliases | None |
 | Runtime symbol | `wrangles.recipe_wrangles.search.retrieve_link_content` |
-| Accepted schema revision | `bb47671ab023b3d3eb76fc42f07da4aaed056e2e` |
+| Accepted schema revision | `6d5a67eeae557c4db9703b32056543ae8fb0a8d8` |
 | Legacy UUID | `3d5faa87-9e96-48c0-8226-5ae566e8d76c` |
 
 **Sources**

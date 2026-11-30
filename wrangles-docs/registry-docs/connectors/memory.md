@@ -187,4 +187,4 @@ The memory connector allows saving dataframes and variables in memory for commun
 
 </details>
 
-[Machine-readable contract](/registry/connectors/memory.json) · [WranglesPY source commit](https://github.com/wrangleworks/WranglesPY/tree/bb47671ab023b3d3eb76fc42f07da4aaed056e2e)
+[Machine-readable contract](/registry/connectors/memory.json) · [WranglesPY source commit](https://github.com/wrangleworks/WranglesPY/tree/6d5a67eeae557c4db9703b32056543ae8fb0a8d8)

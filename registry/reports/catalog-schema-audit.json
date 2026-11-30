@@ -2,7 +2,7 @@
   "format": "catalog-schema-audit",
   "source": {
     "repository": "https://github.com/wrangleworks/WranglesPY",
-    "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+    "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
     "version": "1.20.5",
     "extraction": "static-python-ast"
   },
@@ -23,8 +23,8 @@
   ],
   "limitations": "Catalog contains no parameter contracts or structured operation list to compare. Alias meaning needs review. Full Registry configuration schemas are validated separately.",
   "summary": {
-    "rows": 152,
-    "passed": 149,
+    "rows": 154,
+    "passed": 151,
     "review_required": 2,
     "not_applicable": 1,
     "failed": 0,
@@ -33,14 +33,14 @@
   "missing_catalog_identities": [],
   "rows": [
     {
-      "catalog_key": "ai.answers",
-      "runtime_key": "ai.answers",
+      "catalog_key": "ai.agent",
+      "runtime_key": "ai.agent",
       "catalog_kind": "wrangle",
       "status": "passed",
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -55,7 +55,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -75,7 +75,22 @@
       ],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
+        "version": "1.20.5",
+        "extraction": "static-python-ast"
+      },
+      "schema_origin": "upstream-docstring",
+      "adjustments": []
+    },
+    {
+      "catalog_key": "ai.decisions",
+      "runtime_key": "ai.decisions",
+      "catalog_kind": "wrangle",
+      "status": "passed",
+      "issues": [],
+      "source": {
+        "repository": "https://github.com/wrangleworks/WranglesPY",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -95,7 +110,7 @@
       ],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -110,7 +125,22 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
+        "version": "1.20.5",
+        "extraction": "static-python-ast"
+      },
+      "schema_origin": "upstream-docstring",
+      "adjustments": []
+    },
+    {
+      "catalog_key": "ai.skill",
+      "runtime_key": "ai.skill",
+      "catalog_kind": "wrangle",
+      "status": "passed",
+      "issues": [],
+      "source": {
+        "repository": "https://github.com/wrangleworks/WranglesPY",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -125,7 +155,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -140,7 +170,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -160,7 +190,7 @@
       ],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -175,7 +205,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -190,7 +220,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -210,7 +240,7 @@
       ],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -238,7 +268,7 @@
       ],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -261,7 +291,7 @@
       ],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -276,7 +306,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -296,7 +326,7 @@
       ],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -311,7 +341,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -330,7 +360,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -348,7 +378,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -366,7 +396,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -383,7 +413,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -400,7 +430,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -417,7 +447,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -436,7 +466,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -453,7 +483,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -472,7 +502,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -489,7 +519,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -506,7 +536,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -523,7 +553,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -541,7 +571,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -558,7 +588,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -577,7 +607,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -594,7 +624,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -611,7 +641,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -628,7 +658,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -647,7 +677,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -665,7 +695,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -683,7 +713,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -702,7 +732,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -720,7 +750,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -737,7 +767,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -754,7 +784,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -771,7 +801,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -788,7 +818,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -807,7 +837,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -825,7 +855,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -844,7 +874,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -862,7 +892,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -879,7 +909,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -896,7 +926,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -914,7 +944,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -932,7 +962,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -949,7 +979,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -966,7 +996,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -985,7 +1015,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -1002,7 +1032,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -1019,7 +1049,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -1037,7 +1067,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -1055,7 +1085,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -1073,7 +1103,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -1091,7 +1121,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -1109,7 +1139,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -1126,7 +1156,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -1146,7 +1176,7 @@
       ],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -1163,7 +1193,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -1178,7 +1208,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -1193,7 +1223,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -1208,7 +1238,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -1223,7 +1253,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -1238,7 +1268,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -1253,7 +1283,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -1268,7 +1298,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -1283,7 +1313,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -1298,7 +1328,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -1313,7 +1343,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -1328,7 +1358,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -1343,7 +1373,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -1358,7 +1388,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -1378,7 +1408,7 @@
       ],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -1393,7 +1423,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -1408,7 +1438,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -1423,7 +1453,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -1438,7 +1468,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -1453,7 +1483,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -1468,7 +1498,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -1483,7 +1513,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -1498,7 +1528,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -1513,7 +1543,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -1528,7 +1558,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -1543,7 +1573,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -1563,7 +1593,7 @@
       ],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -1578,7 +1608,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -1593,7 +1623,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -1608,7 +1638,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -1628,7 +1658,7 @@
       ],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -1643,7 +1673,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -1663,7 +1693,7 @@
       ],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -1683,7 +1713,7 @@
       ],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -1698,7 +1728,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -1718,7 +1748,7 @@
       ],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -1733,7 +1763,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -1753,7 +1783,7 @@
       ],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -1768,7 +1798,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -1783,7 +1813,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -1798,7 +1828,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -1813,7 +1843,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -1843,7 +1873,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -1858,7 +1888,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -1873,7 +1903,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -1888,7 +1918,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -1903,7 +1933,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -1918,7 +1948,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -1933,7 +1963,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -1948,7 +1978,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -1963,7 +1993,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -1978,7 +2008,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -1993,7 +2023,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -2008,7 +2038,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -2028,7 +2058,7 @@
       ],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -2043,7 +2073,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -2063,7 +2093,7 @@
       ],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -2078,7 +2108,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -2093,7 +2123,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -2108,7 +2138,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -2123,7 +2153,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -2138,7 +2168,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -2153,7 +2183,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -2168,7 +2198,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -2183,7 +2213,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -2203,7 +2233,7 @@
       ],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -2218,7 +2248,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -2233,7 +2263,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -2248,7 +2278,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -2268,7 +2298,7 @@
       ],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -2283,7 +2313,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -2298,7 +2328,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -2313,7 +2343,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -2328,7 +2358,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -2348,7 +2378,7 @@
       ],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -2365,7 +2395,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -2380,7 +2410,7 @@
       "issues": [],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -2400,7 +2430,7 @@
       ],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -2420,7 +2450,7 @@
       ],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -2440,7 +2470,7 @@
       ],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -2464,7 +2494,7 @@
       ],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -2486,7 +2516,7 @@
       ],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -2506,7 +2536,7 @@
       ],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -2526,7 +2556,7 @@
       ],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -2546,7 +2576,7 @@
       ],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -2566,7 +2596,7 @@
       ],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -2586,7 +2616,7 @@
       ],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },
@@ -2606,7 +2636,7 @@
       ],
       "source": {
         "repository": "https://github.com/wrangleworks/WranglesPY",
-        "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+        "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
         "version": "1.20.5",
         "extraction": "static-python-ast"
       },

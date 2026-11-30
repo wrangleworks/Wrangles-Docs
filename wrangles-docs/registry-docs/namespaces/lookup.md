@@ -180,7 +180,7 @@ a schema may require an argument even when Python provides a default.
 | Documentation group | `lookup` |
 | Aliases | None |
 | Runtime symbol | `wrangles.recipe_wrangles.main.lookup` |
-| Accepted schema revision | `bb47671ab023b3d3eb76fc42f07da4aaed056e2e` |
+| Accepted schema revision | `6d5a67eeae557c4db9703b32056543ae8fb0a8d8` |
 | Legacy UUID | `b3339193-d1cc-4c89-8ed6-901efa6d81be` |
 
 **Sources**
@@ -396,7 +396,7 @@ a schema may require an argument even when Python provides a default.
 | Documentation group | `lookup` |
 | Aliases | None |
 | Runtime symbol | `wrangles.recipe_wrangles.lookup.key` |
-| Accepted schema revision | `bb47671ab023b3d3eb76fc42f07da4aaed056e2e` |
+| Accepted schema revision | `6d5a67eeae557c4db9703b32056543ae8fb0a8d8` |
 | Legacy UUID | None |
 
 **Sources**
@@ -612,7 +612,7 @@ a schema may require an argument even when Python provides a default.
 | Documentation group | `lookup` |
 | Aliases | None |
 | Runtime symbol | `wrangles.recipe_wrangles.lookup.semantic` |
-| Accepted schema revision | `bb47671ab023b3d3eb76fc42f07da4aaed056e2e` |
+| Accepted schema revision | `6d5a67eeae557c4db9703b32056543ae8fb0a8d8` |
 | Legacy UUID | None |
 
 **Sources**
