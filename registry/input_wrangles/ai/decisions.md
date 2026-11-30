@@ -536,6 +536,9 @@ sources:
     resource: >-
       https://github.com/wrangleworks/WranglesPY/blob/6d5a67eeae557c4db9703b32056543ae8fb0a8d8/wrangles/recipe_wrangles/ai.py
     title: WranglesPY schema
+  - id: example-runtime
+    resource: https://github.com/wrangleworks/WranglesPY/blob/6d5a67eeae557c4db9703b32056543ae8fb0a8d8/docs/ai_answers.md
+    title: WranglesPY AI decision guide and compatibility examples
 configuration_schema:
   type: object
   additionalProperties: false
@@ -979,4 +982,57 @@ schema_adjustments: []
 
 Answers any combination of `choose`, `score`, and `true_false` questions about the input with structured results. Accepts multiple named questions in one provider request per row. Question labels determine default output names. Configuration and cache identity retain the existing `ai.answers` role.
 
-Usage guidance and examples have not yet been reviewed.
+Combine named questions with `type: choose`, `type: score`, or `type: true_false`. Each question follows the output rules of its type. Questions for one row share a provider request.
+
+## Examples
+
+### Classify an issue and identify repeat contact
+
+Set `TYPESAFE_API_KEY` in the recipe execution environment. Declare `type` inside every question and quote the `"true"` and `"false"` criterion keys. `is_repeat_contact` contains a probability from 0 to 1. The input column remains in the result.
+
+The output below is illustrative. AI answers, confidence, and probabilities can vary.
+
+```yaml
+wrangles:
+  - ai.decisions:
+      input: Message
+      api_key: ${TYPESAFE_API_KEY}
+      questions:
+        issue_type:
+          type: choose
+          instructions: Which kind of issue is being reported?
+          criteria:
+            Bug: A feature behaves incorrectly or fails.
+            Account: Sign-in, access, or account administration.
+            Other: A request outside those categories.
+        is_repeat_contact:
+          type: true_false
+          instructions: Has the customer contacted support about this before?
+          criteria:
+            'true': Mentions an earlier attempt to contact support.
+            'false': Gives no indication of an earlier contact.
+```
+
+<div className="ww-sample-grid">
+
+<div className="ww-sample-panel">
+
+##### Input Sample
+
+| Message |
+| --- |
+| Export crashes in Safari. I have reported this twice already. |
+
+</div>
+
+<div className="ww-sample-panel">
+
+##### Output Sample
+
+| issue_type | issue_type_confidence | issue_type_probabilities | is_repeat_contact | is_repeat_contact_true_criteria |
+| --- | --- | --- | --- | --- |
+| Bug | 1.0 | `{"Bug": 1.0, "Account": 0.0, "Other": 0.0}` | 0.97 | Mentions an earlier attempt to contact support. |
+
+</div>
+
+</div>

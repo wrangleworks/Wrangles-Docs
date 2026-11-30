@@ -1219,7 +1219,7 @@
     }
   ],
   "examples": [],
-  "guidance": "Answers any combination of `choose`, `score`, and `true_false` questions about the input with structured results. Accepts multiple named questions in one provider request per row. Question labels determine default output names.\n\nCombine `choose`, `score`, and `true_false` questions in one wrangle. Each question must declare its `type`; its other rules follow that question type. Named questions for the same row share one provider request.\n\nGuidance adapted from the [original AI Wrangles documentation](https://wrangles.io/en/python/recipes/wrangles/ai). Parameter tables and nested validation rules are generated from the pinned WranglesPY schema, not maintained separately here.",
+  "guidance": "Answers any combination of `choose`, `score`, and `true_false` questions about the input with structured results. Accepts multiple named questions in one provider request per row. Question labels determine default output names.\n\nCombine `choose`, `score`, and `true_false` questions in one wrangle. Each question must declare its `type`; its other rules follow that question type. Named questions for the same row share one provider request.\n\nGuidance adapted from the [original AI Wrangles documentation](https://wrangles.io/en/python/recipes/wrangles/ai). Parameter tables and nested validation rules are generated from the pinned WranglesPY schema, not maintained separately here.\n\nUse `ai.decisions` for new recipes. `ai.answers` is its legacy compatibility name and accepts the same questions and output definitions.\n\n## Examples\n\n### Run a mixed question recipe with the legacy name\n\nSet `TYPESAFE_API_KEY` in the recipe execution environment. Declare `type` inside every question and quote the `\"true\"` and `\"false\"` criterion keys. `is_repeat_contact` contains a probability from 0 to 1. The input column remains in the result.\n\nThe output below is illustrative. AI answers, confidence, and probabilities can vary.\n\n```yaml\nwrangles:\n  - ai.answers:\n      input: Message\n      api_key: ${TYPESAFE_API_KEY}\n      questions:\n        issue_type:\n          type: choose\n          instructions: Which kind of issue is being reported?\n          criteria:\n            Bug: A feature behaves incorrectly or fails.\n            Account: Sign-in, access, or account administration.\n            Other: A request outside those categories.\n        is_repeat_contact:\n          type: true_false\n          instructions: Has the customer contacted support about this before?\n          criteria:\n            'true': Mentions an earlier attempt to contact support.\n            'false': Gives no indication of an earlier contact.\n```\n\n<div className=\"ww-sample-grid\">\n\n<div className=\"ww-sample-panel\">\n\n##### Input Sample\n\n| Message |\n| --- |\n| Export crashes in Safari. I have reported this twice already. |\n\n</div>\n\n<div className=\"ww-sample-panel\">\n\n##### Output Sample\n\n| issue_type | issue_type_confidence | issue_type_probabilities | is_repeat_contact | is_repeat_contact_true_criteria |\n| --- | --- | --- | --- | --- |\n| Bug | 1.0 | `{\"Bug\": 1.0, \"Account\": 0.0, \"Other\": 0.0}` | 0.97 | Mentions an earlier attempt to contact support. |\n\n</div>\n\n</div>",
   "sources": [
     {
       "id": "original-docs",
@@ -1230,6 +1230,11 @@
       "id": "schema",
       "resource": "https://github.com/wrangleworks/WranglesPY/blob/bd5f88fba479ec406b409cb2880689c54e72b298/wrangles/recipe_wrangles/ai.py",
       "title": "WranglesPY schema"
+    },
+    {
+      "id": "example-runtime",
+      "resource": "https://github.com/wrangleworks/WranglesPY/blob/6d5a67eeae557c4db9703b32056543ae8fb0a8d8/docs/ai_answers.md",
+      "title": "WranglesPY AI decision guide and compatibility examples"
     }
   ]
 }

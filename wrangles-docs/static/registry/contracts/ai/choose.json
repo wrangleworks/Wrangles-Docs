@@ -645,7 +645,7 @@
     }
   ],
   "examples": [],
-  "guidance": "Answers which option best fits the input, with the choice, confidence, and complete probabilities. Accepts multiple named questions in one provider request per row. Question labels determine default output names.\n\nDefine named questions with `instructions` and a `criteria` object whose keys are the available choices. Each ordinary question returns the selected choice, confidence, and probabilities.\n\nUse `api_key: ${TYPESAFE_API_KEY}` to supply your Typesafe credential. The key can also be read from the `TYPESAFE_API_KEY` environment variable.\n\nGuidance adapted from the [original AI Wrangles documentation](https://wrangles.io/en/python/recipes/wrangles/ai). Parameter tables and nested validation rules are generated from the pinned WranglesPY schema, not maintained separately here.",
+  "guidance": "Answers which option best fits the input, with the choice, confidence, and complete probabilities. Accepts multiple named questions in one provider request per row. Question labels determine default output names.\n\nDefine named questions with `instructions` and a `criteria` object whose keys are the available choices. Each ordinary question returns the selected choice, confidence, and probabilities.\n\nUse `api_key: ${TYPESAFE_API_KEY}` to supply your Typesafe credential. The key can also be read from the `TYPESAFE_API_KEY` environment variable.\n\nGuidance adapted from the [original AI Wrangles documentation](https://wrangles.io/en/python/recipes/wrangles/ai). Parameter tables and nested validation rules are generated from the pinned WranglesPY schema, not maintained separately here.\n\n## Examples\n\n### Route a support message\n\nSet `TYPESAFE_API_KEY` in the recipe execution environment. The question label creates the three output column names. The input column remains in the result.\n\nThe output below is illustrative. AI choices, confidence, and probabilities can vary.\n\n```yaml\nwrangles:\n  - ai.choose:\n      input: Message\n      api_key: ${TYPESAFE_API_KEY}\n      questions:\n        department:\n          instructions: Which department should handle this message?\n          criteria:\n            Billing: Charges, invoices, and refunds for payment errors.\n            Delivery: Parcel tracking and delivery problems.\n            Returns: Returning or exchanging a product.\n```\n\n<div className=\"ww-sample-grid\">\n\n<div className=\"ww-sample-panel\">\n\n##### Input Sample\n\n| Message |\n| --- |\n| The invoice lists two charges for one order. Please refund the extra charge. |\n\n</div>\n\n<div className=\"ww-sample-panel\">\n\n##### Output Sample\n\n| department | department_confidence | department_probabilities |\n| --- | --- | --- |\n| Billing | 1.0 | `{\"Billing\": 1.0, \"Delivery\": 0.0, \"Returns\": 0.0}` |\n\n</div>\n\n</div>",
   "sources": [
     {
       "id": "original-docs",
@@ -656,6 +656,11 @@
       "id": "schema",
       "resource": "https://github.com/wrangleworks/WranglesPY/blob/bd5f88fba479ec406b409cb2880689c54e72b298/wrangles/recipe_wrangles/ai.py",
       "title": "WranglesPY schema"
+    },
+    {
+      "id": "example-runtime",
+      "resource": "https://github.com/wrangleworks/WranglesPY/blob/6d5a67eeae557c4db9703b32056543ae8fb0a8d8/docs/ai_answers.md",
+      "title": "WranglesPY AI decision guide and examples"
     }
   ]
 }

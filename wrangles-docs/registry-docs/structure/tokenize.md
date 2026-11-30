@@ -14,7 +14,7 @@ import CopyableCode from '@site/src/components/CopyableCode';
 
 Split text into tokens. A variety of methods are available. The default method is to split on spaces.
 
-Usage guidance and examples have not yet been reviewed.
+Use `method: space` to split each cell into a list of words. Give a separate `output` column to keep the original text. Each input column requires one corresponding output column.
 
 <details className="ww-field-disclosure">
 
@@ -84,7 +84,41 @@ the [complete recipe schema](/schemas/recipes/registry/schema.json).
 
 </details>
 
+## Examples
 
+### Split product descriptions into word lists
+
+Each `Tokens` cell contains a list. The original `Description` column remains in the result.
+
+```yaml
+wrangles:
+  - structure.tokenize:
+      input: Description
+      output: Tokens
+      method: space
+```
+
+<div className="ww-sample-grid">
+
+<div className="ww-sample-panel ww-sample-panel--input" data-sample-role="input">
+
+| Description |
+| --- |
+| red steel bolt |
+| blue plastic cap |
+
+</div>
+
+<div className="ww-sample-panel ww-sample-panel--output" data-sample-role="output">
+
+| Tokens |
+| --- |
+| `["red", "steel", "bolt"]` |
+| `["blue", "plastic", "cap"]` |
+
+</div>
+
+</div>
 
 <details className="ww-field-disclosure">
 
@@ -147,5 +181,6 @@ a schema may require an argument even when Python provides a default.
 **Sources**
 
 - [WranglesPY schema](https://github.com/wrangleworks/WranglesPY/blob/bb47671ab023b3d3eb76fc42f07da4aaed056e2e/wrangles/recipe_wrangles/structure.py)
+- [WranglesPY tokenization implementation](https://github.com/wrangleworks/WranglesPY/blob/6d5a67eeae557c4db9703b32056543ae8fb0a8d8/wrangles/recipe_wrangles/split.py)
 
 </details>

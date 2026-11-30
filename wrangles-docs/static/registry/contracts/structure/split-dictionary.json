@@ -193,12 +193,17 @@
     }
   ],
   "examples": [],
-  "guidance": "Split one or more dictionaries into columns.\nThe dictionary keys will be returned as the new column headers.\nDictionary keys are case-sensitive. With multiple input columns,\nlater dictionaries overwrite earlier keys before defaults are applied.\n\nUsage guidance and examples have not yet been reviewed.",
+  "guidance": "Split one or more dictionaries into columns.\nThe dictionary keys will be returned as the new column headers.\nDictionary keys are case-sensitive. With multiple input columns,\nlater dictionaries overwrite earlier keys before defaults are applied.\n\nUse `output` to select keys and optionally rename the destination columns. With multiple input columns, later dictionaries take precedence. `default` fills missing or null top-level keys using their original names.\n\n## Examples\n\n### Extract product fields and fill a missing brand\n\nThe original `Product` column remains in the result. The `brand` default is applied before the key is renamed to `Brand`.\n\n```yaml\nwrangles:\n  - structure.split_dictionary:\n      input: Product\n      output:\n        - brand: Brand\n        - code: Code\n      default:\n        brand: Unknown\n```\n\n<div className=\"ww-sample-grid\">\n\n<div className=\"ww-sample-panel\">\n\n##### Input Sample\n\n| Product |\n| --- |\n| `{\"brand\": \"Acme\", \"code\": \"P-100\"}` |\n| `{\"code\": \"V-200\"}` |\n\n</div>\n\n<div className=\"ww-sample-panel\">\n\n##### Output Sample\n\n| Brand | Code |\n| --- | --- |\n| Acme | P-100 |\n| Unknown | V-200 |\n\n</div>\n\n</div>",
   "sources": [
     {
       "id": "schema",
       "resource": "https://github.com/wrangleworks/WranglesPY/blob/bb47671ab023b3d3eb76fc42f07da4aaed056e2e/wrangles/recipe_wrangles/structure.py",
       "title": "WranglesPY schema"
+    },
+    {
+      "id": "example-runtime",
+      "resource": "https://github.com/wrangleworks/WranglesPY/blob/6d5a67eeae557c4db9703b32056543ae8fb0a8d8/wrangles/recipe_wrangles/split.py",
+      "title": "WranglesPY dictionary splitting implementation"
     }
   ]
 }

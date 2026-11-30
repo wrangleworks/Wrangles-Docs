@@ -611,7 +611,7 @@
     }
   ],
   "examples": [],
-  "guidance": "Answers where the input falls along ordered criteria, with the native score, confidence, and complete probabilities. Accepts multiple named questions in one provider request per row. Question labels determine default output names.\n\nDefine named questions with `instructions` and an ordered list of `criteria`. The order determines the zero-based score positions. Each ordinary question returns the score, confidence, and probabilities.\n\nColumn references in instructions can use `{{ column_name }}`. Use `for_each` when a question should evaluate candidates stored in a list or dictionary column.\n\nGuidance adapted from the [original AI Wrangles documentation](https://wrangles.io/en/python/recipes/wrangles/ai). Parameter tables and nested validation rules are generated from the pinned WranglesPY schema, not maintained separately here.",
+  "guidance": "Answers where the input falls along ordered criteria, with the native score, confidence, and complete probabilities. Accepts multiple named questions in one provider request per row. Question labels determine default output names.\n\nDefine named questions with `instructions` and an ordered list of `criteria`. The order determines the zero-based score positions. Each ordinary question returns the score, confidence, and probabilities.\n\nColumn references in instructions can use `{{ column_name }}`. Use `for_each` when a question should evaluate candidates stored in a list or dictionary column.\n\nGuidance adapted from the [original AI Wrangles documentation](https://wrangles.io/en/python/recipes/wrangles/ai). Parameter tables and nested validation rules are generated from the pinned WranglesPY schema, not maintained separately here.\n\n## Examples\n\n### Score the severity of a support issue\n\nSet `TYPESAFE_API_KEY` in the recipe execution environment. Criteria positions start at zero. This illustrative score is `0 × 0.0 + 1 × 0.6 + 2 × 0.4 = 1.4`; it can fall between levels. The probability dictionary uses the exact criterion descriptions as keys. The input column remains in the result.\n\nAI scores, confidence, and probabilities can vary.\n\n```yaml\nwrangles:\n  - ai.score:\n      input: Message\n      api_key: ${TYPESAFE_API_KEY}\n      questions:\n        bug_severity:\n          instructions: How much does this issue prevent users from completing their work?\n          criteria:\n            - Appearance issue; work is unaffected.\n            - A feature fails; another method remains available.\n            - Work cannot continue using any available method.\n```\n\n<div className=\"ww-sample-grid\">\n\n<div className=\"ww-sample-panel\">\n\n##### Input Sample\n\n| Message |\n| --- |\n| Export crashes in Safari but works in Chrome. Some users cannot switch browsers. |\n\n</div>\n\n<div className=\"ww-sample-panel\">\n\n##### Output Sample\n\n| bug_severity | bug_severity_confidence | bug_severity_probabilities |\n| --- | --- | --- |\n| 1.4 | 0.4 | `{\"Appearance issue; work is unaffected.\": 0.0, \"A feature fails; another method remains available.\": 0.6, \"Work cannot continue using any available method.\": 0.4}` |\n\n</div>\n\n</div>",
   "sources": [
     {
       "id": "original-docs",
@@ -622,6 +622,11 @@
       "id": "schema",
       "resource": "https://github.com/wrangleworks/WranglesPY/blob/bd5f88fba479ec406b409cb2880689c54e72b298/wrangles/recipe_wrangles/ai.py",
       "title": "WranglesPY schema"
+    },
+    {
+      "id": "example-runtime",
+      "resource": "https://github.com/wrangleworks/WranglesPY/blob/6d5a67eeae557c4db9703b32056543ae8fb0a8d8/docs/ai_answers.md",
+      "title": "WranglesPY AI decision guide and examples"
     }
   ]
 }

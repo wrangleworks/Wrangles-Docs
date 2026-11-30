@@ -311,12 +311,17 @@
     }
   ],
   "examples": [],
-  "guidance": "Apply instructions or a local Skill to the complete supplied dataframe using the optional local Copilot SDK and OpenAI BYOK.\n\nUsage guidance and examples have not yet been reviewed.",
+  "guidance": "Apply instructions or a local Skill to the complete supplied dataframe using the optional local Copilot SDK and OpenAI BYOK.\n\nApply a named local Skill using the same typed `output` format as `ai.agent`. `skill` selects the local Skill name. `model` selects the inference model. The recipe runs across the complete supplied dataframe and preserves the original columns and row order.\n\nRunning this example requires the optional `wrangles[agent]` runtime and an `OPENAI_API_KEY` in the recipe execution environment. The Skill files must also be available on the computer or server that executes the recipe.\n\nCreate this folder in the directory from which you run the recipe:\n\n```text\nproduct-skills/\n  plugin.json\n  skills/\n    normalize-products/\n      SKILL.md\n```\n\nSave the following as `product-skills/plugin.json`:\n\n```json\n{\n  \"$schema\": \"https://agent-plugins.org/schemas/1.0.0/plugin.schema.json\",\n  \"name\": \"product-cleanup\"\n}\n```\n\nSave the following as `product-skills/skills/normalize-products/SKILL.md`:\n\n```markdown\n---\nname: normalize-products\ndescription: Normalize product names and count matching rows.\n---\n\nTitle-case Description into Name. Count matching normalized names across all supplied rows into Count.\n```\n\nSet `skill_package` to the folder containing `plugin.json`. Relative paths are resolved from the recipe process's working directory. You can also set `WRANGLES_AGENT_PLUGIN` to that folder and omit `skill_package`.\n\n## Examples\n\n### Apply a reusable product cleanup Skill\n\nThe output below illustrates the transformation defined by the local Skill. A hosted runner needs the same Skill folder at its configured path, along with the optional runtime and AI credentials.\n\n```yaml\nwrangles:\n  - ai.skill:\n      input: Description\n      output:\n        Name:\n          type: string\n          description: Product description in title case.\n        Count:\n          type: integer\n          description: Number of rows with the same normalized Name.\n      skill: normalize-products\n      skill_package: ./product-skills\n      api_key: ${OPENAI_API_KEY}\n```\n\n<div className=\"ww-sample-grid\">\n\n<div className=\"ww-sample-panel\">\n\n##### Input Sample\n\n| Description |\n| --- |\n| PUMP seal |\n| valve kit |\n| pump SEAL |\n\n</div>\n\n<div className=\"ww-sample-panel\">\n\n##### Output Sample\n\n| Name | Count |\n| --- | --- |\n| Pump Seal | 2 |\n| Valve Kit | 1 |\n| Pump Seal | 2 |\n\n</div>\n\n</div>",
   "sources": [
     {
       "id": "schema",
       "resource": "https://github.com/wrangleworks/WranglesPY/blob/6d5a67eeae557c4db9703b32056543ae8fb0a8d8/wrangles/recipe_wrangles/ai.py",
       "title": "WranglesPY schema"
+    },
+    {
+      "id": "example-runtime",
+      "resource": "https://github.com/wrangleworks/WranglesPY/blob/6d5a67eeae557c4db9703b32056543ae8fb0a8d8/tests/recipes/wrangles/test_ai_runtime.py",
+      "title": "WranglesPY local Skill package and acceptance examples"
     }
   ]
 }

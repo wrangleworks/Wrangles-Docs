@@ -263,7 +263,47 @@ the [complete recipe schema](/schemas/recipes/registry/schema.json).
 
 </details>
 
+## Examples
 
+### Score the severity of a support issue
+
+Set `TYPESAFE_API_KEY` in the recipe execution environment. Criteria positions start at zero. This illustrative score is `0 × 0.0 + 1 × 0.6 + 2 × 0.4 = 1.4`; it can fall between levels. The probability dictionary uses the exact criterion descriptions as keys. The input column remains in the result.
+
+AI scores, confidence, and probabilities can vary.
+
+```yaml
+wrangles:
+  - ai.score:
+      input: Message
+      api_key: ${TYPESAFE_API_KEY}
+      questions:
+        bug_severity:
+          instructions: How much does this issue prevent users from completing their work?
+          criteria:
+            - Appearance issue; work is unaffected.
+            - A feature fails; another method remains available.
+            - Work cannot continue using any available method.
+```
+
+<div className="ww-sample-grid">
+
+<div className="ww-sample-panel ww-sample-panel--input" data-sample-role="input">
+
+| Message |
+| --- |
+| Export crashes in Safari but works in Chrome. Some users cannot switch browsers. |
+
+</div>
+
+<div className="ww-sample-panel ww-sample-panel--output" data-sample-role="output">
+
+| bug_severity | bug_severity_confidence | bug_severity_probabilities |
+| --- | --- | --- |
+| 1.4 | 0.4 | `{"Appearance issue; work is unaffected.": 0.0, "A feature fails; another method remains available.": 0.6, "Work cannot continue using any available method.": 0.4}` |
+
+</div>
+
+</div>
 
 <details className="ww-field-disclosure">
 
@@ -336,5 +376,6 @@ a schema may require an argument even when Python provides a default.
 
 - [AI Wrangles — original documentation](https://wrangles.io/en/python/recipes/wrangles/ai)
 - [WranglesPY schema](https://github.com/wrangleworks/WranglesPY/blob/bd5f88fba479ec406b409cb2880689c54e72b298/wrangles/recipe_wrangles/ai.py)
+- [WranglesPY AI decision guide and examples](https://github.com/wrangleworks/WranglesPY/blob/6d5a67eeae557c4db9703b32056543ae8fb0a8d8/docs/ai_answers.md)
 
 </details>

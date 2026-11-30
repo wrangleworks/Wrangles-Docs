@@ -150,6 +150,9 @@ sources:
     resource: >-
       https://github.com/wrangleworks/WranglesPY/blob/6d5a67eeae557c4db9703b32056543ae8fb0a8d8/wrangles/recipe_wrangles/ai.py
     title: WranglesPY schema
+  - id: example-runtime
+    resource: https://github.com/wrangleworks/WranglesPY/blob/6d5a67eeae557c4db9703b32056543ae8fb0a8d8/tests/recipes/wrangles/test_ai_runtime.py
+    title: WranglesPY dataframe agent acceptance examples
 configuration_schema:
   type: object
   additionalProperties: false
@@ -256,4 +259,56 @@ schema_adjustments: []
 
 Apply instructions or a local Skill to the complete supplied dataframe using the optional local Copilot SDK and OpenAI BYOK.
 
-Usage guidance and examples have not yet been reviewed.
+Select the columns with `input` and declare each destination column and its type in `output`. The agent receives the complete supplied dataframe, so it can compare and count values across rows. Original columns and row order are preserved.
+
+Running this example requires the optional `wrangles[agent]` runtime and an `OPENAI_API_KEY` in the recipe execution environment. A hosted runner must have those dependencies and credentials configured before it can run this example.
+
+## Examples
+
+### Normalize product names and count matching rows
+
+The output below illustrates the requested transformation. The agent uses dataframe tools for capitalization and counting; completing the live recipe requires the configured AI runtime.
+
+```yaml
+wrangles:
+  - ai.agent:
+      input: Description
+      output:
+        Name:
+          type: string
+          description: Product description in title case.
+        Count:
+          type: integer
+          description: Number of rows with the same normalized Name.
+      instructions: Title-case Description into Name. Count matching normalized names across
+        all supplied rows into Count.
+      api_key: ${OPENAI_API_KEY}
+```
+
+<div className="ww-sample-grid">
+
+<div className="ww-sample-panel">
+
+##### Input Sample
+
+| Description |
+| --- |
+| PUMP seal |
+| valve kit |
+| pump SEAL |
+
+</div>
+
+<div className="ww-sample-panel">
+
+##### Output Sample
+
+| Name | Count |
+| --- | --- |
+| Pump Seal | 2 |
+| Valve Kit | 1 |
+| Pump Seal | 2 |
+
+</div>
+
+</div>
