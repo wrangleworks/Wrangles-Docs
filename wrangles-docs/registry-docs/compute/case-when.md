@@ -236,7 +236,7 @@ a schema may require an argument even when Python provides a default.
 | Documentation group | `compute` |
 | Aliases | None |
 | Runtime symbol | `wrangles.recipe_wrangles.compute.case_when` |
-| Accepted schema revision | `bb47671ab023b3d3eb76fc42f07da4aaed056e2e` |
+| Accepted schema revision | `6d5a67eeae557c4db9703b32056543ae8fb0a8d8` |
 | Legacy UUID | `9a9662e4-53d1-4932-8adf-bc3e7aa364ad` |
 
 **Sources**

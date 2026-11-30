@@ -251,7 +251,7 @@ a schema may require an argument even when Python provides a default.
 | Documentation group | `compare` |
 | Aliases | None |
 | Runtime symbol | `wrangles.recipe_wrangles.compare.lists` |
-| Accepted schema revision | `bb47671ab023b3d3eb76fc42f07da4aaed056e2e` |
+| Accepted schema revision | `6d5a67eeae557c4db9703b32056543ae8fb0a8d8` |
 | Legacy UUID | `a393225e-7ccf-4708-83f8-d5abd6ba9b1e` |
 
 **Sources**
@@ -629,7 +629,7 @@ a schema may require an argument even when Python provides a default.
 | Documentation group | `compare` |
 | Aliases | None |
 | Runtime symbol | `wrangles.recipe_wrangles.compare.text` |
-| Accepted schema revision | `bb47671ab023b3d3eb76fc42f07da4aaed056e2e` |
+| Accepted schema revision | `6d5a67eeae557c4db9703b32056543ae8fb0a8d8` |
 | Legacy UUID | `31905b74-ce58-45cd-8add-821cc04ab946` |
 
 **Sources**
@@ -804,7 +804,7 @@ a schema may require an argument even when Python provides a default.
 | Documentation group | `compare` |
 | Aliases | None |
 | Runtime symbol | `wrangles.recipe_wrangles.main.similarity` |
-| Accepted schema revision | `bb47671ab023b3d3eb76fc42f07da4aaed056e2e` |
+| Accepted schema revision | `6d5a67eeae557c4db9703b32056543ae8fb0a8d8` |
 | Legacy UUID | `7c733344-4cce-4938-8013-53742fb46a90` |
 
 **Sources**

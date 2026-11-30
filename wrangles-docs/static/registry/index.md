@@ -13,9 +13,12 @@ This is the public, agent-readable pre-production bundle. Use `manifest.json`
 for structured discovery.
 
 - [`accordion`](wrangles/_root/accordion.md): Apply a series of wrangles to column(s) containing lists. The wrangles will be applied to each element in the list and the results will be returned back as a list.
+- [`ai.agent`](wrangles/ai/agent.md): Apply instructions or a local Skill to the complete supplied dataframe using the optional local Copilot SDK and OpenAI BYOK.
 - [`ai.answers`](wrangles/ai/answers.md): Answers any combination of `choose`, `score`, and `true_false` questions about the input with structured results. Accepts multiple named questions in one provider request per row. Question labels determine default output names.
 - [`ai.choose`](wrangles/ai/choose.md): Answers which option best fits the input, with the choice, confidence, and complete probabilities. Accepts multiple named questions in one provider request per row. Question labels determine default output names.
+- [`ai.decisions`](wrangles/ai/decisions.md): Answers any combination of `choose`, `score`, and `true_false` questions about the input with structured results. Accepts multiple named questions in one provider request per row. Question labels determine default output names. Configuration and cache identity retain the existing `ai.answers` role.
 - [`ai.score`](wrangles/ai/score.md): Answers where the input falls along ordered criteria, with the native score, confidence, and complete probabilities. Accepts multiple named questions in one provider request per row. Question labels determine default output names.
+- [`ai.skill`](wrangles/ai/skill.md): Apply instructions or a local Skill to the complete supplied dataframe using the optional local Copilot SDK and OpenAI BYOK.
 - [`ai.true_false`](wrangles/ai/true-false.md): Answers how likely a statement is to be true for the input, with probability_true and the supplied true_criteria. Accepts multiple named questions in one provider request per row. Question labels determine default output names.
 - [`batch`](wrangles/_root/batch.md): Split the data into batches for executing a list of wrangles. Use this in situations such as where the intermediate data is too large to fit in memory.
 - [`classify`](wrangles/_root/classify.md): Run classify wrangles on the specified columns. Requires WrangleWorks Account and Subscription.

@@ -412,11 +412,15 @@ parameters:
     required: false
     runtime_default: null
   - name: api_key
-    description: Typesafe API key; defaults to TYPESAFE_API_KEY.
+    description: >-
+      Provider API key; defaults to TYPESAFE_API_KEY or OPENROUTER_API_KEY for the selected
+      provider.
     param_group: Options
     schema:
       type: string
-      description: Typesafe API key; defaults to TYPESAFE_API_KEY.
+      description: >-
+        Provider API key; defaults to TYPESAFE_API_KEY or OPENROUTER_API_KEY for the selected
+        provider.
     runtime_required: false
     required: false
     runtime_default: null
@@ -430,13 +434,19 @@ parameters:
     required: false
     runtime_default: null
   - name: provider
-    description: Provider resolved through the AI catalog; currently typesafe.
+    description: >-
+      The packaged default is TypeSafe. Composite decisions also accept Microsoft as the model
+      owner.
     param_group: Options
     schema:
       type: string
       enum:
         - typesafe
-      description: Provider resolved through the AI catalog; currently typesafe.
+        - openrouter
+        - microsoft
+      description: >-
+        The packaged default is TypeSafe. Composite decisions also accept Microsoft as the model
+        owner.
     runtime_required: false
     required: false
     runtime_default: null
@@ -447,6 +457,7 @@ parameters:
       type: string
       enum:
         - systemone
+        - decisions
       description: Provider protocol selected through the AI catalog.
     runtime_required: false
     required: false
@@ -483,14 +494,14 @@ parameters:
     runtime_default: null
   - name: cache
     description: >-
-      Reuse identical successful requests through the shared AI cache. Off by default for Typesafe;
-      set true to enable.
+      Reuse identical successful requests through the shared AI cache. Off by default for these
+      wrangles; set true to enable.
     param_group: Options
     schema:
       type: boolean
       description: >-
-        Reuse identical successful requests through the shared AI cache. Off by default for
-        Typesafe; set true to enable.
+        Reuse identical successful requests through the shared AI cache. Off by default for these
+        wrangles; set true to enable.
     runtime_required: false
     required: false
     runtime_default: null
@@ -504,6 +515,20 @@ parameters:
     runtime_required: false
     required: false
     runtime_default: null
+  - name: decimals
+    description: >-
+      Decimal places for returned scores, confidence, and probabilities, including for_each answers.
+      The packaged default is 2. Applies to output only.
+    param_group: Options
+    schema:
+      type: integer
+      minimum: 0
+      default: 2
+      description: >-
+        Decimal places for returned scores, confidence, and probabilities, including for_each
+        answers. The packaged default is 2. Applies to output only.
+    runtime_required: false
+    required: false
 examples: []
 sources:
   - id: original-docs
@@ -519,11 +544,12 @@ configuration_schema:
   required:
     - questions
   catalog_id: '149'
-  status: active
+  status: legacy
   description: >-
-    Answers any combination of `choose`, `score`, and `true_false` questions about the input with
-    structured results. Accepts multiple named questions in one provider request per row. Question
-    labels determine default output names.
+    Compatibility alias for `ai.decisions`. Answers any combination of `choose`, `score`, and
+    `true_false` questions about the input with structured results. Accepts multiple named questions
+    in one provider request per row. Question labels determine default output names. Configuration
+    and cache identity retain the existing `ai.answers` role.
   properties:
     input:
       type:
@@ -892,7 +918,9 @@ configuration_schema:
       description: Questions to answer for each input row, keyed by their distinct labels.
     api_key:
       type: string
-      description: Typesafe API key; defaults to TYPESAFE_API_KEY.
+      description: >-
+        Provider API key; defaults to TYPESAFE_API_KEY or OPENROUTER_API_KEY for the selected
+        provider.
     model:
       type: string
       description: Model ID; defaults to this wrangle's AI catalog selection.
@@ -900,11 +928,16 @@ configuration_schema:
       type: string
       enum:
         - typesafe
-      description: Provider resolved through the AI catalog; currently typesafe.
+        - openrouter
+        - microsoft
+      description: >-
+        The packaged default is TypeSafe. Composite decisions also accept Microsoft as the model
+        owner.
     protocol:
       type: string
       enum:
         - systemone
+        - decisions
       description: Provider protocol selected through the AI catalog.
     threads:
       type: integer
@@ -918,11 +951,18 @@ configuration_schema:
       type: integer
       minimum: 0
       description: Additional attempts for retryable failures; defaults to the AI catalog.
+    decimals:
+      type: integer
+      minimum: 0
+      default: 2
+      description: >-
+        Decimal places for returned scores, confidence, and probabilities, including for_each
+        answers. The packaged default is 2. Applies to output only.
     cache:
       type: boolean
       description: >-
-        Reuse identical successful requests through the shared AI cache. Off by default for
-        Typesafe; set true to enable.
+        Reuse identical successful requests through the shared AI cache. Off by default for these
+        wrangles; set true to enable.
     cache_ttl:
       type: number
       exclusiveMinimum: 0

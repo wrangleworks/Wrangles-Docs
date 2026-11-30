@@ -5,17 +5,17 @@
   "runtime_source": {
     "repository": "https://github.com/wrangleworks/WranglesPY",
     "version": "1.20.5",
-    "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e"
+    "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8"
   },
   "summary": {
-    "runtime_entries": 111,
-    "embedded_schema_entries": 109,
-    "normalized_registry_entries": 111,
+    "runtime_entries": 114,
+    "embedded_schema_entries": 112,
+    "normalized_registry_entries": 114,
     "entries_with_upstream_schema_issues": 32,
-    "unmodified_upstream_schemas": 105,
+    "unmodified_upstream_schemas": 108,
     "corrected_upstream_schemas": 5,
     "derived_schema_fallbacks": 2,
-    "normalized_verified_entries": 111,
+    "normalized_verified_entries": 114,
     "normalized_conflicting_entries": 0,
     "normalized_entries_with_embedded_schema_differences": 0,
     "runtime_entries_without_embedded_schema": 2,
@@ -26,6 +26,18 @@
       "wrangle_key": "accordion",
       "matched_runtime_keys": [
         "accordion"
+      ],
+      "status": "verified",
+      "runtime_issues": [],
+      "embedded_schema_differences": [],
+      "upstream_schema_issues": [],
+      "schema_origin": "upstream-docstring",
+      "schema_adjustments": []
+    },
+    {
+      "wrangle_key": "ai.agent",
+      "matched_runtime_keys": [
+        "ai.agent"
       ],
       "status": "verified",
       "runtime_issues": [],
@@ -59,9 +71,33 @@
       "schema_adjustments": []
     },
     {
+      "wrangle_key": "ai.decisions",
+      "matched_runtime_keys": [
+        "ai.decisions"
+      ],
+      "status": "verified",
+      "runtime_issues": [],
+      "embedded_schema_differences": [],
+      "upstream_schema_issues": [],
+      "schema_origin": "upstream-docstring",
+      "schema_adjustments": []
+    },
+    {
       "wrangle_key": "ai.score",
       "matched_runtime_keys": [
         "ai.score"
+      ],
+      "status": "verified",
+      "runtime_issues": [],
+      "embedded_schema_differences": [],
+      "upstream_schema_issues": [],
+      "schema_origin": "upstream-docstring",
+      "schema_adjustments": []
+    },
+    {
+      "wrangle_key": "ai.skill",
+      "matched_runtime_keys": [
+        "ai.skill"
       ],
       "status": "verified",
       "runtime_issues": [],

@@ -24,7 +24,7 @@ root-level compatibility keys remain in their existing documentation group.
 | [Compare](/py/namespaces/compare) | 3 | Compare wrangles and compatibility entries. |
 | [Compute](/py/namespaces/compute) | 6 | Compute wrangles and compatibility entries. |
 | [Search](/py/namespaces/search) | 3 | Search wrangles and compatibility entries. |
-| [AI](/py/namespaces/ai) | 6 | AI wrangles and compatibility entries. |
+| [AI](/py/namespaces/ai) | 9 | AI wrangles and compatibility entries. |
 | [Generate](/py/namespaces/generate) | 1 | Generate wrangles and compatibility entries. |
 | [Lookup](/py/namespaces/lookup) | 3 | Lookup wrangles and compatibility entries. |
 | [Standardize](/py/namespaces/standardize) | 3 | Standardize wrangles and compatibility entries. |

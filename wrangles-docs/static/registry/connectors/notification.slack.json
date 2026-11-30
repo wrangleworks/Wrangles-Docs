@@ -9,7 +9,7 @@
   "title": "Slack",
   "source": {
     "repository": "https://github.com/wrangleworks/WranglesPY",
-    "revision": "bb47671ab023b3d3eb76fc42f07da4aaed056e2e",
+    "revision": "6d5a67eeae557c4db9703b32056543ae8fb0a8d8",
     "version": "1.20.5",
     "extraction": "static-python-ast"
   },

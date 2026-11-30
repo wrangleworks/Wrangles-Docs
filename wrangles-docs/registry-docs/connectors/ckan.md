@@ -206,4 +206,4 @@ Write a file to a dataset in CKAN
 
 </details>
 
-[Machine-readable contract](/registry/connectors/ckan.json) · [WranglesPY source commit](https://github.com/wrangleworks/WranglesPY/tree/bb47671ab023b3d3eb76fc42f07da4aaed056e2e)
+[Machine-readable contract](/registry/connectors/ckan.json) · [WranglesPY source commit](https://github.com/wrangleworks/WranglesPY/tree/6d5a67eeae557c4db9703b32056543ae8fb0a8d8)
