@@ -80,7 +80,7 @@ class SyncTests(unittest.TestCase):
         changes, skipped = plan(schema(entries), [row()], list(entries))
         self.assertEqual(skipped, [])
         updated = {**row(), **{k: v for k, v in changes[0].items() if k != 'action'}}
-        self.assertEqual(updated['catalog_key'], 'split.dictionary')
+        self.assertEqual(updated['catalog_key'], 'structure.split_dictionary')
         self.assertEqual(updated['wranglesPY_key'], 'structure.split_dictionary')
         self.assertEqual(updated['history'], {'split.dictionary': {'status': 'legacy', 'catalog_key': 'split.dictionary'}})
         self.assertEqual(updated['status'], 'active')
@@ -96,6 +96,7 @@ class SyncTests(unittest.TestCase):
         self.assertEqual(changes[0]['history'], {'split.dictionary': {'status': 'not active', 'catalog_key': 'split.dictionary'}})
         entries = {'structure.split_dictionary': metadata()}
         changes, _ = plan(schema(entries), [row()], list(entries))
+        self.assertEqual(changes[0]['catalog_key'], 'split.dictionary')
         self.assertEqual(changes[0]['history'], {'split.dictionary': {'status': 'not active', 'catalog_key': 'split.dictionary'}})
         self.assertEqual(changes[0]['status'], 'active')
 
@@ -139,15 +140,47 @@ class SyncTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 plan(schema(entries), [row()], list(entries))
 
-    def test_new_legacy_identity_and_custom_catalog_key(self):
+    def test_new_legacy_identity(self):
         entries = {'new.name': metadata('200', 'legacy')}
         changes, _ = plan(schema(entries), [], list(entries))
         self.assertEqual(changes[0]['action'], 'create')
         self.assertEqual(changes[0]['catalog_key'], 'new.name')
         self.assertEqual(changes[0]['history'], {'new.name': {'status': 'legacy', 'catalog_key': 'new.name'}})
+
+    def test_new_replacement_gets_its_own_placement_and_preserves_custom_legacy_placement(self):
         entries = {'split.dictionary': metadata(status='legacy'), 'structure.split_dictionary': metadata()}
         changes, _ = plan(schema(entries), [row(catalog_key='custom.dictionary')], list(entries))
-        self.assertEqual(changes[0]['catalog_key'], 'custom.dictionary')
+        self.assertEqual(changes[0]['catalog_key'], 'structure.split_dictionary')
+        self.assertEqual(changes[0]['history']['split.dictionary']['catalog_key'], 'custom.dictionary')
+
+    def test_existing_replacement_keeps_its_placement_when_moving_to_another_id(self):
+        rows = [row(catalog_key='custom.dictionary'),
+                row('200', 'structure.split_dictionary', catalog_key='editorial.active_dictionary')]
+        entries = {'split.dictionary': metadata(status='legacy'), 'structure.split_dictionary': metadata()}
+        changes, _ = plan(schema(entries), rows, list(entries))
+        self.assertEqual([(c['action'], c['catalog_id']) for c in changes], [('delete', '200'), ('update', '63')])
+        updated = changes[1]
+        self.assertEqual(updated['catalog_key'], 'editorial.active_dictionary')
+        self.assertEqual(updated['history']['split.dictionary']['catalog_key'], 'custom.dictionary')
+
+    def test_reactivated_history_name_keeps_its_placement(self):
+        original = row(catalog_key='custom.dictionary', history={
+            'structure.split_dictionary': {'catalog_key': 'editorial.active_dictionary', 'status': 'legacy'},
+        })
+        entries = {'split.dictionary': metadata(status='legacy'), 'structure.split_dictionary': metadata()}
+        changes, _ = plan(schema(entries), [original], list(entries))
+        self.assertEqual(changes[0]['catalog_key'], 'editorial.active_dictionary')
+        self.assertEqual(changes[0]['history'],
+                         {'split.dictionary': {'catalog_key': 'custom.dictionary', 'status': 'legacy'}})
+
+    def test_applied_replacement_preserves_manual_placements_on_later_sync(self):
+        original = row('149', 'ai.answers', wranglesPY_key='ai.decisions', history={
+            'ai.answers': {'catalog_key': 'archive.answers', 'status': 'legacy'},
+        })
+        entries = {'ai.answers': metadata('149', 'legacy'), 'ai.decisions': metadata('149')}
+        self.assertEqual(plan(schema(entries), [original], list(entries)), ([], []))
+        original['catalog_key'] = 'ai.decisions'
+        self.assertEqual(plan(schema(entries), [original], list(entries)), ([], []))
 
     def test_no_id_never_creates(self):
         self.assertEqual(plan(schema({'new': {'status': 'active'}}), [], ['new']), ([], ['new']))

@@ -122,7 +122,12 @@ Do not copy an ID from an unrelated active wrangle.
 
 ### Keeping the page placement
 
-- For an existing row, its DB `catalog_key` wins. A runtime rename does not replace it.
+- When an active name becomes legacy and a brand-new name takes its place on
+  the same ID, the new name starts with its `wranglesPY_key` as its placement.
+- In that same active-to-legacy transition, a replacement name already in the
+  catalog keeps its recorded placement, including when it moves to a different ID.
+- Once the active name is stored on a row, its DB `catalog_key` controls later
+  refreshes. You can edit it directly to move the page.
 - For a new row, `catalog_key` starts as the new `wranglesPY_key`.
 - For a legacy page, that name's `history.catalog_key` wins.
 - If there is no catalog placement, the page keeps its previous placement rules.
@@ -233,9 +238,10 @@ If the old name already has a history entry, Sync keeps its `catalog_key`.
 If the old current name becomes legacy for the first time, Sync copies the old
 row's `catalog_key` into that name's history entry.
 
-The current row also keeps its existing `catalog_key`. **A rename alone does
-not move either page to a new group.** Change the current row's key separately
-if the new name should move.
+The replacement name gets its own placement. A brand-new name starts with its
+recipe key. A replacement that already appears in the catalog keeps its recorded
+placement. If Sync already recorded the replacement under a different key,
+edit the top-level `catalog_key` to move its page on the next refresh.
 
 For example, our current row `90` has:
 

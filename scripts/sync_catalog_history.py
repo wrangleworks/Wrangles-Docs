@@ -136,8 +136,14 @@ def plan(schema, rows, inventory=None, warnings=None):
 
     # Preserve old history when a whole row is absorbed by a new identity.
     histories = {identity: normalize_history(row.get('history', {})) for identity, row in existing.items()}
+    previous_placements = {}
     for source, row in existing.items():
-        for name, record in normalize_history(row.get('history', {})).items():
+        original_history = normalize_history(row.get('history', {}))
+        if row['catalog_kind'] == 'wrangle':
+            previous_placements.setdefault(row_name(row), set()).add(row['catalog_key'])
+            for name, record in original_history.items():
+                previous_placements.setdefault(name, set()).add(record['catalog_key'])
+        for name, record in original_history.items():
             owner = owners.get(name, moves.get(source, source))
             if owner == source:
                 continue
@@ -196,6 +202,12 @@ def plan(schema, rows, inventory=None, warnings=None):
         template = old or next((existing[source] for source, destination in moves.items()
                                if destination == identity and row_name(existing[source]) == name), None)
         key = template['catalog_key'] if template else name
+        if old and old['status'] == 'active' and status == 'active' and names.get(row_name(old)) == 'legacy':
+            # The outgoing name already kept its placement in history.
+            # Reuse a known placement for the incoming name, or default a new name to its recipe key.
+            placements = previous_placements.get(name, {name})
+            if len(placements) == 1:
+                key = next(iter(placements))
         if old and name in definitions and definitions[name].get('status') is None and len(names) == 1:
             status = old['status']
         targets[identity] = dict(catalog_id=identity, catalog_key=key, wranglesPY_key=name,
