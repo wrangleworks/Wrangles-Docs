@@ -9,6 +9,16 @@ const config = {
   url: 'https://docs.wrangles.com',
   baseUrl: '/',
 
+  headTags: [
+    {
+      tagName: 'meta',
+      attributes: {
+        name: 'algolia-site-verification',
+        content: '5BB56AFE04D55C0D',
+      },
+    },
+  ],
+
   onBrokenLinks: 'warn',
   onBrokenMarkdownLinks: 'warn',
 
