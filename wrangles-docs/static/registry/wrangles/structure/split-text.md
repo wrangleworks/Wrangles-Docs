@@ -191,4 +191,44 @@ schema_adjustments: []
 
 Split a string to multiple columns or a list.
 
-Usage guidance and examples have not yet been reviewed.
+## Examples
+
+### Split a full name into two columns
+
+Split on a space and put each part into its own column. The original `Full Name` column remains in the result.
+
+```yaml
+wrangles:
+  - structure.split_text:
+      input: Full Name
+      output:
+        - First Name
+        - Last Name
+      char: " "
+```
+
+<div className="ww-sample-grid">
+
+<div className="ww-sample-panel">
+
+##### Input Sample
+
+| Full Name |
+| --- |
+| Ada Lovelace |
+| Alan Turing |
+
+</div>
+
+<div className="ww-sample-panel">
+
+##### Output Sample
+
+| First Name | Last Name |
+| --- | --- |
+| Ada | Lovelace |
+| Alan | Turing |
+
+</div>
+
+</div>

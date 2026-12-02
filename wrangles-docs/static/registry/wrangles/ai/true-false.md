@@ -520,3 +520,49 @@ Answers how likely a statement is to be true for the input, with probability_tru
 Define named questions with `instructions` describing the statement to evaluate. Optional criteria use the quoted keys `"true"` and `"false"`. Each ordinary question returns `probability_true` and `true_criteria`.
 
 Guidance adapted from the [original AI Wrangles documentation](https://wrangles.io/en/python/recipes/wrangles/ai). Parameter tables and nested validation rules are generated from the pinned WranglesPY schema, not maintained separately here.
+
+## Examples
+
+### Identify repeat contact
+
+Set `TYPESAFE_API_KEY` in the recipe execution environment. The question label creates the probability column and its `_true_criteria` companion. Quote the `"true"` and `"false"` keys in YAML. The input column remains in the result.
+
+The output below is illustrative. AI probabilities can vary. A value of `0.94` represents a 94% probability that the statement is true.
+
+```yaml
+wrangles:
+  - ai.true_false:
+      input: Message
+      api_key: ${TYPESAFE_API_KEY}
+      questions:
+        is_repeat_contact:
+          instructions: Has the customer contacted support about this before?
+          criteria:
+            "true": Mentions an earlier attempt to contact support.
+            "false": Gives no indication of an earlier contact.
+```
+
+<div className="ww-sample-grid">
+
+<div className="ww-sample-panel">
+
+##### Input Sample
+
+| Message |
+| --- |
+| I have asked three times now. Can I please speak to a real person? |
+
+</div>
+
+<div className="ww-sample-panel">
+
+##### Output Sample
+
+| is_repeat_contact | is_repeat_contact_true_criteria |
+| --- | --- |
+| 0.94 | Mentions an earlier attempt to contact support. |
+
+</div>
+
+</div>
+
