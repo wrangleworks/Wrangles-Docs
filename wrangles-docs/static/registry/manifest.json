@@ -3949,7 +3949,7 @@
       "/registry/contracts/ai/decisions.json": "198fc6c650851fd1a3435f2d9997642dd75214fa56a153d18b88cce1224c2459",
       "/registry/contracts/ai/score.json": "cba6bd1a64ff1d911d56ccbbf643138e56df7036595f59596f8901ffa78cc01a",
       "/registry/contracts/ai/skill.json": "007792d520a712656fcab1a7aa0f1bc222125d9ad73f15e75358fcb2ed33a9f5",
-      "/registry/contracts/ai/true-false.json": "4b6c8d5183b606cdb6c0531c5a6e461a53f2a0f829bef0d6bdd6013846597481",
+      "/registry/contracts/ai/true-false.json": "2897d23ed0a8d317bdebecd1d51ae2f938f36719af1feb63f7d12123095b6384",
       "/registry/contracts/batch.json": "77a3a6c2e0babdc00429bd076197f5a9d0a0548ec4e1da4833dbef732f26895d",
       "/registry/contracts/classify.json": "17ea2273ba72db20bbce33da0f3b9ca58f591e5567d9ce8ad988501412bf1f2a",
       "/registry/contracts/clean-whitespaces.json": "fa3ed522b4b32f5c31779ea04fe9c3cb16d2ec12519d354cb5517085fb1fadc3",
@@ -4051,7 +4051,7 @@
       "/registry/contracts/standardize/replace.json": "80d06461228b40f1c520588e1f9e0f7324e90d83b930b3cda3f870bbd75c0085",
       "/registry/contracts/structure/split-dictionary.json": "bdb50ba2c9a826e824c568b0dea4cda88b6a2b3d3c9f81484f9709f25b79cecd",
       "/registry/contracts/structure/split-list.json": "907f1c0ff8456131ab81c753e39e999328037c6161461d45b36bbdf8ddcf0da9",
-      "/registry/contracts/structure/split-text.json": "bbe917878d3a87a9448c7e34280e36f2102a232098d80d71bb79e0530a3a7e2c",
+      "/registry/contracts/structure/split-text.json": "6ebcb30df25b8baf9872498e4cf78cc00ec6b260f78e0da669c51938af87d044",
       "/registry/contracts/structure/tokenize.json": "6eb448f69065ea50c98b6725a1e3167ffdfada2aa8df40dd0a6bc931d6c5d0c7",
       "/registry/contracts/translate.json": "87a9df7a34a9ab126bec593045012009d8362dbc6bf643f432198d47dfffb6ad",
       "/registry/contracts/transpose.json": "fb85bc5ed0a5fe39f4b5d2e2ba378631a752901638efb83ccac0bb65bd9e2b68",
@@ -4071,7 +4071,7 @@
   "bundle_checksum": {
     "algorithm": "sha256",
     "framing": "utf8-path-null-content-null-v1",
-    "value": "44457dc30e2d13e306d87d9422a7b6a36d39cefd7c39b6030f6cad9b6dbd9e79",
+    "value": "1308ee676820b454e285cf08ccc294ff7746f735a00cd97a060bbb191ad5121e",
     "member_count": 219,
     "manifest_included": false
   }

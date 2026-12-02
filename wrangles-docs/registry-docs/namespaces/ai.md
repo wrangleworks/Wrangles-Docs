@@ -2969,7 +2969,46 @@ the [complete recipe schema](/schemas/recipes/registry/schema.json).
 
 </details>
 
+### Examples
 
+### Identify repeat contact
+
+Set `TYPESAFE_API_KEY` in the recipe execution environment. The question label creates the probability column and its `_true_criteria` companion. Quote the `"true"` and `"false"` keys in YAML. The input column remains in the result.
+
+The output below is illustrative. AI probabilities can vary. A value of `0.94` represents a 94% probability that the statement is true.
+
+```yaml
+wrangles:
+  - ai.true_false:
+      input: Message
+      api_key: ${TYPESAFE_API_KEY}
+      questions:
+        is_repeat_contact:
+          instructions: Has the customer contacted support about this before?
+          criteria:
+            "true": Mentions an earlier attempt to contact support.
+            "false": Gives no indication of an earlier contact.
+```
+
+<div className="ww-sample-grid">
+
+<div className="ww-sample-panel ww-sample-panel--input" data-sample-role="input">
+
+| Message |
+| --- |
+| I have asked three times now. Can I please speak to a real person? |
+
+</div>
+
+<div className="ww-sample-panel ww-sample-panel--output" data-sample-role="output">
+
+| is_repeat_contact | is_repeat_contact_true_criteria |
+| --- | --- |
+| 0.94 | Mentions an earlier attempt to contact support. |
+
+</div>
+
+</div>
 
 <details className="ww-field-disclosure">
 

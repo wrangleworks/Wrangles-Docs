@@ -233,7 +233,7 @@
     }
   ],
   "examples": [],
-  "guidance": "Split a string to multiple columns or a list.\n\nUsage guidance and examples have not yet been reviewed.",
+  "guidance": "Split a string to multiple columns or a list.\n\n## Examples\n\n### Split a full name into two columns\n\nSplit on a space and put each part into its own column. The original `Full Name` column remains in the result.\n\n```yaml\nwrangles:\n  - structure.split_text:\n      input: Full Name\n      output:\n        - First Name\n        - Last Name\n      char: \" \"\n```\n\n<div className=\"ww-sample-grid\">\n\n<div className=\"ww-sample-panel\">\n\n##### Input Sample\n\n| Full Name |\n| --- |\n| Ada Lovelace |\n| Alan Turing |\n\n</div>\n\n<div className=\"ww-sample-panel\">\n\n##### Output Sample\n\n| First Name | Last Name |\n| --- | --- |\n| Ada | Lovelace |\n| Alan | Turing |\n\n</div>\n\n</div>",
   "sources": [
     {
       "id": "schema",

@@ -14,8 +14,6 @@ import CopyableCode from '@site/src/components/CopyableCode';
 
 Split a string to multiple columns or a list.
 
-Usage guidance and examples have not yet been reviewed.
-
 <details className="ww-field-disclosure">
 
 <summary>Complete configuration schema</summary>
@@ -87,7 +85,43 @@ the [complete recipe schema](/schemas/recipes/registry/schema.json).
 
 </details>
 
+## Examples
 
+### Split a full name into two columns
+
+Split on a space and put each part into its own column. The original `Full Name` column remains in the result.
+
+```yaml
+wrangles:
+  - structure.split_text:
+      input: Full Name
+      output:
+        - First Name
+        - Last Name
+      char: " "
+```
+
+<div className="ww-sample-grid">
+
+<div className="ww-sample-panel ww-sample-panel--input" data-sample-role="input">
+
+| Full Name |
+| --- |
+| Ada Lovelace |
+| Alan Turing |
+
+</div>
+
+<div className="ww-sample-panel ww-sample-panel--output" data-sample-role="output">
+
+| First Name | Last Name |
+| --- | --- |
+| Ada | Lovelace |
+| Alan | Turing |
+
+</div>
+
+</div>
 
 <details className="ww-field-disclosure">
 
