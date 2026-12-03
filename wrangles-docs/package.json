@@ -13,7 +13,7 @@
     "clear": "docusaurus clear",
     "compile:registry": "node ./scripts/compile-registry.cjs",
     "import:catalog-snapshot": "node ./scripts/import-catalog-snapshot.cjs",
-    "test:registry": "python3 ../scripts/test_refresh_registry.py && node --test ./scripts/compile-registry.test.cjs ./scripts/connector-registry.test.cjs ./scripts/schema-alignment.test.cjs ./scripts/generate-playground-registry.test.cjs ./scripts/repository-layout.test.cjs ./scripts/catalog-schema-audit.test.cjs ./scripts/recipe-run-policy.test.cjs ./scripts/search.test.cjs ./scripts/playground-recipe.test.cjs",
+    "test:registry": "python3 ../scripts/test_refresh_registry.py && python3 ../scripts/test_sync_algolia_index.py && node --test ./scripts/compile-registry.test.cjs ./scripts/connector-registry.test.cjs ./scripts/schema-alignment.test.cjs ./scripts/generate-playground-registry.test.cjs ./scripts/repository-layout.test.cjs ./scripts/catalog-schema-audit.test.cjs ./scripts/recipe-run-policy.test.cjs ./scripts/search.test.cjs ./scripts/playground-recipe.test.cjs",
     "test:runner": "python3 scripts/test_custom_functions.py && python3 scripts/test_runner_cells.py",
     "check:registry": "node ./scripts/import-runtime-snapshot.cjs --check && npm run test:registry && node ./scripts/compile-registry.cjs --check && npm run generate:playground-registry -- --check",
     "import:runtime-snapshot": "node ./scripts/import-runtime-snapshot.cjs",
@@ -25,9 +25,10 @@
     "typecheck": "tsc"
   },
   "dependencies": {
-    "@docusaurus/core": "^3.0.0",
-    "@docusaurus/preset-classic": "^3.0.0",
-    "@docusaurus/theme-mermaid": "^3.0.0",
+    "@docsearch/docusaurus-adapter": "5.2.0",
+    "@docusaurus/core": "3.10.2",
+    "@docusaurus/preset-classic": "3.10.2",
+    "@docusaurus/theme-mermaid": "3.10.2",
     "@mdx-js/react": "^3.0.0",
     "ajv": "8.17.1",
     "clsx": "^2.0.0",
@@ -38,9 +39,9 @@
     "react-dom": "^18.0.0"
   },
   "devDependencies": {
-    "@docusaurus/module-type-aliases": "^3.0.0",
-    "@docusaurus/tsconfig": "^3.0.0",
-    "@docusaurus/types": "^3.0.0",
+    "@docusaurus/module-type-aliases": "3.10.2",
+    "@docusaurus/tsconfig": "3.10.2",
+    "@docusaurus/types": "3.10.2",
     "typescript": "~5.2.2"
   },
   "browserslist": {
@@ -56,6 +57,6 @@
     ]
   },
   "engines": {
-    "node": ">=18.0"
+    "node": ">=20.0"
   }
 }

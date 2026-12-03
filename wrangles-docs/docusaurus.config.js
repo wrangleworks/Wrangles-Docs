@@ -37,7 +37,8 @@ const config = {
   themes: ['@docusaurus/theme-mermaid'],
 
   plugins: [
-    require.resolve('./plugins/search-descriptions.cjs'),
+    '@docsearch/docusaurus-adapter',
+    require.resolve('./plugins/search-index-version.cjs'),
     [
       '@docusaurus/plugin-content-docs',
       /** @type {import('@docusaurus/plugin-content-docs').Options} */
@@ -83,6 +84,16 @@ const config = {
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
+      docsearch: {
+        appId: 'TXAV6VOOEY',
+        // Public, search-only key. Crawler credentials belong in Actions secrets.
+        apiKey: 'd0b1d64531f6c15b0d14125db450ec58',
+        indices: [{name: 'Wrangles Docs'}],
+        // Search both the main docs and the Python Registry from every page.
+        contextualSearch: false,
+        placeholder: 'Search documentation',
+        insights: false,
+      },
       colorMode: {
         defaultMode: 'light',
         disableSwitch: true,
