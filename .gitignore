@@ -50,3 +50,6 @@ registry-refresh-report/
 # Local reference checkout; not part of this repository
 /WranglesXL-main/
 /catalog-after-migration.json
+
+# Local copy of the Actions search-index checkpoint
+/.algolia-index-state/

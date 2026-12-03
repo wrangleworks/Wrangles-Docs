@@ -139,84 +139,20 @@ body::after {
   opacity: 0.9;
 }
 
-.ww-search {
-  position: relative;
+/* Match the existing navbar while retaining DocSearch's accessible modal. */
+.DocSearch-Button {
+  padding: 0 1.25rem;
+  --docsearch-primary-color: var(--ww-blue-600, #176c9a);
 }
 
-.ww-search .navbar__search-input {
-  box-sizing: border-box;
-  outline: none;
-  padding: 0 1.35rem;
-  width: 100%;
-}
-
-.ww-search .navbar__search-input:focus {
+.DocSearch-Button:hover,
+.DocSearch-Button:focus-visible {
+  background: #ffffff;
   box-shadow: 0 0 0 3px rgba(23, 108, 154, 0.38);
 }
 
-.ww-search__results {
-  background: #ffffff;
-  border: 1px solid #d7d7d7;
-  border-radius: 8px;
-  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.2);
-  left: 0;
-  margin-top: 0.55rem;
-  max-height: min(28rem, calc(100vh - var(--ifm-navbar-height) - 2rem));
-  overflow: auto;
-  padding: 0.35rem;
-  position: absolute;
-  right: 0;
-  top: 100%;
-  z-index: 50;
-}
-
-.ww-search__result {
-  background: transparent;
-  border: 0;
-  border-radius: 6px;
-  color: #222222;
-  cursor: pointer;
-  display: block;
-  padding: 0.72rem 0.85rem;
-  text-align: left;
-  width: 100%;
-}
-
-.ww-search__result:hover,
-.ww-search__result[aria-selected="true"],
-.ww-search__result:focus {
-  background: var(--ww-blue-100);
-  outline: none;
-}
-
-.ww-search__result-title,
-.ww-search__result-description {
-  display: block;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.ww-search__result-title {
-  font-size: 0.92rem;
-  font-weight: 700;
-}
-
-.ww-search__result-description {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  white-space: normal;
-  line-height: 1.4;
-  color: #666666;
-  font-size: 0.78rem;
-  margin-top: 0.16rem;
-}
-
-.ww-search__empty {
-  color: #666666;
-  font-size: 0.9rem;
-  padding: 0.8rem 0.85rem;
+.DocSearch-Button-Placeholder {
+  color: #111111;
 }
 
 .breadcrumbs {
@@ -710,15 +646,6 @@ body::after {
   .navbar__search-input,
   .DocSearch-Button {
     min-width: 0;
-  }
-
-  .ww-search {
-    width: min(16rem, calc(100vw - 5rem));
-  }
-
-  .ww-search__results {
-    left: auto;
-    width: min(22rem, calc(100vw - 2rem));
   }
 
   .breadcrumbs {
