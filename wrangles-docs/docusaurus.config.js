@@ -1,5 +1,7 @@
 import {themes as prismThemes} from 'prism-react-renderer';
 
+const {algoliaAiConfig} = require('./config/algolia-ai.cjs');
+
 /** @type {import('@docusaurus/types').Config} */
 const config = {
   title: 'WrangleWorks',
@@ -93,6 +95,7 @@ const config = {
         contextualSearch: false,
         placeholder: 'Search documentation',
         insights: false,
+        ...algoliaAiConfig(process.env.ALGOLIA_AI_AGENT_ID),
       },
       colorMode: {
         defaultMode: 'light',

@@ -1,0 +1,86 @@
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.toolbar :global(.DocSearch-Button) {
+  min-width: 0;
+  width: clamp(9rem, 18vw, 16rem);
+}
+
+.askButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--ww-gold-500);
+  border-radius: 0.5rem;
+  background: var(--ww-gold-500);
+  color: var(--ww-blue-900);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.askButton:hover {
+  background: var(--ww-gold-200);
+}
+
+.askButton:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.askButton svg {
+  height: 1.15rem;
+  width: 1.15rem;
+  flex: none;
+}
+
+.approvalDialog {
+  width: min(30rem, calc(100vw - 2rem));
+  max-width: none;
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--ww-border);
+  border-radius: 0.75rem;
+  background: var(--ww-canvas);
+  color: var(--ww-text);
+  box-shadow: 0 16px 48px #0005;
+}
+
+.approvalDialog::backdrop {
+  background: #0008;
+}
+
+.dialogContent {
+  padding: 1.5rem;
+}
+
+.dialogContent h2 {
+  margin: 0 0 1rem;
+  color: var(--ww-blue-900);
+  font-size: 1.35rem;
+}
+
+@media (max-width: 480px) {
+  .toolbar :global(.DocSearch-Button) {
+    width: 2.75rem;
+    min-height: 2.75rem;
+    margin: 0;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .buttonLabel {
+    display: none;
+  }
+}
