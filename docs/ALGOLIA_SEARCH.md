@@ -26,7 +26,11 @@ no Agent Studio requests. This is a setup message, not a live permission check.
 
 With a published agent ID, the same navbar uses Algolia's native AI-capable search
 modal and says **Search or ask AI**. The agent uses the existing application,
-public search-only key, and **Wrangles Docs** index. Agent memory is disabled.
+public search-only key, and the index configured on the published agent
+(**Wrangles Docs**). `askAi.indices` is deliberately omitted: completion requests
+reject spaces in index-name overrides, while keyword search supports the existing
+index name. The published agent's Algolia Search tool must have the docs index
+selected. Agent memory is disabled.
 If an AI request fails, its error title explains that owner approval or setup may
 be required; keyword search remains available. Other causes, such as network or
 provider failures, are still possible.

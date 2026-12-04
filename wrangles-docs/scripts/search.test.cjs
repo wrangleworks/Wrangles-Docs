@@ -12,10 +12,10 @@ test('missing AI configuration leaves keyword search available without an AI bac
   }
 });
 
-test('a published agent ID configures the native DocSearch AI backend and docs index', () => {
+test('a published agent ID uses the agent indices without a completion request override', () => {
   const config = algoliaAiConfig('  published-agent_123  ');
   assert.equal(config.askAi.agentId, 'published-agent_123');
-  assert.deepEqual(config.askAi.indices, ['Wrangles Docs']);
+  assert.equal('indices' in config.askAi, false, 'use the indices selected on the published agent');
   assert.deepEqual(config.askAi.memory, {enabled: false});
   assert.equal(config.translations.button.buttonText, 'Search or ask AI');
   assert.match(config.translations.modal.askAiScreen.errorTitleText, /owner.*approve/);

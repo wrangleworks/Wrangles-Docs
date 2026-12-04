@@ -9,7 +9,7 @@ function algoliaAiConfig(value) {
   return {
     askAi: {
       agentId,
-      indices: ['Wrangles Docs'],
+      // Use the published agent's configured indices, without a request override.
       memory: {enabled: false},
     },
     translations: {
