@@ -16,47 +16,27 @@ Write keys and Crawler API credentials must never appear in frontend configurati
 or committed files. `contextualSearch: false` lets a query find both documentation
 collections from any page. Search analytics/Insights are disabled.
 
-## Automatic indexing after deployment
+## Index updates
 
-Each production build writes `/algolia-index.json` with a hash of its generated HTML
-and sitemap. **Refresh Algolia search index** checks that manifest after a successful
-**Publish Latest**, every five minutes, and when manually triggered. GitHub scheduled
-runs can be delayed; this is eventual refresh, not an instantaneous deployment hook.
+The automatic GitHub reindexing workflow has been removed. GitHub no longer polls
+for deployments or triggers Algolia crawls after **Publish Latest**.
 
-Publishing the Docker image does not deploy it. The watcher sees a changed manifest
-only after the new image reaches the public site, including when Portainer is
-redeployed manually. It triggers the existing crawler's full reindex, waits for
-completion, and records the last completed content version in an Actions cache.
-Unchanged content needs no crawl. Rollbacks are crawled again. A busy crawler,
-blocked crawl, failed URLs, timeout, or deployment change during the crawl leaves the version
-unrecorded so a later check can retry. Cache eviction can cause an extra full crawl.
+To refresh the index manually:
 
-The workflow needs these encrypted repository Actions secrets:
+1. Wait for **Publish Latest** to succeed and redeploy the latest Docker image
+   using the existing deployment process.
+2. Open the [Wrangles Docs crawler overview](https://dashboard.algolia.com/apps/TXAV6VOOEY/crawler/crawler/32b89f26-827f-43a7-bd5a-c818c7edd802/overview).
+3. Start a crawl from the dashboard and inspect **Monitoring** for failures.
+4. After the crawl completes, search for `structure.split_text`, `ai.decisions`,
+   and a main docs topic. Check the destination headings and anchors.
 
-| Secret | Value from Algolia Crawler → Settings → Crawler Public API |
-| --- | --- |
-| `ALGOLIA_CRAWLER_USER_ID` | Crawler User ID |
-| `ALGOLIA_CRAWLER_API_KEY` | Crawler API key |
+The frontend continues using the existing **Wrangles Docs** index. It does not
+need Crawler API credentials. Any schedule configured inside Algolia is managed
+separately in its dashboard.
 
-These are separate from the application's Search and Write API keys. The Crawler
-Public API credential can manage all crawlers in its account; this workflow calls
-only the fixed Wrangles Docs crawler. It does not create crawlers or rewrite their
-configuration. Keep the workflow and secrets limited to trusted repository code.
-
-## First rollout
-
-1. Add the two Actions secrets under **Settings → Secrets and variables → Actions**.
-2. Merge the search integration PR and wait for **Publish Latest** to succeed.
-3. Redeploy the latest Docker image using the existing deployment process.
-4. Check that <https://docs.wrangles.com/algolia-index.json> returns a version.
-5. Run **Actions → Refresh Algolia search index → Run workflow**, or wait for the
-   next scheduled check. Check that the run reports a completed crawl.
-6. Search for `structure.split_text`, `ai.decisions`, and a main docs topic.
-   Open a result and check its heading/anchor.
-
-Crawler URL failures and publishing safety checks are shown in the
-[crawler overview](https://dashboard.algolia.com/apps/TXAV6VOOEY/crawler/crawler/32b89f26-827f-43a7-bd5a-c818c7edd802/overview).
-If the workflow says the crawler is blocked, inspect that page before retrying.
+The build's `/algolia-index.json` manifest and the standalone
+`scripts/sync_algolia_index.py` helper remain available, but neither runs a crawl
+automatically without a caller.
 
 The extractor uses actual `h1`–`h6` headings and paragraph/list/table-row content.
 Parameter names are content, rather than artificial headings for every table cell.
