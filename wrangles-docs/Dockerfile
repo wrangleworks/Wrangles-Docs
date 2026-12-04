@@ -6,6 +6,8 @@ COPY wrangles-docs/package.json wrangles-docs/package-lock.json ./
 RUN npm ci
 COPY wrangles-docs/ .
 COPY registry /registry
+ARG ALGOLIA_AI_AGENT_ID=""
+ENV ALGOLIA_AI_AGENT_ID=${ALGOLIA_AI_AGENT_ID}
 RUN npm run build
 
 # Stage 2: Lightweight Python runtime for static serving + recipe execution

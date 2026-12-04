@@ -47,6 +47,8 @@ jobs:
 
       - name: Build the App
         working-directory: ./wrangles-docs
+        env:
+          ALGOLIA_AI_AGENT_ID: ${{ vars.ALGOLIA_AI_AGENT_ID }}
         run: npm run build
 
       - name: Log into registry
@@ -70,3 +72,5 @@ jobs:
           push: true
           tags: ${{ env.REGISTRY }}/${{ env.IMAGE_OWNER }}/${{ env.IMAGE_NAME }}:${{ env.IMAGE_TAG }}
           labels: ${{ steps.meta.outputs.labels }}
+          build-args: |
+            ALGOLIA_AI_AGENT_ID=${{ vars.ALGOLIA_AI_AGENT_ID }}

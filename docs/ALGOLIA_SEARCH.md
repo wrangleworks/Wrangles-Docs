@@ -1,7 +1,8 @@
 # Algolia search
 
 The navbar uses Algolia DocSearch v5 for keyword search across the main documentation
-and the Python Registry. The adapter also provides `/search`. AI is a later addition.
+and the Python Registry. The adapter also provides `/search`. AI is ready to be
+enabled once the application owner approves Agent Studio and publishes an agent.
 
 ## Account configuration
 
@@ -15,6 +16,62 @@ The public search-only key is configured in `wrangles-docs/docusaurus.config.js`
 Write keys and Crawler API credentials must never appear in frontend configuration
 or committed files. `contextualSearch: false` lets a query find both documentation
 collections from any page. Search analytics/Insights are disabled.
+
+## AI while approval is pending
+
+Without `ALGOLIA_AI_AGENT_ID`, the navbar has an **Ask AI** button that opens:
+**AI answers need owner approval**. It explains that the application owner must
+approve access and finish setup. Keyword search stays available and the site makes
+no Agent Studio requests. This is a setup message, not a live permission check.
+
+With a published agent ID, the same navbar uses Algolia's native AI-capable search
+modal and says **Search or ask AI**. The agent uses the existing application,
+public search-only key, and **Wrangles Docs** index. Agent memory is disabled.
+If an AI request fails, its error title explains that owner approval or setup may
+be required; keyword search remains available. Other causes, such as network or
+provider failures, are still possible.
+
+## Enable AI after owner approval
+
+The dashboard currently requires the application owner (`eric@wrangleworks.com`)
+to enable Agent Studio. Preparing the site does not enable billing or accept
+Algolia's terms on the owner's behalf.
+
+1. The owner opens [Agent Studio → Get started](https://dashboard.algolia.com/apps/TXAV6VOOEY/generativeAi/agent-studio/get-started)
+   and enables the feature.
+2. In Agent Studio, create a documentation agent, configure an LLM provider using
+   the provider's API credentials, and give the agent search access to **Wrangles
+   Docs**. Provider credentials belong in Algolia's provider configuration.
+3. Test the agent, **Publish** it, and copy its **agent ID** from **Integration help**.
+4. In [Wrangles-Docs → Settings → Secrets and variables → Actions → Variables](https://github.com/wrangleworks/Wrangles-Docs/settings/variables/actions),
+   click **New repository variable**. Name it **`ALGOLIA_AI_AGENT_ID`** and paste
+   the published agent ID as its value. This ID is public configuration. Never
+   put a provider, Admin, Write, or Crawler API key in this variable.
+5. Run **Actions → Publish Latest → Run workflow**, wait for success, then redeploy
+   the latest image. The variable is passed into both the CI build and Docker build.
+6. Click **Search or ask AI**, enter a documentation question, and select the
+   **Ask AI Assistant** suggestion. Check the answer's source links against the
+   documentation.
+
+No site code change is needed to activate a published agent. This is build-time
+configuration: changing the GitHub variable requires publishing and redeploying.
+To return to the approval-pending interface, clear the variable and publish again.
+
+Suggested agent instructions:
+
+```text
+You are the WrangleWorks documentation assistant. Search the Wrangles Docs index
+before answering and support factual claims with links to the retrieved pages.
+Preserve recipe keys and documented parameter names in examples. Explain legacy
+names when relevant. If the documentation does not establish an answer, say so.
+Do not invent wrangles, parameters, or execution results. Offer documentation
+guidance; do not execute recipes or modify data or account settings.
+```
+
+See [Agent Studio setup](https://docsearch.algolia.com/docs/agent-studio/getting-started/)
+and [Algolia's agent publishing guide](https://www.algolia.com/doc/guides/algolia-ai/agent-studio/how-to/quickstart).
+End-to-end generated answers can only be verified after the owner enables the
+service and supplies a published agent.
 
 ## Index updates
 

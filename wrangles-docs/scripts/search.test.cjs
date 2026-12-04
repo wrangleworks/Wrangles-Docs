@@ -4,6 +4,29 @@ const {mkdtemp, mkdir, writeFile, rename, rm, readFile} = require('node:fs/promi
 const os = require('node:os');
 const path = require('node:path');
 const plugin = require('../plugins/search-index-version.cjs');
+const {algoliaAiConfig} = require('../config/algolia-ai.cjs');
+
+test('missing AI configuration leaves keyword search available without an AI backend', () => {
+  for (const value of [undefined, '', '  ']) {
+    assert.deepEqual(algoliaAiConfig(value), {});
+  }
+});
+
+test('a published agent ID configures the native DocSearch AI backend and docs index', () => {
+  const config = algoliaAiConfig('  published-agent_123  ');
+  assert.equal(config.askAi.agentId, 'published-agent_123');
+  assert.deepEqual(config.askAi.indices, ['Wrangles Docs']);
+  assert.deepEqual(config.askAi.memory, {enabled: false});
+  assert.equal(config.translations.button.buttonText, 'Search or ask AI');
+  assert.match(config.translations.modal.askAiScreen.errorTitleText, /owner.*approve/);
+  assert.equal('apiKey' in config.askAi, false, 'AI reuses the existing public search key');
+});
+
+test('invalid or accidentally pasted configuration fails before publishing', () => {
+  for (const value of ['agent id', 'https://example.com/agent', 'agent\nother', 'a'.repeat(129)]) {
+    assert.throws(() => algoliaAiConfig(value), /published Agent Studio agent ID/);
+  }
+});
 
 test('deployed search version changes for page edits, moves and deletions', async (t) => {
   const outDir = await mkdtemp(path.join(os.tmpdir(), 'search-version-'));
