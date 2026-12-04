@@ -1,0 +1,49 @@
+name: Refresh Algolia search index
+
+on:
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Reindex even if the deployed documentation has not changed
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: algolia-production-index
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Restore last successfully indexed deployment
+        uses: actions/cache/restore@v4
+        with:
+          path: .algolia-index-state
+          key: algolia-production-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: algolia-production-v1-
+
+      - name: Check live docs and reindex Algolia
+        id: refresh
+        env:
+          ALGOLIA_CRAWLER_USER_ID: ${{ secrets.ALGOLIA_CRAWLER_USER_ID }}
+          ALGOLIA_CRAWLER_API_KEY: ${{ secrets.ALGOLIA_CRAWLER_API_KEY }}
+          ALGOLIA_FORCE_REINDEX: ${{ inputs.force }}
+        run: python -u scripts/sync_algolia_index.py
+
+      - name: Remember completed deployment
+        if: steps.refresh.outputs.updated == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .algolia-index-state
+          key: algolia-production-v1-${{ github.run_id }}-${{ github.run_attempt }}
