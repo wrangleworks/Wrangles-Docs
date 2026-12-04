@@ -75,9 +75,15 @@ service and supplies a published agent.
 
 ## Index updates
 
-**Refresh Algolia search index** is available in GitHub Actions with
-**`workflow_dispatch` only**. It runs only when manually requested. It has no
-schedule, push trigger, or **Publish Latest** completion trigger.
+**Refresh Algolia search index** runs on **pushes to `main`**, including merged
+pull requests. The manual **Run workflow** button remains available on `main`.
+There is no timer, schedule, pull-request trigger, or **Publish Latest** completion
+trigger. Runs share one concurrency group so crawls do not overlap.
+
+Automatic runs check the live website and skip a version already indexed
+successfully. A push starts independently of **Publish Latest** and does not
+redeploy the website. To index changes deployed after the automatic run, use the
+manual refresh below once deployment is complete.
 
 To refresh the index manually:
 
@@ -101,8 +107,8 @@ The public frontend does not need these credentials.
 Failures identify whether the **Live docs manifest** or **Algolia Crawler API**
 failed, the HTTP method/path, and the status code. A Crawler API 401/403 points to
 the credential pair or account access. Credentials and response bodies are never
-printed. No failure schedules another run; retries are manual while this workflow
-is being validated.
+printed. No failure schedules another run; retry manually or on the next push to
+`main`.
 
 The [crawler overview](https://dashboard.algolia.com/apps/TXAV6VOOEY/crawler/crawler/32b89f26-827f-43a7-bd5a-c818c7edd802/overview)
 also supports manually starting a crawl and inspecting **Monitoring**.

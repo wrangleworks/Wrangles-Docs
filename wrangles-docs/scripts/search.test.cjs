@@ -62,10 +62,12 @@ test('search version is stable across traversal order and ignores non-content bu
   assert.notEqual(await plugin.contentVersion(outDir), first);
 });
 
-test('Algolia reindexing can only be manually dispatched', async () => {
+test('Algolia reindexing runs on main pushes or manual requests without a schedule', async () => {
   const yaml = require('js-yaml');
   const workflow = yaml.load(await readFile(path.resolve(__dirname, '../../.github/workflows/algolia-index.yml'), 'utf8'));
-  assert.deepEqual(Object.keys(workflow.on), ['workflow_dispatch']);
+  assert.deepEqual(Object.keys(workflow.on).sort(), ['push', 'workflow_dispatch']);
+  assert.deepEqual(workflow.on.push, {branches: ['main']});
+  assert.equal(workflow.jobs.refresh.if, "github.ref == 'refs/heads/main'");
   assert.equal(workflow.on.workflow_dispatch.inputs.force.type, 'boolean');
   assert.equal(workflow.jobs.refresh.steps.find((step) => step.id === 'refresh').env.ALGOLIA_FORCE_REINDEX, '${{ inputs.force }}');
 });
