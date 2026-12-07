@@ -451,6 +451,18 @@ body::after {
   border-left: 4px solid #8795a5;
 }
 
+/* Notes and non-tabular output should not leave an empty result column. A live
+   run that inserts an output table restores the usual side-by-side layout. */
+.ww-wrangle-doc-scope .ww-sample-grid:has(> .ww-sample-panel--output):not(:has(> .ww-sample-panel--output table)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.ww-wrangle-doc-scope .ww-sample-grid > .ww-sample-panel--output:not(:has(table)) {
+  border-left: 0;
+  border-top: 1px solid #c8d0d9;
+  padding: 0.75rem 1rem;
+}
+
 .ww-wrangle-doc-scope .ww-sample-panel > table {
   border-collapse: collapse;
   border-spacing: 0;

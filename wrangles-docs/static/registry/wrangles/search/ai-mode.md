@@ -338,7 +338,15 @@ wrangles:
 
 <div className="ww-sample-panel">
 
-##### Output Format
+##### Output Sample
+
+_No captured output is available for these product queries. Run the recipe with your SerpAPI credentials to obtain live results._
+
+</div>
+
+</div>
+
+#### Output columns
 
 The input columns remain in the result. Two columns are added:
 
@@ -348,10 +356,6 @@ The input columns remain in the result. Two columns are added:
 | AI Mode Metadata | Dictionary | Provider metadata and request information, including `query`, `query_index`, `input_row_id`, `search_id`, `status` and `error`. |
 
 Live answers vary by query, provider, location and time.
-
-</div>
-
-</div>
 
 ### Example Markdown response
 
