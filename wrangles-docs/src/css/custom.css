@@ -1223,6 +1223,31 @@ h4.tabset {
   background: transparent;
 }
 
+/* Keep the foreground paired with the pale hover background. These selectors
+   also override nested-link colors and apply inside the mobile drawer. */
+.ww-wranglespy-mode .theme-doc-sidebar-menu:has(.registry-sidebar-intro) .menu__link:is(:hover, :focus-visible),
+.ww-wranglespy-mode .theme-doc-sidebar-menu:has(.registry-sidebar-intro) .menu__list-item-collapsible:is(:hover, :focus-within) {
+  background: var(--ww-blue-100);
+  color: var(--ww-blue-900);
+  box-shadow: none;
+  text-shadow: none;
+}
+
+.ww-wranglespy-mode .theme-doc-sidebar-menu:has(.registry-sidebar-intro) .menu__list-item-collapsible:is(:hover, :focus-within) > .menu__link {
+  background: transparent;
+  color: var(--ww-blue-900);
+}
+
+.ww-wranglespy-mode .theme-doc-sidebar-menu:has(.registry-sidebar-intro) > .registry-sidebar-section > .menu__list-item-collapsible:is(:hover, :focus-within) {
+  background: var(--ww-gold-200);
+}
+
+.ww-wranglespy-mode .theme-doc-sidebar-menu:has(.registry-sidebar-intro) .menu__link:focus-visible,
+.ww-wranglespy-mode .theme-doc-sidebar-menu:has(.registry-sidebar-intro) .menu__caret:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
 .ww-wranglespy-mode .theme-doc-sidebar-menu:has(.registry-sidebar-intro) .menu__link--active::before {
   flex-shrink: 0;
 }
