@@ -4021,7 +4021,7 @@
       "/registry/contracts/rename.json": "a38ebea50f644c25c44efbebeb9b53450e67058eb7975756db518f7f39a59ca0",
       "/registry/contracts/replace.json": "9e0436251cd7c48e87c082737bae825ae0b2502a5963357115fcab4d58e6ee57",
       "/registry/contracts/round.json": "c27efb6eb241cfd6e84f00268a60fb4bd95afca695b2b02ff48aff39184632f3",
-      "/registry/contracts/search/ai-mode.json": "ea94981e9ffab27962f06395185b3099ca9d2fc6d2e4e224b35842b6d0ad142c",
+      "/registry/contracts/search/ai-mode.json": "8498760d86737ec59d73e97f58cc2bfd079c48bc32ed05fc9167c50cec9db8e2",
       "/registry/contracts/search/find-links.json": "2080bc1df198cc7fc3eeeaf87aa0407ca4d2fc918127be7821ca797b29881f2e",
       "/registry/contracts/search/retrieve-link-content.json": "601fab7bf61a01458b4d409f845e398874d063d407c160732c7e79df8ea63d40",
       "/registry/contracts/select/columns.json": "0369fc886b48e995184ae7c14910b9bb97d9b3786b2c8bf291714aa5c7711a05",
@@ -4071,7 +4071,7 @@
   "bundle_checksum": {
     "algorithm": "sha256",
     "framing": "utf8-path-null-content-null-v1",
-    "value": "1308ee676820b454e285cf08ccc294ff7746f735a00cd97a060bbb191ad5121e",
+    "value": "f3f54fa6733be5dc52dcbc89491b20a0f74414338be13522adbc6f9fe09b9bce",
     "member_count": 219,
     "manifest_included": false
   }
