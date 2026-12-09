@@ -30,8 +30,13 @@ Spreadsheet write mode: columns. Insert new or changed output columns alongside 
 | `where_params` | No | array / object | Variables to use in conjunctions with where. This allows the query to be parameterized. This uses sqlite syntax (? or :name) |
 | `if` | No | string | Specify a condition to determine if this will execute or not. e.g. $&#123;variable&#125; == 1. Recipe variables $&#123;variable&#125; are parameterized and may be used within the statement. Additional variables 'columns', 'row_count', 'column_count' and 'df' (the entire dataframe) are available. |
 
-<details>
-<summary>Full operation schema (including nested constraints)</summary>
+</details>
+
+<details className="ww-field-disclosure">
+
+<summary>JSON schema</summary>
+
+### Write
 
 ```json
 {
@@ -60,8 +65,6 @@ Spreadsheet write mode: columns. Insert new or changed output columns alongside 
   }
 }
 ```
-
-</details>
 
 </details>
 

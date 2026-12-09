@@ -21,67 +21,6 @@ Format wrangles, with recipe examples, parameters, and behavior.
 
 Condense multiple spaces to a single space and convert special space characters to a standard space.
 
-<details className="ww-field-disclosure">
-
-<summary>Complete configuration schema</summary>
-
-Schema source: upstream-docstring. Conditional and cross-parameter
-rules below apply in addition to the parameter table. References resolve against
-the [complete recipe schema](/schemas/recipes/registry/schema.json).
-
-
-
-```json
-{
-  "type": "object",
-  "catalog_id": "72",
-  "status": "active",
-  "description": "Collapse runs of Unicode whitespace, including single tabs, newlines and nonbreaking spaces, to one standard space. Also converts the legacy U+0081 control character to a space. Non-string values are preserved. Does not decode HTML or backslash escape sequences, remove zero-width formatting characters, or deduplicate text.",
-  "additionalProperties": false,
-  "required": [
-    "input"
-  ],
-  "properties": {
-    "input": {
-      "type": [
-        "string",
-        "integer",
-        "array"
-      ],
-      "description": "Name or list of input columns."
-    },
-    "output": {
-      "type": [
-        "string",
-        "array"
-      ],
-      "description": "Name or list of output columns."
-    },
-    "trim": {
-      "type": "boolean",
-      "default": true,
-      "description": "Trim leading and trailing whitespace after normalization, including boundary tabs and newlines even when remove_literals is false."
-    },
-    "remove_literals": {
-      "type": "boolean",
-      "default": true,
-      "description": "Convert tabs and line-break characters to spaces. When false, normalize Unicode space characters and U+0081 while preserving internal tabs and line breaks. This option does not interpret backslash escape sequences."
-    },
-    "if": {
-      "$ref": "#/$defs/wrangles/commonProperties/if"
-    },
-    "where": {
-      "$ref": "#/$defs/wrangles/commonProperties/where"
-    },
-    "where_params": {
-      "$ref": "#/$defs/wrangles/commonProperties/where_params"
-    }
-  }
-}
-```
-
-</details>
-
 ### Examples
 
 ```yaml
@@ -140,6 +79,67 @@ a schema may require an argument even when Python provides a default.
 
 <details className="ww-field-disclosure">
 
+<summary>JSON schema</summary>
+
+Schema source: upstream-docstring. Conditional and cross-parameter
+rules below apply in addition to the parameter table. References resolve against
+the [complete recipe schema](/schemas/recipes/registry/schema.json).
+
+
+
+```json
+{
+  "type": "object",
+  "catalog_id": "72",
+  "status": "active",
+  "description": "Collapse runs of Unicode whitespace, including single tabs, newlines and nonbreaking spaces, to one standard space. Also converts the legacy U+0081 control character to a space. Non-string values are preserved. Does not decode HTML or backslash escape sequences, remove zero-width formatting characters, or deduplicate text.",
+  "additionalProperties": false,
+  "required": [
+    "input"
+  ],
+  "properties": {
+    "input": {
+      "type": [
+        "string",
+        "integer",
+        "array"
+      ],
+      "description": "Name or list of input columns."
+    },
+    "output": {
+      "type": [
+        "string",
+        "array"
+      ],
+      "description": "Name or list of output columns."
+    },
+    "trim": {
+      "type": "boolean",
+      "default": true,
+      "description": "Trim leading and trailing whitespace after normalization, including boundary tabs and newlines even when remove_literals is false."
+    },
+    "remove_literals": {
+      "type": "boolean",
+      "default": true,
+      "description": "Convert tabs and line-break characters to spaces. When false, normalize Unicode space characters and U+0081 while preserving internal tabs and line breaks. This option does not interpret backslash escape sequences."
+    },
+    "if": {
+      "$ref": "#/$defs/wrangles/commonProperties/if"
+    },
+    "where": {
+      "$ref": "#/$defs/wrangles/commonProperties/where"
+    },
+    "where_params": {
+      "$ref": "#/$defs/wrangles/commonProperties/where_params"
+    }
+  }
+}
+```
+
+</details>
+
+<details className="ww-field-disclosure">
+
 <summary>Access</summary>
 
 | Requirement | Value |
@@ -183,64 +183,6 @@ a schema may require an argument even when Python provides a default.
 ## Dates <CopyableCode value="format.dates" /> {#dates}
 
 Format a date into the desired pattern.
-
-<details className="ww-field-disclosure">
-
-<summary>Complete configuration schema</summary>
-
-Schema source: upstream-docstring. Conditional and cross-parameter
-rules below apply in addition to the parameter table. References resolve against
-the [complete recipe schema](/schemas/recipes/registry/schema.json).
-
-
-
-```json
-{
-  "type": "object",
-  "catalog_id": "31",
-  "status": "active",
-  "description": "Format a date",
-  "additionalProperties": false,
-  "required": [
-    "input",
-    "format"
-  ],
-  "properties": {
-    "input": {
-      "type": [
-        "string",
-        "integer",
-        "array"
-      ],
-      "description": "Name of the input column"
-    },
-    "output": {
-      "type": [
-        "string",
-        "array"
-      ],
-      "description": "Name of the output column"
-    },
-    "format": {
-      "type": [
-        "string"
-      ],
-      "description": "String pattern to format date"
-    },
-    "if": {
-      "$ref": "#/$defs/wrangles/commonProperties/if"
-    },
-    "where": {
-      "$ref": "#/$defs/wrangles/commonProperties/where"
-    },
-    "where_params": {
-      "$ref": "#/$defs/wrangles/commonProperties/where_params"
-    }
-  }
-}
-```
-
-</details>
 
 ### Examples
 
@@ -299,6 +241,64 @@ a schema may require an argument even when Python provides a default.
 
 <details className="ww-field-disclosure">
 
+<summary>JSON schema</summary>
+
+Schema source: upstream-docstring. Conditional and cross-parameter
+rules below apply in addition to the parameter table. References resolve against
+the [complete recipe schema](/schemas/recipes/registry/schema.json).
+
+
+
+```json
+{
+  "type": "object",
+  "catalog_id": "31",
+  "status": "active",
+  "description": "Format a date",
+  "additionalProperties": false,
+  "required": [
+    "input",
+    "format"
+  ],
+  "properties": {
+    "input": {
+      "type": [
+        "string",
+        "integer",
+        "array"
+      ],
+      "description": "Name of the input column"
+    },
+    "output": {
+      "type": [
+        "string",
+        "array"
+      ],
+      "description": "Name of the output column"
+    },
+    "format": {
+      "type": [
+        "string"
+      ],
+      "description": "String pattern to format date"
+    },
+    "if": {
+      "$ref": "#/$defs/wrangles/commonProperties/if"
+    },
+    "where": {
+      "$ref": "#/$defs/wrangles/commonProperties/where"
+    },
+    "where_params": {
+      "$ref": "#/$defs/wrangles/commonProperties/where_params"
+    }
+  }
+}
+```
+
+</details>
+
+<details className="ww-field-disclosure">
+
 <summary>Access</summary>
 
 | Requirement | Value |
@@ -343,9 +343,75 @@ a schema may require an argument even when Python provides a default.
 
 Pad a string to a fixed length
 
+### Examples
+
+```yaml
+wrangles:
+  - format.pad:
+      input: Part Number
+      pad_length: 5
+      side: left
+      char: "-"
+```
+
+<div className="ww-sample-grid">
+
+<div className="ww-sample-panel ww-sample-panel--input" data-sample-role="input">
+
+| Part Number |
+| --- |
+| 0458 |
+| 396 |
+| 84 |
+| 98516 |
+
+</div>
+
+<div className="ww-sample-panel ww-sample-panel--output" data-sample-role="output">
+
+| Part Number |
+| --- |
+| -0458 |
+| --396 |
+| ---84 |
+| 98516 |
+
+</div>
+
+</div>
+
 <details className="ww-field-disclosure">
 
-<summary>Complete configuration schema</summary>
+<summary>Parameters</summary>
+
+<div className="ww-parameters-table">
+
+| Name | Description | Accepted Values | Default | Required |
+| --- | --- | --- | --- | --- |
+| <span className="ww-param-group-label">I/O</span> |  |  |  |  |
+| `input` | Name of the input column | string, integer, array | — | Yes |
+| `output` | Name of the output column | string, array | `null` | No |
+| <span className="ww-param-group-label">Options</span> |  |  |  |  |
+| `side` | Side from which to fill resulting string | string | — | Yes |
+| `skip_empty` | If true, skip padding for empty or whitespace-only values | boolean | `false` | No |
+| <span className="ww-param-group-label">Formatting</span> |  |  |  |  |
+| `pad_length` | Length for the output | number | — | Yes |
+| `char` | The character to pad the input with | string | — | Yes |
+| <span className="ww-param-group-label">Conditions</span> |  |  |  |  |
+| `if` | Condition that determines whether the wrangle runs as a whole. Recipe variables may be referenced with `${variable}`. | string | — | No |
+| `where` | Filter rows before applying the wrangle using SQL-like criteria, such as `column1 = 123 OR column2 = 'abc'`. | string | — | No |
+| `where_params` | Values used with `where` for parameterized criteria. Uses SQLite placeholder syntax such as `?` or `:name`. | array, object | — | No |
+
+</div>
+
+Required follows the recipe schema. Default records the Python argument default;
+a schema may require an argument even when Python provides a default.
+
+</details>
+
+<details className="ww-field-disclosure">
+
+<summary>JSON schema</summary>
 
 Schema source: upstream-docstring. Conditional and cross-parameter
 rules below apply in addition to the parameter table. References resolve against
@@ -420,72 +486,6 @@ the [complete recipe schema](/schemas/recipes/registry/schema.json).
 
 </details>
 
-### Examples
-
-```yaml
-wrangles:
-  - format.pad:
-      input: Part Number
-      pad_length: 5
-      side: left
-      char: "-"
-```
-
-<div className="ww-sample-grid">
-
-<div className="ww-sample-panel ww-sample-panel--input" data-sample-role="input">
-
-| Part Number |
-| --- |
-| 0458 |
-| 396 |
-| 84 |
-| 98516 |
-
-</div>
-
-<div className="ww-sample-panel ww-sample-panel--output" data-sample-role="output">
-
-| Part Number |
-| --- |
-| -0458 |
-| --396 |
-| ---84 |
-| 98516 |
-
-</div>
-
-</div>
-
-<details className="ww-field-disclosure">
-
-<summary>Parameters</summary>
-
-<div className="ww-parameters-table">
-
-| Name | Description | Accepted Values | Default | Required |
-| --- | --- | --- | --- | --- |
-| <span className="ww-param-group-label">I/O</span> |  |  |  |  |
-| `input` | Name of the input column | string, integer, array | — | Yes |
-| `output` | Name of the output column | string, array | `null` | No |
-| <span className="ww-param-group-label">Options</span> |  |  |  |  |
-| `side` | Side from which to fill resulting string | string | — | Yes |
-| `skip_empty` | If true, skip padding for empty or whitespace-only values | boolean | `false` | No |
-| <span className="ww-param-group-label">Formatting</span> |  |  |  |  |
-| `pad_length` | Length for the output | number | — | Yes |
-| `char` | The character to pad the input with | string | — | Yes |
-| <span className="ww-param-group-label">Conditions</span> |  |  |  |  |
-| `if` | Condition that determines whether the wrangle runs as a whole. Recipe variables may be referenced with `${variable}`. | string | — | No |
-| `where` | Filter rows before applying the wrangle using SQL-like criteria, such as `column1 = 123 OR column2 = 'abc'`. | string | — | No |
-| `where_params` | Values used with `where` for parameterized criteria. Uses SQLite placeholder syntax such as `?` or `:name`. | array, object | — | No |
-
-</div>
-
-Required follows the recipe schema. Default records the Python argument default;
-a schema may require an argument even when Python provides a default.
-
-</details>
-
 <details className="ww-field-disclosure">
 
 <summary>Access</summary>
@@ -531,70 +531,6 @@ a schema may require an argument even when Python provides a default.
 ## Prefix <CopyableCode value="format.prefix" /> {#prefix}
 
 Add a prefix to a column.
-
-<details className="ww-field-disclosure">
-
-<summary>Complete configuration schema</summary>
-
-Schema source: upstream-docstring. Conditional and cross-parameter
-rules below apply in addition to the parameter table. References resolve against
-the [complete recipe schema](/schemas/recipes/registry/schema.json).
-
-
-
-```json
-{
-  "type": "object",
-  "catalog_id": "33",
-  "status": "active",
-  "description": "Add a prefix to a column",
-  "additionalProperties": false,
-  "required": [
-    "input",
-    "value"
-  ],
-  "properties": {
-    "input": {
-      "type": [
-        "string",
-        "integer",
-        "array"
-      ],
-      "description": "Name of the input column"
-    },
-    "value": {
-      "type": [
-        "string",
-        "number"
-      ],
-      "description": "Prefix value to add"
-    },
-    "output": {
-      "type": [
-        "string",
-        "array"
-      ],
-      "description": "(Optional) Name of the output column"
-    },
-    "skip_empty": {
-      "type": "boolean",
-      "description": "Whether to skip empty values",
-      "default": false
-    },
-    "if": {
-      "$ref": "#/$defs/wrangles/commonProperties/if"
-    },
-    "where": {
-      "$ref": "#/$defs/wrangles/commonProperties/where"
-    },
-    "where_params": {
-      "$ref": "#/$defs/wrangles/commonProperties/where_params"
-    }
-  }
-}
-```
-
-</details>
 
 ### Examples
 
@@ -658,6 +594,70 @@ a schema may require an argument even when Python provides a default.
 
 <details className="ww-field-disclosure">
 
+<summary>JSON schema</summary>
+
+Schema source: upstream-docstring. Conditional and cross-parameter
+rules below apply in addition to the parameter table. References resolve against
+the [complete recipe schema](/schemas/recipes/registry/schema.json).
+
+
+
+```json
+{
+  "type": "object",
+  "catalog_id": "33",
+  "status": "active",
+  "description": "Add a prefix to a column",
+  "additionalProperties": false,
+  "required": [
+    "input",
+    "value"
+  ],
+  "properties": {
+    "input": {
+      "type": [
+        "string",
+        "integer",
+        "array"
+      ],
+      "description": "Name of the input column"
+    },
+    "value": {
+      "type": [
+        "string",
+        "number"
+      ],
+      "description": "Prefix value to add"
+    },
+    "output": {
+      "type": [
+        "string",
+        "array"
+      ],
+      "description": "(Optional) Name of the output column"
+    },
+    "skip_empty": {
+      "type": "boolean",
+      "description": "Whether to skip empty values",
+      "default": false
+    },
+    "if": {
+      "$ref": "#/$defs/wrangles/commonProperties/if"
+    },
+    "where": {
+      "$ref": "#/$defs/wrangles/commonProperties/where"
+    },
+    "where_params": {
+      "$ref": "#/$defs/wrangles/commonProperties/where_params"
+    }
+  }
+}
+```
+
+</details>
+
+<details className="ww-field-disclosure">
+
 <summary>Access</summary>
 
 | Requirement | Value |
@@ -706,9 +706,36 @@ Expand non-empty price-break cells into paired category and value columns.
 
 This guidance was derived from the callable signature.
 
+
+
 <details className="ww-field-disclosure">
 
-<summary>Complete configuration schema</summary>
+<summary>Parameters</summary>
+
+<div className="ww-parameters-table">
+
+| Name | Description | Accepted Values | Default | Required |
+| --- | --- | --- | --- | --- |
+| <span className="ww-param-group-label">I/O</span> |  |  |  |  |
+| `input` | Name, index, or list of input columns. | array | — | Yes |
+| <span className="ww-param-group-label">Formatting</span> |  |  |  |  |
+| `categoryLabel` | Prefix for output columns that identify the source price-break category. | string | — | Yes |
+| `valueLabel` | Prefix for output columns that contain the corresponding price-break value. | string | — | Yes |
+| <span className="ww-param-group-label">Conditions</span> |  |  |  |  |
+| `if` | Condition that determines whether the wrangle runs as a whole. Recipe variables may be referenced with `${variable}`. | string | — | No |
+| `where` | Filter rows before applying the wrangle using SQL-like criteria, such as `column1 = 123 OR column2 = 'abc'`. | string | — | No |
+| `where_params` | Values used with `where` for parameterized criteria. Uses SQLite placeholder syntax such as `?` or `:name`. | array, object | — | No |
+
+</div>
+
+Required follows the recipe schema. Default records the Python argument default;
+a schema may require an argument even when Python provides a default.
+
+</details>
+
+<details className="ww-field-disclosure">
+
+<summary>JSON schema</summary>
 
 Schema source: signature-derived. Conditional and cross-parameter
 rules below apply in addition to the parameter table. References resolve against
@@ -747,33 +774,6 @@ the [complete recipe schema](/schemas/recipes/registry/schema.json).
   "additionalProperties": false
 }
 ```
-
-</details>
-
-
-
-<details className="ww-field-disclosure">
-
-<summary>Parameters</summary>
-
-<div className="ww-parameters-table">
-
-| Name | Description | Accepted Values | Default | Required |
-| --- | --- | --- | --- | --- |
-| <span className="ww-param-group-label">I/O</span> |  |  |  |  |
-| `input` | Name, index, or list of input columns. | array | — | Yes |
-| <span className="ww-param-group-label">Formatting</span> |  |  |  |  |
-| `categoryLabel` | Prefix for output columns that identify the source price-break category. | string | — | Yes |
-| `valueLabel` | Prefix for output columns that contain the corresponding price-break value. | string | — | Yes |
-| <span className="ww-param-group-label">Conditions</span> |  |  |  |  |
-| `if` | Condition that determines whether the wrangle runs as a whole. Recipe variables may be referenced with `${variable}`. | string | — | No |
-| `where` | Filter rows before applying the wrangle using SQL-like criteria, such as `column1 = 123 OR column2 = 'abc'`. | string | — | No |
-| `where_params` | Values used with `where` for parameterized criteria. Uses SQLite placeholder syntax such as `?` or `:name`. | array, object | — | No |
-
-</div>
-
-Required follows the recipe schema. Default records the Python argument default;
-a schema may require an argument even when Python provides a default.
 
 </details>
 
@@ -822,61 +822,6 @@ a schema may require an argument even when Python provides a default.
 ## Remove Duplicates <CopyableCode value="format.remove_duplicates" /> {#remove-duplicates}
 
 Remove duplicate values in a list.
-
-<details className="ww-field-disclosure">
-
-<summary>Complete configuration schema</summary>
-
-Schema source: upstream-docstring. Conditional and cross-parameter
-rules below apply in addition to the parameter table. References resolve against
-the [complete recipe schema](/schemas/recipes/registry/schema.json).
-
-
-
-```json
-{
-  "type": "object",
-  "catalog_id": "35",
-  "status": "active",
-  "description": "Remove duplicates from a list. Preserves input order.",
-  "additionalProperties": false,
-  "required": [
-    "input"
-  ],
-  "properties": {
-    "input": {
-      "type": [
-        "string",
-        "integer",
-        "array"
-      ],
-      "description": "Name of the input column"
-    },
-    "output": {
-      "type": [
-        "string",
-        "array"
-      ],
-      "description": "Name of the output column"
-    },
-    "ignore_case": {
-      "type": "boolean",
-      "description": "Ignore case when removing duplicates"
-    },
-    "if": {
-      "$ref": "#/$defs/wrangles/commonProperties/if"
-    },
-    "where": {
-      "$ref": "#/$defs/wrangles/commonProperties/where"
-    },
-    "where_params": {
-      "$ref": "#/$defs/wrangles/commonProperties/where_params"
-    }
-  }
-}
-```
-
-</details>
 
 ### Examples
 
@@ -937,6 +882,61 @@ a schema may require an argument even when Python provides a default.
 
 <details className="ww-field-disclosure">
 
+<summary>JSON schema</summary>
+
+Schema source: upstream-docstring. Conditional and cross-parameter
+rules below apply in addition to the parameter table. References resolve against
+the [complete recipe schema](/schemas/recipes/registry/schema.json).
+
+
+
+```json
+{
+  "type": "object",
+  "catalog_id": "35",
+  "status": "active",
+  "description": "Remove duplicates from a list. Preserves input order.",
+  "additionalProperties": false,
+  "required": [
+    "input"
+  ],
+  "properties": {
+    "input": {
+      "type": [
+        "string",
+        "integer",
+        "array"
+      ],
+      "description": "Name of the input column"
+    },
+    "output": {
+      "type": [
+        "string",
+        "array"
+      ],
+      "description": "Name of the output column"
+    },
+    "ignore_case": {
+      "type": "boolean",
+      "description": "Ignore case when removing duplicates"
+    },
+    "if": {
+      "$ref": "#/$defs/wrangles/commonProperties/if"
+    },
+    "where": {
+      "$ref": "#/$defs/wrangles/commonProperties/where"
+    },
+    "where_params": {
+      "$ref": "#/$defs/wrangles/commonProperties/where_params"
+    }
+  }
+}
+```
+
+</details>
+
+<details className="ww-field-disclosure">
+
 <summary>Access</summary>
 
 | Requirement | Value |
@@ -980,63 +980,6 @@ a schema may require an argument even when Python provides a default.
 ## Significant Figures <CopyableCode value="format.significant_figures" /> {#significant-figures}
 
 Format a value to a specific number of significant figures
-
-<details className="ww-field-disclosure">
-
-<summary>Complete configuration schema</summary>
-
-Schema source: upstream-docstring. Conditional and cross-parameter
-rules below apply in addition to the parameter table. References resolve against
-the [complete recipe schema](/schemas/recipes/registry/schema.json).
-
-
-
-```json
-{
-  "type": "object",
-  "catalog_id": "36",
-  "status": "active",
-  "description": "Format a value to a specific number of significant figures",
-  "additionalProperties": false,
-  "required": [
-    "input"
-  ],
-  "properties": {
-    "input": {
-      "type": [
-        "string",
-        "integer",
-        "array"
-      ],
-      "description": "Name of the input column"
-    },
-    "output": {
-      "type": [
-        "string",
-        "array"
-      ],
-      "description": "Name of the output column"
-    },
-    "significant_figures": {
-      "type": [
-        "integer"
-      ],
-      "description": "Number of significant figures to format to. Default is 3."
-    },
-    "if": {
-      "$ref": "#/$defs/wrangles/commonProperties/if"
-    },
-    "where": {
-      "$ref": "#/$defs/wrangles/commonProperties/where"
-    },
-    "where_params": {
-      "$ref": "#/$defs/wrangles/commonProperties/where_params"
-    }
-  }
-}
-```
-
-</details>
 
 ### Examples
 
@@ -1099,6 +1042,63 @@ a schema may require an argument even when Python provides a default.
 
 <details className="ww-field-disclosure">
 
+<summary>JSON schema</summary>
+
+Schema source: upstream-docstring. Conditional and cross-parameter
+rules below apply in addition to the parameter table. References resolve against
+the [complete recipe schema](/schemas/recipes/registry/schema.json).
+
+
+
+```json
+{
+  "type": "object",
+  "catalog_id": "36",
+  "status": "active",
+  "description": "Format a value to a specific number of significant figures",
+  "additionalProperties": false,
+  "required": [
+    "input"
+  ],
+  "properties": {
+    "input": {
+      "type": [
+        "string",
+        "integer",
+        "array"
+      ],
+      "description": "Name of the input column"
+    },
+    "output": {
+      "type": [
+        "string",
+        "array"
+      ],
+      "description": "Name of the output column"
+    },
+    "significant_figures": {
+      "type": [
+        "integer"
+      ],
+      "description": "Number of significant figures to format to. Default is 3."
+    },
+    "if": {
+      "$ref": "#/$defs/wrangles/commonProperties/if"
+    },
+    "where": {
+      "$ref": "#/$defs/wrangles/commonProperties/where"
+    },
+    "where_params": {
+      "$ref": "#/$defs/wrangles/commonProperties/where_params"
+    }
+  }
+}
+```
+
+</details>
+
+<details className="ww-field-disclosure">
+
 <summary>Access</summary>
 
 | Requirement | Value |
@@ -1142,70 +1142,6 @@ a schema may require an argument even when Python provides a default.
 ## Suffix <CopyableCode value="format.suffix" /> {#suffix}
 
 Add a suffix to a column
-
-<details className="ww-field-disclosure">
-
-<summary>Complete configuration schema</summary>
-
-Schema source: upstream-docstring. Conditional and cross-parameter
-rules below apply in addition to the parameter table. References resolve against
-the [complete recipe schema](/schemas/recipes/registry/schema.json).
-
-
-
-```json
-{
-  "type": "object",
-  "catalog_id": "37",
-  "status": "active",
-  "description": "Add a suffix to a column",
-  "additionalProperties": false,
-  "required": [
-    "input",
-    "value"
-  ],
-  "properties": {
-    "input": {
-      "type": [
-        "string",
-        "integer",
-        "array"
-      ],
-      "description": "Name of the input column"
-    },
-    "value": {
-      "type": [
-        "string",
-        "number"
-      ],
-      "description": "Suffix value to add"
-    },
-    "output": {
-      "type": [
-        "string",
-        "array"
-      ],
-      "description": "(Optional) Name of the output column"
-    },
-    "skip_empty": {
-      "type": "boolean",
-      "description": "Whether to skip empty values",
-      "default": false
-    },
-    "if": {
-      "$ref": "#/$defs/wrangles/commonProperties/if"
-    },
-    "where": {
-      "$ref": "#/$defs/wrangles/commonProperties/where"
-    },
-    "where_params": {
-      "$ref": "#/$defs/wrangles/commonProperties/where_params"
-    }
-  }
-}
-```
-
-</details>
 
 ### Examples
 
@@ -1269,6 +1205,70 @@ a schema may require an argument even when Python provides a default.
 
 <details className="ww-field-disclosure">
 
+<summary>JSON schema</summary>
+
+Schema source: upstream-docstring. Conditional and cross-parameter
+rules below apply in addition to the parameter table. References resolve against
+the [complete recipe schema](/schemas/recipes/registry/schema.json).
+
+
+
+```json
+{
+  "type": "object",
+  "catalog_id": "37",
+  "status": "active",
+  "description": "Add a suffix to a column",
+  "additionalProperties": false,
+  "required": [
+    "input",
+    "value"
+  ],
+  "properties": {
+    "input": {
+      "type": [
+        "string",
+        "integer",
+        "array"
+      ],
+      "description": "Name of the input column"
+    },
+    "value": {
+      "type": [
+        "string",
+        "number"
+      ],
+      "description": "Suffix value to add"
+    },
+    "output": {
+      "type": [
+        "string",
+        "array"
+      ],
+      "description": "(Optional) Name of the output column"
+    },
+    "skip_empty": {
+      "type": "boolean",
+      "description": "Whether to skip empty values",
+      "default": false
+    },
+    "if": {
+      "$ref": "#/$defs/wrangles/commonProperties/if"
+    },
+    "where": {
+      "$ref": "#/$defs/wrangles/commonProperties/where"
+    },
+    "where_params": {
+      "$ref": "#/$defs/wrangles/commonProperties/where_params"
+    }
+  }
+}
+```
+
+</details>
+
+<details className="ww-field-disclosure">
+
 <summary>Access</summary>
 
 | Requirement | Value |
@@ -1316,57 +1316,6 @@ Remove excess whitespace at the start and end of text. Can accept multiple colum
 :::note
 Non-string values pass through unaltered.
 :::
-
-<details className="ww-field-disclosure">
-
-<summary>Complete configuration schema</summary>
-
-Schema source: upstream-docstring. Conditional and cross-parameter
-rules below apply in addition to the parameter table. References resolve against
-the [complete recipe schema](/schemas/recipes/registry/schema.json).
-
-
-
-```json
-{
-  "type": "object",
-  "catalog_id": "38",
-  "status": "active",
-  "description": "Remove excess whitespace at the start and end of text.",
-  "additionalProperties": false,
-  "required": [
-    "input"
-  ],
-  "properties": {
-    "input": {
-      "type": [
-        "string",
-        "integer",
-        "array"
-      ],
-      "description": "Name of the input column"
-    },
-    "output": {
-      "type": [
-        "string",
-        "array"
-      ],
-      "description": "Name of the output column"
-    },
-    "if": {
-      "$ref": "#/$defs/wrangles/commonProperties/if"
-    },
-    "where": {
-      "$ref": "#/$defs/wrangles/commonProperties/where"
-    },
-    "where_params": {
-      "$ref": "#/$defs/wrangles/commonProperties/where_params"
-    }
-  }
-}
-```
-
-</details>
 
 ### Examples
 
@@ -1423,6 +1372,57 @@ a schema may require an argument even when Python provides a default.
 
 <details className="ww-field-disclosure">
 
+<summary>JSON schema</summary>
+
+Schema source: upstream-docstring. Conditional and cross-parameter
+rules below apply in addition to the parameter table. References resolve against
+the [complete recipe schema](/schemas/recipes/registry/schema.json).
+
+
+
+```json
+{
+  "type": "object",
+  "catalog_id": "38",
+  "status": "active",
+  "description": "Remove excess whitespace at the start and end of text.",
+  "additionalProperties": false,
+  "required": [
+    "input"
+  ],
+  "properties": {
+    "input": {
+      "type": [
+        "string",
+        "integer",
+        "array"
+      ],
+      "description": "Name of the input column"
+    },
+    "output": {
+      "type": [
+        "string",
+        "array"
+      ],
+      "description": "Name of the output column"
+    },
+    "if": {
+      "$ref": "#/$defs/wrangles/commonProperties/if"
+    },
+    "where": {
+      "$ref": "#/$defs/wrangles/commonProperties/where"
+    },
+    "where_params": {
+      "$ref": "#/$defs/wrangles/commonProperties/where_params"
+    }
+  }
+}
+```
+
+</details>
+
+<details className="ww-field-disclosure">
+
 <summary>Access</summary>
 
 | Requirement | Value |
@@ -1466,71 +1466,6 @@ a schema may require an argument even when Python provides a default.
 ## Remove Words <CopyableCode value="remove_words" /> {#remove-words}
 
 Remove all the elements that occur in one list from another.
-
-<details className="ww-field-disclosure">
-
-<summary>Complete configuration schema</summary>
-
-Schema source: upstream-docstring. Conditional and cross-parameter
-rules below apply in addition to the parameter table. References resolve against
-the [complete recipe schema](/schemas/recipes/registry/schema.json).
-
-
-
-```json
-{
-  "type": "object",
-  "catalog_id": "88",
-  "status": "active",
-  "description": "Remove all the elements that occur in one list from another.",
-  "additionalProperties": false,
-  "required": [
-    "input",
-    "to_remove",
-    "output"
-  ],
-  "properties": {
-    "input": {
-      "type": [
-        "string",
-        "integer",
-        "array"
-      ],
-      "description": "Name of column to remove words from"
-    },
-    "to_remove": {
-      "type": "array",
-      "description": "Column or list of columns with a list of words to be removed"
-    },
-    "output": {
-      "type": [
-        "string",
-        "array"
-      ],
-      "description": "Name of the output columns"
-    },
-    "tokenize_to_remove": {
-      "type": "boolean",
-      "description": "Tokenize all to_remove inputs"
-    },
-    "ignore_case": {
-      "type": "boolean",
-      "description": "Ignore input and to_remove case"
-    },
-    "if": {
-      "$ref": "#/$defs/wrangles/commonProperties/if"
-    },
-    "where": {
-      "$ref": "#/$defs/wrangles/commonProperties/where"
-    },
-    "where_params": {
-      "$ref": "#/$defs/wrangles/commonProperties/where_params"
-    }
-  }
-}
-```
-
-</details>
 
 ### Examples
 
@@ -1597,6 +1532,71 @@ a schema may require an argument even when Python provides a default.
 
 <details className="ww-field-disclosure">
 
+<summary>JSON schema</summary>
+
+Schema source: upstream-docstring. Conditional and cross-parameter
+rules below apply in addition to the parameter table. References resolve against
+the [complete recipe schema](/schemas/recipes/registry/schema.json).
+
+
+
+```json
+{
+  "type": "object",
+  "catalog_id": "88",
+  "status": "active",
+  "description": "Remove all the elements that occur in one list from another.",
+  "additionalProperties": false,
+  "required": [
+    "input",
+    "to_remove",
+    "output"
+  ],
+  "properties": {
+    "input": {
+      "type": [
+        "string",
+        "integer",
+        "array"
+      ],
+      "description": "Name of column to remove words from"
+    },
+    "to_remove": {
+      "type": "array",
+      "description": "Column or list of columns with a list of words to be removed"
+    },
+    "output": {
+      "type": [
+        "string",
+        "array"
+      ],
+      "description": "Name of the output columns"
+    },
+    "tokenize_to_remove": {
+      "type": "boolean",
+      "description": "Tokenize all to_remove inputs"
+    },
+    "ignore_case": {
+      "type": "boolean",
+      "description": "Ignore input and to_remove case"
+    },
+    "if": {
+      "$ref": "#/$defs/wrangles/commonProperties/if"
+    },
+    "where": {
+      "$ref": "#/$defs/wrangles/commonProperties/where"
+    },
+    "where_params": {
+      "$ref": "#/$defs/wrangles/commonProperties/where_params"
+    }
+  }
+}
+```
+
+</details>
+
+<details className="ww-field-disclosure">
+
 <summary>Access</summary>
 
 | Requirement | Value |
@@ -1644,67 +1644,6 @@ Quick find and replace for simple values. Can use regex in the `find` field.
 :::note
 Values that are not a number or a string pass through unaltered.
 :::
-
-<details className="ww-field-disclosure">
-
-<summary>Complete configuration schema</summary>
-
-Schema source: upstream-docstring. Conditional and cross-parameter
-rules below apply in addition to the parameter table. References resolve against
-the [complete recipe schema](/schemas/recipes/registry/schema.json).
-
-
-
-```json
-{
-  "type": "object",
-  "catalog_id": "90",
-  "status": "legacy",
-  "description": "Quick find and replace for simple values. Can use regex if 'input' in params and isinstance(params['input'], list):in the find field.",
-  "additionalProperties": false,
-  "required": [
-    "input",
-    "find",
-    "replace"
-  ],
-  "properties": {
-    "input": {
-      "type": [
-        "string",
-        "integer",
-        "array"
-      ],
-      "description": "Name or list of input column"
-    },
-    "output": {
-      "type": [
-        "string",
-        "array"
-      ],
-      "description": "Name or list of output column"
-    },
-    "find": {
-      "type": "string",
-      "description": "Pattern to find using regex"
-    },
-    "replace": {
-      "type": "string",
-      "description": "Value to replace the pattern found"
-    },
-    "if": {
-      "$ref": "#/$defs/wrangles/commonProperties/if"
-    },
-    "where": {
-      "$ref": "#/$defs/wrangles/commonProperties/where"
-    },
-    "where_params": {
-      "$ref": "#/$defs/wrangles/commonProperties/where_params"
-    }
-  }
-}
-```
-
-</details>
 
 ### Examples
 
@@ -1766,6 +1705,67 @@ a schema may require an argument even when Python provides a default.
 
 <details className="ww-field-disclosure">
 
+<summary>JSON schema</summary>
+
+Schema source: upstream-docstring. Conditional and cross-parameter
+rules below apply in addition to the parameter table. References resolve against
+the [complete recipe schema](/schemas/recipes/registry/schema.json).
+
+
+
+```json
+{
+  "type": "object",
+  "catalog_id": "90",
+  "status": "legacy",
+  "description": "Quick find and replace for simple values. Can use regex if 'input' in params and isinstance(params['input'], list):in the find field.",
+  "additionalProperties": false,
+  "required": [
+    "input",
+    "find",
+    "replace"
+  ],
+  "properties": {
+    "input": {
+      "type": [
+        "string",
+        "integer",
+        "array"
+      ],
+      "description": "Name or list of input column"
+    },
+    "output": {
+      "type": [
+        "string",
+        "array"
+      ],
+      "description": "Name or list of output column"
+    },
+    "find": {
+      "type": "string",
+      "description": "Pattern to find using regex"
+    },
+    "replace": {
+      "type": "string",
+      "description": "Value to replace the pattern found"
+    },
+    "if": {
+      "$ref": "#/$defs/wrangles/commonProperties/if"
+    },
+    "where": {
+      "$ref": "#/$defs/wrangles/commonProperties/where"
+    },
+    "where_params": {
+      "$ref": "#/$defs/wrangles/commonProperties/where_params"
+    }
+  }
+}
+```
+
+</details>
+
+<details className="ww-field-disclosure">
+
 <summary>Access</summary>
 
 | Requirement | Value |
@@ -1809,61 +1809,6 @@ a schema may require an argument even when Python provides a default.
 ## Round <CopyableCode value="round" /> {#round}
 
 Round numbers in a column to the nearest decimal point of your choosing.
-
-<details className="ww-field-disclosure">
-
-<summary>Complete configuration schema</summary>
-
-Schema source: upstream-docstring. Conditional and cross-parameter
-rules below apply in addition to the parameter table. References resolve against
-the [complete recipe schema](/schemas/recipes/registry/schema.json).
-
-
-
-```json
-{
-  "type": "object",
-  "catalog_id": "91",
-  "status": "active",
-  "description": "Round column(s) to the specified decimals",
-  "additionalProperties": false,
-  "required": [
-    "input"
-  ],
-  "properties": {
-    "input": {
-      "type": [
-        "string",
-        "integer",
-        "array"
-      ],
-      "description": "Name of the input column(s)"
-    },
-    "output": {
-      "type": [
-        "string",
-        "array"
-      ],
-      "description": "Name of the output column(s)"
-    },
-    "decimals": {
-      "type": "number",
-      "description": "Number of decimal places to round column"
-    },
-    "if": {
-      "$ref": "#/$defs/wrangles/commonProperties/if"
-    },
-    "where": {
-      "$ref": "#/$defs/wrangles/commonProperties/where"
-    },
-    "where_params": {
-      "$ref": "#/$defs/wrangles/commonProperties/where_params"
-    }
-  }
-}
-```
-
-</details>
 
 ### Examples
 
@@ -1924,6 +1869,61 @@ a schema may require an argument even when Python provides a default.
 
 <details className="ww-field-disclosure">
 
+<summary>JSON schema</summary>
+
+Schema source: upstream-docstring. Conditional and cross-parameter
+rules below apply in addition to the parameter table. References resolve against
+the [complete recipe schema](/schemas/recipes/registry/schema.json).
+
+
+
+```json
+{
+  "type": "object",
+  "catalog_id": "91",
+  "status": "active",
+  "description": "Round column(s) to the specified decimals",
+  "additionalProperties": false,
+  "required": [
+    "input"
+  ],
+  "properties": {
+    "input": {
+      "type": [
+        "string",
+        "integer",
+        "array"
+      ],
+      "description": "Name of the input column(s)"
+    },
+    "output": {
+      "type": [
+        "string",
+        "array"
+      ],
+      "description": "Name of the output column(s)"
+    },
+    "decimals": {
+      "type": "number",
+      "description": "Number of decimal places to round column"
+    },
+    "if": {
+      "$ref": "#/$defs/wrangles/commonProperties/if"
+    },
+    "where": {
+      "$ref": "#/$defs/wrangles/commonProperties/where"
+    },
+    "where_params": {
+      "$ref": "#/$defs/wrangles/commonProperties/where_params"
+    }
+  }
+}
+```
+
+</details>
+
+<details className="ww-field-disclosure">
+
 <summary>Access</summary>
 
 | Requirement | Value |
@@ -1968,9 +1968,67 @@ a schema may require an argument even when Python provides a default.
 
 Translate the input column to another language. Powered by DeepL.
 
+### Examples
+
+```yaml
+wrangles:
+  - translate:
+      input: Español
+      output: English
+      source_language: Spanish
+      target_language: English (British)
+```
+
+<div className="ww-sample-grid">
+
+<div className="ww-sample-panel ww-sample-panel--input" data-sample-role="input">
+
+| Español |
+| --- |
+| ¡Hola Mundo! |
+
+</div>
+
+<div className="ww-sample-panel ww-sample-panel--output" data-sample-role="output">
+
+| English |
+| --- |
+| Hello World! |
+
+</div>
+
+</div>
+
 <details className="ww-field-disclosure">
 
-<summary>Complete configuration schema</summary>
+<summary>Parameters</summary>
+
+<div className="ww-parameters-table">
+
+| Name | Description | Accepted Values | Default | Required |
+| --- | --- | --- | --- | --- |
+| <span className="ww-param-group-label">I/O</span> |  |  |  |  |
+| `input` | Name of the column to translate | string, integer, array | — | Yes |
+| `output` | Name of the output column | string, array | — | Yes |
+| <span className="ww-param-group-label">Options</span> |  |  |  |  |
+| `target_language` | Code of the language to translate to | string; one of:<ul className="ww-param-enum-values"><li>Bulgarian</li><li>Chinese</li><li>Czech</li><li>Danish</li><li>Dutch</li><li>English (American)</li><li>English (British)</li><li>Estonian</li><li>Finnish</li><li>French</li><li>German</li><li>Greek</li><li>Hungarian</li><li>Italian</li><li>Japanese</li><li>Latvian</li><li>Lithuanian</li><li>Polish</li><li>Portuguese</li><li>Portuguese (Brazilian)</li><li>Romanian</li><li>Russian</li><li>Slovak</li><li>Slovenian</li><li>Spanish</li><li>Swedish</li></ul> | — | Yes |
+| `source_language` | Code of the language to translate from. If omitted, automatically detects the input language | string; one of:<ul className="ww-param-enum-values"><li>Auto</li><li>Bulgarian</li><li>Chinese</li><li>Czech</li><li>Danish</li><li>Dutch</li><li>English</li><li>Estonian</li><li>Finnish</li><li>French</li><li>German</li><li>Greek</li><li>Hungarian</li><li>Italian</li><li>Japanese</li><li>Latvian</li><li>Lithuanian</li><li>Polish</li><li>Portuguese</li><li>Romanian</li><li>Russian</li><li>Slovak</li><li>Slovenian</li><li>Spanish</li><li>Swedish</li></ul> | `"AUTO"` | No |
+| `case` | Allow changing the case of the input prior to translation. | Any JSON value (not constrained upstream) | `null` | No |
+| <span className="ww-param-group-label">Conditions</span> |  |  |  |  |
+| `if` | Condition that determines whether the wrangle runs as a whole. Recipe variables may be referenced with `${variable}`. | string | — | No |
+| `where` | Filter rows before applying the wrangle using SQL-like criteria, such as `column1 = 123 OR column2 = 'abc'`. | string | — | No |
+| `where_params` | Values used with `where` for parameterized criteria. Uses SQLite placeholder syntax such as `?` or `:name`. | array, object | — | No |
+
+</div>
+
+Required follows the recipe schema. Default records the Python argument default;
+a schema may require an argument even when Python provides a default.
+
+</details>
+
+<details className="ww-field-disclosure">
+
+<summary>JSON schema</summary>
 
 Schema source: upstream-docstring. Conditional and cross-parameter
 rules below apply in addition to the parameter table. References resolve against
@@ -2084,64 +2142,6 @@ the [complete recipe schema](/schemas/recipes/registry/schema.json).
 
 </details>
 
-### Examples
-
-```yaml
-wrangles:
-  - translate:
-      input: Español
-      output: English
-      source_language: Spanish
-      target_language: English (British)
-```
-
-<div className="ww-sample-grid">
-
-<div className="ww-sample-panel ww-sample-panel--input" data-sample-role="input">
-
-| Español |
-| --- |
-| ¡Hola Mundo! |
-
-</div>
-
-<div className="ww-sample-panel ww-sample-panel--output" data-sample-role="output">
-
-| English |
-| --- |
-| Hello World! |
-
-</div>
-
-</div>
-
-<details className="ww-field-disclosure">
-
-<summary>Parameters</summary>
-
-<div className="ww-parameters-table">
-
-| Name | Description | Accepted Values | Default | Required |
-| --- | --- | --- | --- | --- |
-| <span className="ww-param-group-label">I/O</span> |  |  |  |  |
-| `input` | Name of the column to translate | string, integer, array | — | Yes |
-| `output` | Name of the output column | string, array | — | Yes |
-| <span className="ww-param-group-label">Options</span> |  |  |  |  |
-| `target_language` | Code of the language to translate to | string; one of:<ul className="ww-param-enum-values"><li>Bulgarian</li><li>Chinese</li><li>Czech</li><li>Danish</li><li>Dutch</li><li>English (American)</li><li>English (British)</li><li>Estonian</li><li>Finnish</li><li>French</li><li>German</li><li>Greek</li><li>Hungarian</li><li>Italian</li><li>Japanese</li><li>Latvian</li><li>Lithuanian</li><li>Polish</li><li>Portuguese</li><li>Portuguese (Brazilian)</li><li>Romanian</li><li>Russian</li><li>Slovak</li><li>Slovenian</li><li>Spanish</li><li>Swedish</li></ul> | — | Yes |
-| `source_language` | Code of the language to translate from. If omitted, automatically detects the input language | string; one of:<ul className="ww-param-enum-values"><li>Auto</li><li>Bulgarian</li><li>Chinese</li><li>Czech</li><li>Danish</li><li>Dutch</li><li>English</li><li>Estonian</li><li>Finnish</li><li>French</li><li>German</li><li>Greek</li><li>Hungarian</li><li>Italian</li><li>Japanese</li><li>Latvian</li><li>Lithuanian</li><li>Polish</li><li>Portuguese</li><li>Romanian</li><li>Russian</li><li>Slovak</li><li>Slovenian</li><li>Spanish</li><li>Swedish</li></ul> | `"AUTO"` | No |
-| `case` | Allow changing the case of the input prior to translation. | Any JSON value (not constrained upstream) | `null` | No |
-| <span className="ww-param-group-label">Conditions</span> |  |  |  |  |
-| `if` | Condition that determines whether the wrangle runs as a whole. Recipe variables may be referenced with `${variable}`. | string | — | No |
-| `where` | Filter rows before applying the wrangle using SQL-like criteria, such as `column1 = 123 OR column2 = 'abc'`. | string | — | No |
-| `where_params` | Values used with `where` for parameterized criteria. Uses SQLite placeholder syntax such as `?` or `:name`. | array, object | — | No |
-
-</div>
-
-Required follows the recipe schema. Default records the Python argument default;
-a schema may require an argument even when Python provides a default.
-
-</details>
-
 <details className="ww-field-disclosure">
 
 <summary>Access</summary>
@@ -2191,67 +2191,6 @@ This compatibility wrangle remains available for existing recipes. Use [`standar
 :::
 
 Run a standardize wrangle, such as one that expands abbreviations. A standardization wrangle must be trained first.
-
-<details className="ww-field-disclosure">
-
-<summary>Complete configuration schema</summary>
-
-Schema source: upstream-docstring. Conditional and cross-parameter
-rules below apply in addition to the parameter table. References resolve against
-the [complete recipe schema](/schemas/recipes/registry/schema.json).
-
-
-
-```json
-{
-  "type": "object",
-  "catalog_id": "95",
-  "status": "active",
-  "description": "Standardize data using a DIY or bespoke standardization wrangle. Requires WrangleWorks Account and Subscription.",
-  "required": [
-    "input"
-  ],
-  "properties": {
-    "input": {
-      "type": [
-        "string",
-        "integer",
-        "array"
-      ],
-      "description": "Name or list of input columns."
-    },
-    "output": {
-      "type": [
-        "string",
-        "array"
-      ],
-      "description": "Name or list of output columns"
-    },
-    "model_id": {
-      "type": [
-        "string",
-        "array"
-      ],
-      "description": "The ID of the wrangle to use (do not include 'find' and 'replace')"
-    },
-    "case_sensitive": {
-      "type": "boolean",
-      "description": "Allows the wrangle to be case sensitive if set to True, default is False."
-    },
-    "if": {
-      "$ref": "#/$defs/wrangles/commonProperties/if"
-    },
-    "where": {
-      "$ref": "#/$defs/wrangles/commonProperties/where"
-    },
-    "where_params": {
-      "$ref": "#/$defs/wrangles/commonProperties/where_params"
-    }
-  }
-}
-```
-
-</details>
 
 ### Examples
 
@@ -2309,6 +2248,67 @@ wrangles:
 
 Required follows the recipe schema. Default records the Python argument default;
 a schema may require an argument even when Python provides a default.
+
+</details>
+
+<details className="ww-field-disclosure">
+
+<summary>JSON schema</summary>
+
+Schema source: upstream-docstring. Conditional and cross-parameter
+rules below apply in addition to the parameter table. References resolve against
+the [complete recipe schema](/schemas/recipes/registry/schema.json).
+
+
+
+```json
+{
+  "type": "object",
+  "catalog_id": "95",
+  "status": "active",
+  "description": "Standardize data using a DIY or bespoke standardization wrangle. Requires WrangleWorks Account and Subscription.",
+  "required": [
+    "input"
+  ],
+  "properties": {
+    "input": {
+      "type": [
+        "string",
+        "integer",
+        "array"
+      ],
+      "description": "Name or list of input columns."
+    },
+    "output": {
+      "type": [
+        "string",
+        "array"
+      ],
+      "description": "Name or list of output columns"
+    },
+    "model_id": {
+      "type": [
+        "string",
+        "array"
+      ],
+      "description": "The ID of the wrangle to use (do not include 'find' and 'replace')"
+    },
+    "case_sensitive": {
+      "type": "boolean",
+      "description": "Allows the wrangle to be case sensitive if set to True, default is False."
+    },
+    "if": {
+      "$ref": "#/$defs/wrangles/commonProperties/if"
+    },
+    "where": {
+      "$ref": "#/$defs/wrangles/commonProperties/where"
+    },
+    "where_params": {
+      "$ref": "#/$defs/wrangles/commonProperties/where_params"
+    }
+  }
+}
+```
 
 </details>
 

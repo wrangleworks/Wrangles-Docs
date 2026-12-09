@@ -14,93 +14,6 @@ import CopyableCode from '@site/src/components/CopyableCode';
 
 Extract categorical properties from unstructured text, such as colours or materials. Requires WrangleWorks Account.
 
-<details className="ww-field-disclosure">
-
-<summary>Complete configuration schema</summary>
-
-Schema source: upstream-docstring. Conditional and cross-parameter
-rules below apply in addition to the parameter table. References resolve against
-the [complete recipe schema](/schemas/recipes/registry/schema.json).
-
-
-
-```json
-{
-  "type": "object",
-  "catalog_id": "29",
-  "status": "active",
-  "description": "Extract text properties from the input. Requires WrangleWorks Account.",
-  "required": [
-    "input",
-    "output"
-  ],
-  "properties": {
-    "input": {
-      "type": [
-        "string",
-        "integer",
-        "array"
-      ],
-      "description": "Name of the input column"
-    },
-    "output": {
-      "type": [
-        "string",
-        "array"
-      ],
-      "description": "Name of the output columns"
-    },
-    "property_type": {
-      "type": "string",
-      "description": "The specific type of properties to extract",
-      "enum": [
-        "Colours",
-        "Materials",
-        "Shapes",
-        "Standards"
-      ]
-    },
-    "return_data_type": {
-      "type": "string",
-      "description": "Legacy format option. Prefer output_format.",
-      "enum": [
-        "list",
-        "string"
-      ]
-    },
-    "first_element": {
-      "type": "boolean",
-      "description": "Get the first element from results"
-    },
-    "output_format": {
-      "type": "string",
-      "description": "Format of the extract output",
-      "enum": [
-        "list",
-        "dictionary",
-        "columns",
-        "concatenate"
-      ]
-    },
-    "char": {
-      "type": "string",
-      "description": "Character to use when output_format is concatenate"
-    },
-    "if": {
-      "$ref": "#/$defs/wrangles/commonProperties/if"
-    },
-    "where": {
-      "$ref": "#/$defs/wrangles/commonProperties/where"
-    },
-    "where_params": {
-      "$ref": "#/$defs/wrangles/commonProperties/where_params"
-    }
-  }
-}
-```
-
-</details>
-
 ## Examples
 
 ```yaml
@@ -187,6 +100,93 @@ _No sample available._
 
 Required follows the recipe schema. Default records the Python argument default;
 a schema may require an argument even when Python provides a default.
+
+</details>
+
+<details className="ww-field-disclosure">
+
+<summary>JSON schema</summary>
+
+Schema source: upstream-docstring. Conditional and cross-parameter
+rules below apply in addition to the parameter table. References resolve against
+the [complete recipe schema](/schemas/recipes/registry/schema.json).
+
+
+
+```json
+{
+  "type": "object",
+  "catalog_id": "29",
+  "status": "active",
+  "description": "Extract text properties from the input. Requires WrangleWorks Account.",
+  "required": [
+    "input",
+    "output"
+  ],
+  "properties": {
+    "input": {
+      "type": [
+        "string",
+        "integer",
+        "array"
+      ],
+      "description": "Name of the input column"
+    },
+    "output": {
+      "type": [
+        "string",
+        "array"
+      ],
+      "description": "Name of the output columns"
+    },
+    "property_type": {
+      "type": "string",
+      "description": "The specific type of properties to extract",
+      "enum": [
+        "Colours",
+        "Materials",
+        "Shapes",
+        "Standards"
+      ]
+    },
+    "return_data_type": {
+      "type": "string",
+      "description": "Legacy format option. Prefer output_format.",
+      "enum": [
+        "list",
+        "string"
+      ]
+    },
+    "first_element": {
+      "type": "boolean",
+      "description": "Get the first element from results"
+    },
+    "output_format": {
+      "type": "string",
+      "description": "Format of the extract output",
+      "enum": [
+        "list",
+        "dictionary",
+        "columns",
+        "concatenate"
+      ]
+    },
+    "char": {
+      "type": "string",
+      "description": "Character to use when output_format is concatenate"
+    },
+    "if": {
+      "$ref": "#/$defs/wrangles/commonProperties/if"
+    },
+    "where": {
+      "$ref": "#/$defs/wrangles/commonProperties/where"
+    },
+    "where_params": {
+      "$ref": "#/$defs/wrangles/commonProperties/where_params"
+    }
+  }
+}
+```
 
 </details>
 

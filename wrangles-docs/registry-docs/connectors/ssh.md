@@ -56,8 +56,13 @@ Issue commands over SSH
 | `command` | Yes | string / array | Command or list of commands to execute. When providing a list, note that all commands are executed in isolation, i.e. cd /dir in a prior command will not affect the directory for later commands. |
 | `if` | No | string | Specify a condition to determine if this will execute or not. e.g. $&#123;variable&#125; == 1. Recipe variables $&#123;variable&#125; are parameterized and may be used within the statement. |
 
-<details>
-<summary>Full operation schema (including nested constraints)</summary>
+</details>
+
+<details className="ww-field-disclosure">
+
+<summary>JSON schema</summary>
+
+### Run
 
 ```json
 {
@@ -103,8 +108,6 @@ Issue commands over SSH
   }
 }
 ```
-
-</details>
 
 </details>
 

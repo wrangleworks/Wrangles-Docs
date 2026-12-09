@@ -30,8 +30,13 @@ Download data from CKAN and save to the local file system
 | `output_file` | No | string / array | A name or list of names that the output will be saved as. If omitted, defaults to the same as the file.  |
 | `if` | No | string | Specify a condition to determine if this will execute or not. e.g. $&#123;variable&#125; == 1. Recipe variables $&#123;variable&#125; are parameterized and may be used within the statement. |
 
-<details>
-<summary>Full operation schema (including nested constraints)</summary>
+</details>
+
+<details className="ww-field-disclosure">
+
+<summary>JSON schema</summary>
+
+### Run
 
 ```json
 {
@@ -75,8 +80,6 @@ Download data from CKAN and save to the local file system
   }
 }
 ```
-
-</details>
 
 </details>
 

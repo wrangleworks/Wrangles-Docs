@@ -14,9 +14,70 @@ import CopyableCode from '@site/src/components/CopyableCode';
 
 Extract geographical information from unstructured text such as streets, cities, or countries. Requires WrangleWorks Account.
 
+## Examples
+
+```yaml
+wrangles:
+  - extract.address:
+      input: Location
+      output: Street
+      dataType: streets
+      where: SUBSTRING(Location, 1, 3) = '221'
+```
+
+<div className="ww-sample-grid">
+
+<div className="ww-sample-panel ww-sample-panel--input" data-sample-role="input">
+
+| Location |
+| --- |
+| 221 B Baker St., London, England, United Kingdom |
+| London SW1A 1AA, London, England, United Kingdom |
+
+</div>
+
+<div className="ww-sample-panel ww-sample-panel--output" data-sample-role="output">
+
+| Street |
+| --- |
+| ['221 B Baker St.'] |
+|  |
+
+</div>
+
+</div>
+
 <details className="ww-field-disclosure">
 
-<summary>Complete configuration schema</summary>
+<summary>Parameters</summary>
+
+<div className="ww-parameters-table">
+
+| Name | Description | Accepted Values | Default | Required |
+| --- | --- | --- | --- | --- |
+| <span className="ww-param-group-label">I/O</span> |  |  |  |  |
+| `input` | Name of the input column. | string, integer, array | — | Yes |
+| `output` | Name of the output column. | string, array | — | Yes |
+| <span className="ww-param-group-label">Options</span> |  |  |  |  |
+| `dataType` | Specific part of the address to extract | string; one of:<ul className="ww-param-enum-values"><li>streets</li><li>cities</li><li>regions</li><li>countries</li></ul> | — | No |
+| <span className="ww-param-group-label">Formatting</span> |  |  |  |  |
+| `output_format` | Format of the extract output | string; one of:<ul className="ww-param-enum-values"><li>list</li><li>columns</li><li>concatenate</li></ul> | `null` | No |
+| `char` | Character to use when output_format is concatenate | string | `", "` | No |
+| <span className="ww-param-group-label">Conditions</span> |  |  |  |  |
+| `if` | Condition that determines whether the wrangle runs as a whole. Recipe variables may be referenced with `${variable}`. | string | — | No |
+| `where` | Filter rows before applying the wrangle using SQL-like criteria, such as `column1 = 123 OR column2 = 'abc'`. | string | — | No |
+| `where_params` | Values used with `where` for parameterized criteria. Uses SQLite placeholder syntax such as `?` or `:name`. | array, object | — | No |
+
+</div>
+
+Required follows the recipe schema. Default records the Python argument default;
+a schema may require an argument even when Python provides a default.
+
+</details>
+
+<details className="ww-field-disclosure">
+
+<summary>JSON schema</summary>
 
 Schema source: upstream-docstring. Conditional and cross-parameter
 rules below apply in addition to the parameter table. References resolve against
@@ -85,67 +146,6 @@ the [complete recipe schema](/schemas/recipes/registry/schema.json).
   }
 }
 ```
-
-</details>
-
-## Examples
-
-```yaml
-wrangles:
-  - extract.address:
-      input: Location
-      output: Street
-      dataType: streets
-      where: SUBSTRING(Location, 1, 3) = '221'
-```
-
-<div className="ww-sample-grid">
-
-<div className="ww-sample-panel ww-sample-panel--input" data-sample-role="input">
-
-| Location |
-| --- |
-| 221 B Baker St., London, England, United Kingdom |
-| London SW1A 1AA, London, England, United Kingdom |
-
-</div>
-
-<div className="ww-sample-panel ww-sample-panel--output" data-sample-role="output">
-
-| Street |
-| --- |
-| ['221 B Baker St.'] |
-|  |
-
-</div>
-
-</div>
-
-<details className="ww-field-disclosure">
-
-<summary>Parameters</summary>
-
-<div className="ww-parameters-table">
-
-| Name | Description | Accepted Values | Default | Required |
-| --- | --- | --- | --- | --- |
-| <span className="ww-param-group-label">I/O</span> |  |  |  |  |
-| `input` | Name of the input column. | string, integer, array | — | Yes |
-| `output` | Name of the output column. | string, array | — | Yes |
-| <span className="ww-param-group-label">Options</span> |  |  |  |  |
-| `dataType` | Specific part of the address to extract | string; one of:<ul className="ww-param-enum-values"><li>streets</li><li>cities</li><li>regions</li><li>countries</li></ul> | — | No |
-| <span className="ww-param-group-label">Formatting</span> |  |  |  |  |
-| `output_format` | Format of the extract output | string; one of:<ul className="ww-param-enum-values"><li>list</li><li>columns</li><li>concatenate</li></ul> | `null` | No |
-| `char` | Character to use when output_format is concatenate | string | `", "` | No |
-| <span className="ww-param-group-label">Conditions</span> |  |  |  |  |
-| `if` | Condition that determines whether the wrangle runs as a whole. Recipe variables may be referenced with `${variable}`. | string | — | No |
-| `where` | Filter rows before applying the wrangle using SQL-like criteria, such as `column1 = 123 OR column2 = 'abc'`. | string | — | No |
-| `where_params` | Values used with `where` for parameterized criteria. Uses SQLite placeholder syntax such as `?` or `:name`. | array, object | — | No |
-
-</div>
-
-Required follows the recipe schema. Default records the Python argument default;
-a schema may require an argument even when Python provides a default.
 
 </details>
 

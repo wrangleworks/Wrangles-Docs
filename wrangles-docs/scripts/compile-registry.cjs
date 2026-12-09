@@ -1215,22 +1215,6 @@ This wrangle is retained only to document historical recipes.${replacementLink ?
     `## ${displayTitle}${legacyPill(entry, entriesByKey)} <CopyableCode value="${metadata.wrangle_key}" /> {#${entryAnchor(entry)}}\n\n` : '';
   return `${entryHeading}${lifecycleNotice}${guidance}
 
-<details className="ww-field-disclosure">
-
-<summary>Complete configuration schema</summary>
-
-Schema source: ${escapeMdxText(metadata.schema_origin)}. Conditional and cross-parameter
-rules below apply in addition to the parameter table. References resolve against
-the [complete recipe schema](/schemas/recipes/registry/schema.json).
-
-${(metadata.schema_adjustments || []).map(note => `Compatibility correction: ${escapeMdxText(note)}`).join('\n\n')}
-
-\`\`\`json
-${JSON.stringify(metadata.configuration_schema, null, 2)}
-\`\`\`
-
-</details>
-
 ${examplesSection}
 
 <details className="ww-field-disclosure">
@@ -1247,6 +1231,22 @@ ${parameterRows.map((row) => `| ${row.join(' | ')} |`).join('\n')}
 
 Required follows the recipe schema. Default records the Python argument default;
 a schema may require an argument even when Python provides a default.
+
+</details>
+
+<details className="ww-field-disclosure">
+
+<summary>JSON schema</summary>
+
+Schema source: ${escapeMdxText(metadata.schema_origin)}. Conditional and cross-parameter
+rules below apply in addition to the parameter table. References resolve against
+the [complete recipe schema](/schemas/recipes/registry/schema.json).
+
+${(metadata.schema_adjustments || []).map(note => `Compatibility correction: ${escapeMdxText(note)}`).join('\n\n')}
+
+\`\`\`json
+${JSON.stringify(metadata.configuration_schema, null, 2)}
+\`\`\`
 
 </details>
 

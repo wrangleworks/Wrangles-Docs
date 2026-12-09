@@ -132,8 +132,47 @@ Import data from a Microsoft SQL Server
 | `where_params` | No | array / object | Variables to use in conjunctions with where. This allows the query to be parameterized. This uses sqlite syntax (? or :name) |
 | `if` | No | string | Specify a condition to determine if this will execute or not. e.g. $&#123;variable&#125; == 1. Recipe variables $&#123;variable&#125; are parameterized and may be used within the statement. Additional variables 'columns', 'row_count', 'column_count' and 'df' (the entire dataframe) are available. |
 
-<details>
-<summary>Full operation schema (including nested constraints)</summary>
+### Run
+
+Run a command against a Microsoft SQL Server such as triggering a query or stored procedure
+
+| Parameter | Required | Type | Description |
+| --- | --- | --- | --- |
+| `host` | Yes | string | Hostname or IP address of the server |
+| `user` | Yes | string | The user to connect to the server with |
+| `password` | Yes | string | Password for the specified user |
+| `command` | Yes | string / array | SQL command or a list of SQL commands to execute |
+| `database` | No | string | The database to connect to |
+| `port` | No | integer | The Port to connect to. Defaults to 1433. |
+| `params` | No | array / object | Variables to pass to a parameterized query. This may use %s or %(name)s syntax |
+| `if` | No | string | Specify a condition to determine if this will execute or not. e.g. $&#123;variable&#125; == 1. Recipe variables $&#123;variable&#125; are parameterized and may be used within the statement. |
+
+### Write
+
+Write data to a Microsoft SQL Server
+
+| Parameter | Required | Type | Description |
+| --- | --- | --- | --- |
+| `host` | Yes | string | Hostname or IP address of the server |
+| `user` | Yes | string | The user to connect to the database with |
+| `password` | Yes | string | Password for the specified user |
+| `database` | Yes | string | The database to connect to |
+| `table` | Yes | string | The name of the table to insert the data into |
+| `port` | No | integer | The Port to connect to. Defaults to 1433. |
+| `columns` | No | array / integer / string | Specify a subset of the columns to include. Accepts wildcards using * or prefix with 'regex:' to use a regex pattern. Indicate a column is optional with column_name? If not provided, all columns will be included |
+| `not_columns` | No | array / integer / string | Specify a subset of the columns to ignore. Accepts wildcards using * or prefix with 'regex:' to use a regex pattern. Indicate a column is optional with column_name? If not provided, all columns will be included |
+| `order_by` | No | string | Order the data by one or more columns. Use a comma to separate multiple columns. Use DESC to sort in descending order. Example: column1 DESC, column2 Columns with spaces should be enclosed in double quotes. |
+| `where` | No | string | Filter the data to include using an equivalent to a SQL where criteria, such as column1 = 123 OR column2 = 'a' |
+| `where_params` | No | array / object | Variables to use in conjunctions with where. This allows the query to be parameterized. This uses sqlite syntax (? or :name) |
+| `if` | No | string | Specify a condition to determine if this will execute or not. e.g. $&#123;variable&#125; == 1. Recipe variables $&#123;variable&#125; are parameterized and may be used within the statement. Additional variables 'columns', 'row_count', 'column_count' and 'df' (the entire dataframe) are available. |
+
+</details>
+
+<details className="ww-field-disclosure">
+
+<summary>JSON schema</summary>
+
+### Read
 
 ```json
 {
@@ -199,25 +238,7 @@ Import data from a Microsoft SQL Server
 }
 ```
 
-</details>
-
 ### Run
-
-Run a command against a Microsoft SQL Server such as triggering a query or stored procedure
-
-| Parameter | Required | Type | Description |
-| --- | --- | --- | --- |
-| `host` | Yes | string | Hostname or IP address of the server |
-| `user` | Yes | string | The user to connect to the server with |
-| `password` | Yes | string | Password for the specified user |
-| `command` | Yes | string / array | SQL command or a list of SQL commands to execute |
-| `database` | No | string | The database to connect to |
-| `port` | No | integer | The Port to connect to. Defaults to 1433. |
-| `params` | No | array / object | Variables to pass to a parameterized query. This may use %s or %(name)s syntax |
-| `if` | No | string | Specify a condition to determine if this will execute or not. e.g. $&#123;variable&#125; == 1. Recipe variables $&#123;variable&#125; are parameterized and may be used within the statement. |
-
-<details>
-<summary>Full operation schema (including nested constraints)</summary>
 
 ```json
 {
@@ -271,29 +292,7 @@ Run a command against a Microsoft SQL Server such as triggering a query or store
 }
 ```
 
-</details>
-
 ### Write
-
-Write data to a Microsoft SQL Server
-
-| Parameter | Required | Type | Description |
-| --- | --- | --- | --- |
-| `host` | Yes | string | Hostname or IP address of the server |
-| `user` | Yes | string | The user to connect to the database with |
-| `password` | Yes | string | Password for the specified user |
-| `database` | Yes | string | The database to connect to |
-| `table` | Yes | string | The name of the table to insert the data into |
-| `port` | No | integer | The Port to connect to. Defaults to 1433. |
-| `columns` | No | array / integer / string | Specify a subset of the columns to include. Accepts wildcards using * or prefix with 'regex:' to use a regex pattern. Indicate a column is optional with column_name? If not provided, all columns will be included |
-| `not_columns` | No | array / integer / string | Specify a subset of the columns to ignore. Accepts wildcards using * or prefix with 'regex:' to use a regex pattern. Indicate a column is optional with column_name? If not provided, all columns will be included |
-| `order_by` | No | string | Order the data by one or more columns. Use a comma to separate multiple columns. Use DESC to sort in descending order. Example: column1 DESC, column2 Columns with spaces should be enclosed in double quotes. |
-| `where` | No | string | Filter the data to include using an equivalent to a SQL where criteria, such as column1 = 123 OR column2 = 'a' |
-| `where_params` | No | array / object | Variables to use in conjunctions with where. This allows the query to be parameterized. This uses sqlite syntax (? or :name) |
-| `if` | No | string | Specify a condition to determine if this will execute or not. e.g. $&#123;variable&#125; == 1. Recipe variables $&#123;variable&#125; are parameterized and may be used within the statement. Additional variables 'columns', 'row_count', 'column_count' and 'df' (the entire dataframe) are available. |
-
-<details>
-<summary>Full operation schema (including nested constraints)</summary>
 
 ```json
 {
@@ -352,8 +351,6 @@ Write data to a Microsoft SQL Server
   }
 }
 ```
-
-</details>
 
 </details>
 

@@ -18,116 +18,6 @@ Extract data from the input using a DIY or bespoke extraction wrangle. Can be pe
 Non-regex pattern matching extracts whole-word matches separated by word boundaries. Word boundaries include anything that is not a letter, number, or underscore.
 :::
 
-<details className="ww-field-disclosure">
-
-<summary>Complete configuration schema</summary>
-
-Schema source: upstream-docstring. Conditional and cross-parameter
-rules below apply in addition to the parameter table. References resolve against
-the [complete recipe schema](/schemas/recipes/registry/schema.json).
-
-
-
-```json
-{
-  "type": "object",
-  "catalog_id": "25",
-  "status": "active",
-  "description": "Extract data from the input using a DIY or bespoke extraction wrangle. Requires WrangleWorks Account and Subscription.",
-  "required": [
-    "input",
-    "model_id"
-  ],
-  "properties": {
-    "input": {
-      "type": [
-        "string",
-        "integer",
-        "array"
-      ],
-      "description": "Name or list of input columns."
-    },
-    "output": {
-      "type": [
-        "string",
-        "array"
-      ],
-      "description": "Name or list of output columns"
-    },
-    "model_id": {
-      "type": [
-        "string",
-        "array"
-      ],
-      "description": "The ID of the wrangle to use"
-    },
-    "use_labels": {
-      "type": "boolean",
-      "description": "Use Labels in the extract output {label: value}"
-    },
-    "first_element": {
-      "type": "boolean",
-      "description": "Get the first element from results"
-    },
-    "case_sensitive": {
-      "type": "boolean",
-      "description": "Allows the wrangle to be case sensitive if set to True, default is False."
-    },
-    "extract_raw": {
-      "type": "boolean",
-      "description": "Extract the raw data from the wrangle"
-    },
-    "use_spellcheck": {
-      "type": "boolean",
-      "description": "Use spellcheck to also find minor mispellings compared to the reference data"
-    },
-    "sort": {
-      "type": "string",
-      "description": "Sort the results",
-      "enum": [
-        "training_order",
-        "input_order",
-        "longest",
-        "shortest",
-        "alphabetical",
-        "reverse_alphabetical",
-        "ascending",
-        "descending"
-      ]
-    },
-    "output_format": {
-      "type": "string",
-      "description": "Format of the extract output",
-      "enum": [
-        "list",
-        "dictionary",
-        "columns",
-        "concatenate"
-      ]
-    },
-    "char": {
-      "type": "string",
-      "description": "Character to use when output_format is concatenate"
-    },
-    "include_empty_labels": {
-      "type": "boolean",
-      "description": "Include labels with no found values in the output when using use_labels=True"
-    },
-    "if": {
-      "$ref": "#/$defs/wrangles/commonProperties/if"
-    },
-    "where": {
-      "$ref": "#/$defs/wrangles/commonProperties/where"
-    },
-    "where_params": {
-      "$ref": "#/$defs/wrangles/commonProperties/where_params"
-    }
-  }
-}
-```
-
-</details>
-
 ## Examples
 
 ```yaml
@@ -267,6 +157,116 @@ _No sample available._
 
 Required follows the recipe schema. Default records the Python argument default;
 a schema may require an argument even when Python provides a default.
+
+</details>
+
+<details className="ww-field-disclosure">
+
+<summary>JSON schema</summary>
+
+Schema source: upstream-docstring. Conditional and cross-parameter
+rules below apply in addition to the parameter table. References resolve against
+the [complete recipe schema](/schemas/recipes/registry/schema.json).
+
+
+
+```json
+{
+  "type": "object",
+  "catalog_id": "25",
+  "status": "active",
+  "description": "Extract data from the input using a DIY or bespoke extraction wrangle. Requires WrangleWorks Account and Subscription.",
+  "required": [
+    "input",
+    "model_id"
+  ],
+  "properties": {
+    "input": {
+      "type": [
+        "string",
+        "integer",
+        "array"
+      ],
+      "description": "Name or list of input columns."
+    },
+    "output": {
+      "type": [
+        "string",
+        "array"
+      ],
+      "description": "Name or list of output columns"
+    },
+    "model_id": {
+      "type": [
+        "string",
+        "array"
+      ],
+      "description": "The ID of the wrangle to use"
+    },
+    "use_labels": {
+      "type": "boolean",
+      "description": "Use Labels in the extract output {label: value}"
+    },
+    "first_element": {
+      "type": "boolean",
+      "description": "Get the first element from results"
+    },
+    "case_sensitive": {
+      "type": "boolean",
+      "description": "Allows the wrangle to be case sensitive if set to True, default is False."
+    },
+    "extract_raw": {
+      "type": "boolean",
+      "description": "Extract the raw data from the wrangle"
+    },
+    "use_spellcheck": {
+      "type": "boolean",
+      "description": "Use spellcheck to also find minor mispellings compared to the reference data"
+    },
+    "sort": {
+      "type": "string",
+      "description": "Sort the results",
+      "enum": [
+        "training_order",
+        "input_order",
+        "longest",
+        "shortest",
+        "alphabetical",
+        "reverse_alphabetical",
+        "ascending",
+        "descending"
+      ]
+    },
+    "output_format": {
+      "type": "string",
+      "description": "Format of the extract output",
+      "enum": [
+        "list",
+        "dictionary",
+        "columns",
+        "concatenate"
+      ]
+    },
+    "char": {
+      "type": "string",
+      "description": "Character to use when output_format is concatenate"
+    },
+    "include_empty_labels": {
+      "type": "boolean",
+      "description": "Include labels with no found values in the output when using use_labels=True"
+    },
+    "if": {
+      "$ref": "#/$defs/wrangles/commonProperties/if"
+    },
+    "where": {
+      "$ref": "#/$defs/wrangles/commonProperties/where"
+    },
+    "where_params": {
+      "$ref": "#/$defs/wrangles/commonProperties/where_params"
+    }
+  }
+}
+```
 
 </details>
 

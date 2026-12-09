@@ -258,7 +258,9 @@ frontmatter description is a search/machine summary, not a second introduction.
 Refresh seeds missing prose into Markdown once (existing editorial summary first,
 then schema); it never replaces an existing explanation, including text under a
 Behavior heading. New pages also render this saved, editable Markdown, not a
-live schema description. Complete configuration schemas remain intact.
+live schema description. Complete configuration schemas remain intact and appear
+in a **JSON schema** disclosure immediately after **Parameters** on wrangle and
+connector pages, including each wrangle on combined namespace pages.
 
 ### Partial refresh rules
 

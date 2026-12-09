@@ -54,8 +54,13 @@ Send a message to Slack
 | `attachment` | No | string / array | A file path &amp; name to attach to the message. Supports a single file or a list of files. Must be supported by the specific notification type. |
 | `if` | No | string | Specify a condition to determine if this will execute or not. e.g. $&#123;variable&#125; == 1. Recipe variables $&#123;variable&#125; are parameterized and may be used within the statement. |
 
-<details>
-<summary>Full operation schema (including nested constraints)</summary>
+</details>
+
+<details className="ww-field-disclosure">
+
+<summary>JSON schema</summary>
+
+### Run
 
 ```json
 {
@@ -92,8 +97,6 @@ Send a message to Slack
   }
 }
 ```
-
-</details>
 
 </details>
 

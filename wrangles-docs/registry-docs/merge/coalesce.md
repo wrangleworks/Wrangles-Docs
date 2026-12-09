@@ -14,54 +14,6 @@ import CopyableCode from '@site/src/components/CopyableCode';
 
 Take the first non-empty value from a series of columns.
 
-<details className="ww-field-disclosure">
-
-<summary>Complete configuration schema</summary>
-
-Schema source: upstream-docstring. Conditional and cross-parameter
-rules below apply in addition to the parameter table. References resolve against
-the [complete recipe schema](/schemas/recipes/registry/schema.json).
-
-
-
-```json
-{
-  "type": "object",
-  "catalog_id": "40",
-  "status": "active",
-  "description": "Take the first non-empty value from a series of columns or lists.",
-  "additionalProperties": false,
-  "required": [
-    "input"
-  ],
-  "properties": {
-    "input": {
-      "type": [
-        "array",
-        "string",
-        "integer"
-      ],
-      "description": "List of input columns or a single column containing lists"
-    },
-    "output": {
-      "type": "string",
-      "description": "Name of the output columns. This is required if multiple input columns are provided."
-    },
-    "if": {
-      "$ref": "#/$defs/wrangles/commonProperties/if"
-    },
-    "where": {
-      "$ref": "#/$defs/wrangles/commonProperties/where"
-    },
-    "where_params": {
-      "$ref": "#/$defs/wrangles/commonProperties/where_params"
-    }
-  }
-}
-```
-
-</details>
-
 ## Examples
 
 ```yaml
@@ -119,6 +71,54 @@ wrangles:
 
 Required follows the recipe schema. Default records the Python argument default;
 a schema may require an argument even when Python provides a default.
+
+</details>
+
+<details className="ww-field-disclosure">
+
+<summary>JSON schema</summary>
+
+Schema source: upstream-docstring. Conditional and cross-parameter
+rules below apply in addition to the parameter table. References resolve against
+the [complete recipe schema](/schemas/recipes/registry/schema.json).
+
+
+
+```json
+{
+  "type": "object",
+  "catalog_id": "40",
+  "status": "active",
+  "description": "Take the first non-empty value from a series of columns or lists.",
+  "additionalProperties": false,
+  "required": [
+    "input"
+  ],
+  "properties": {
+    "input": {
+      "type": [
+        "array",
+        "string",
+        "integer"
+      ],
+      "description": "List of input columns or a single column containing lists"
+    },
+    "output": {
+      "type": "string",
+      "description": "Name of the output columns. This is required if multiple input columns are provided."
+    },
+    "if": {
+      "$ref": "#/$defs/wrangles/commonProperties/if"
+    },
+    "where": {
+      "$ref": "#/$defs/wrangles/commonProperties/where"
+    },
+    "where_params": {
+      "$ref": "#/$defs/wrangles/commonProperties/where_params"
+    }
+  }
+}
+```
 
 </details>
 

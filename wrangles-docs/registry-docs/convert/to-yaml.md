@@ -14,64 +14,6 @@ import CopyableCode from '@site/src/components/CopyableCode';
 
 Convert an object to a YAML representation.
 
-<details className="ww-field-disclosure">
-
-<summary>Complete configuration schema</summary>
-
-Schema source: upstream-docstring. Conditional and cross-parameter
-rules below apply in addition to the parameter table. References resolve against
-the [complete recipe schema](/schemas/recipes/registry/schema.json).
-
-
-
-```json
-{
-  "type": "object",
-  "catalog_id": "11",
-  "status": "active",
-  "description": "Convert an object to a YAML representation.",
-  "required": [
-    "input"
-  ],
-  "properties": {
-    "input": {
-      "type": [
-        "string",
-        "integer",
-        "array"
-      ],
-      "description": "Name of the input column."
-    },
-    "output": {
-      "type": [
-        "string",
-        "array"
-      ],
-      "description": "Name of the output column. If omitted, the input column will be overwritten"
-    },
-    "indent": {
-      "type": "integer",
-      "description": "Specify the number of spaces for indentation to  specify nested elements"
-    },
-    "sort_keys": {
-      "type": "boolean",
-      "description": "If sort_keys is true (default: False), then the output of dictionaries will be sorted by key."
-    },
-    "if": {
-      "$ref": "#/$defs/wrangles/commonProperties/if"
-    },
-    "where": {
-      "$ref": "#/$defs/wrangles/commonProperties/where"
-    },
-    "where_params": {
-      "$ref": "#/$defs/wrangles/commonProperties/where_params"
-    }
-  }
-}
-```
-
-</details>
-
 ## Examples
 
 ```yaml
@@ -127,6 +69,64 @@ The table shows the YAML string with escaped newlines (`\n`); the returned strin
 
 Required follows the recipe schema. Default records the Python argument default;
 a schema may require an argument even when Python provides a default.
+
+</details>
+
+<details className="ww-field-disclosure">
+
+<summary>JSON schema</summary>
+
+Schema source: upstream-docstring. Conditional and cross-parameter
+rules below apply in addition to the parameter table. References resolve against
+the [complete recipe schema](/schemas/recipes/registry/schema.json).
+
+
+
+```json
+{
+  "type": "object",
+  "catalog_id": "11",
+  "status": "active",
+  "description": "Convert an object to a YAML representation.",
+  "required": [
+    "input"
+  ],
+  "properties": {
+    "input": {
+      "type": [
+        "string",
+        "integer",
+        "array"
+      ],
+      "description": "Name of the input column."
+    },
+    "output": {
+      "type": [
+        "string",
+        "array"
+      ],
+      "description": "Name of the output column. If omitted, the input column will be overwritten"
+    },
+    "indent": {
+      "type": "integer",
+      "description": "Specify the number of spaces for indentation to  specify nested elements"
+    },
+    "sort_keys": {
+      "type": "boolean",
+      "description": "If sort_keys is true (default: False), then the output of dictionaries will be sorted by key."
+    },
+    "if": {
+      "$ref": "#/$defs/wrangles/commonProperties/if"
+    },
+    "where": {
+      "$ref": "#/$defs/wrangles/commonProperties/where"
+    },
+    "where_params": {
+      "$ref": "#/$defs/wrangles/commonProperties/where_params"
+    }
+  }
+}
+```
 
 </details>
 

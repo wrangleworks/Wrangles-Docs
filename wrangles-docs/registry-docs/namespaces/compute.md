@@ -21,84 +21,6 @@ Compute wrangles, with recipe examples, parameters, and behavior.
 
 Assign values to a column based on conditional logic.
 
-<details className="ww-field-disclosure">
-
-<summary>Complete configuration schema</summary>
-
-Schema source: upstream-docstring. Conditional and cross-parameter
-rules below apply in addition to the parameter table. References resolve against
-the [complete recipe schema](/schemas/recipes/registry/schema.json).
-
-
-
-```json
-{
-  "type": "object",
-  "catalog_id": "3",
-  "status": "active",
-  "description": "Assign values to a column based on conditional logic",
-  "additionalProperties": false,
-  "required": [
-    "output",
-    "cases"
-  ],
-  "properties": {
-    "output": {
-      "type": "string",
-      "description": "Name of the output column"
-    },
-    "cases": {
-      "type": "array",
-      "description": "List of conditions and corresponding values",
-      "minItems": 1,
-      "items": {
-        "type": "object",
-        "required": [
-          "condition",
-          "value"
-        ],
-        "properties": {
-          "condition": {
-            "type": "string",
-            "description": "Condition to evaluate (e.g., \"Score > 0.84\")"
-          },
-          "value": {
-            "type": [
-              "string",
-              "number",
-              "integer",
-              "boolean"
-            ],
-            "description": "Value to assign if condition is true"
-          }
-        }
-      }
-    },
-    "default": {
-      "type": [
-        "string",
-        "number",
-        "integer",
-        "boolean",
-        "null"
-      ],
-      "description": "Value to assign if no conditions are met. Default None."
-    },
-    "if": {
-      "$ref": "#/$defs/wrangles/commonProperties/if"
-    },
-    "where": {
-      "$ref": "#/$defs/wrangles/commonProperties/where"
-    },
-    "where_params": {
-      "$ref": "#/$defs/wrangles/commonProperties/where_params"
-    }
-  }
-}
-```
-
-</details>
-
 ### Examples
 
 ```yaml
@@ -216,6 +138,84 @@ a schema may require an argument even when Python provides a default.
 
 <details className="ww-field-disclosure">
 
+<summary>JSON schema</summary>
+
+Schema source: upstream-docstring. Conditional and cross-parameter
+rules below apply in addition to the parameter table. References resolve against
+the [complete recipe schema](/schemas/recipes/registry/schema.json).
+
+
+
+```json
+{
+  "type": "object",
+  "catalog_id": "3",
+  "status": "active",
+  "description": "Assign values to a column based on conditional logic",
+  "additionalProperties": false,
+  "required": [
+    "output",
+    "cases"
+  ],
+  "properties": {
+    "output": {
+      "type": "string",
+      "description": "Name of the output column"
+    },
+    "cases": {
+      "type": "array",
+      "description": "List of conditions and corresponding values",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "condition",
+          "value"
+        ],
+        "properties": {
+          "condition": {
+            "type": "string",
+            "description": "Condition to evaluate (e.g., \"Score > 0.84\")"
+          },
+          "value": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean"
+            ],
+            "description": "Value to assign if condition is true"
+          }
+        }
+      }
+    },
+    "default": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ],
+      "description": "Value to assign if no conditions are met. Default None."
+    },
+    "if": {
+      "$ref": "#/$defs/wrangles/commonProperties/if"
+    },
+    "where": {
+      "$ref": "#/$defs/wrangles/commonProperties/where"
+    },
+    "where_params": {
+      "$ref": "#/$defs/wrangles/commonProperties/where_params"
+    }
+  }
+}
+```
+
+</details>
+
+<details className="ww-field-disclosure">
+
 <summary>Access</summary>
 
 | Requirement | Value |
@@ -260,9 +260,93 @@ a schema may require an argument even when Python provides a default.
 
 Scores and filters search results based on progressive partial/exact matching. Can return dictionaries or a parallel list of formatted strings.
 
+### Examples
+
+This template scores search results using supplier and part-code context. The fields added to each result dictionary depend on the scoring configuration.
+
+
+
+```yaml
+wrangles:
+  - compute.score_search_results:
+      input:
+        - Search Results
+        - Suppliers
+        - Part Codes
+      output:
+        - Scored Results
+      allow_other_exact: true
+      must_match_part_code: true
+  - select.element:
+      input: Scored Results[0]['summary']['score']
+      output: Score
+```
+
+<div className="ww-sample-grid">
+
+<div className="ww-sample-panel ww-sample-panel--input" data-sample-role="input">
+
+| Search Results | Suppliers | Part Codes |
+| --- | --- | --- |
+| `[{"search_results": [{"title": "SKF 6202 bearing", "link": "https://example.com/6202", "snippet": "SKF 6202 bearing"}]}]` | `["SKF"]` | `["6202"]` |
+
+</div>
+
+<div className="ww-sample-panel ww-sample-panel--output" data-sample-role="output">
+
+| Score |
+| --- |
+| 12.0 |
+
+</div>
+
+</div>
+
+The input contains search-response objects, each with a `search_results` list, not a flat list of results. This local example scores supplied data without visiting the URL. The final step selects the first result's score for a compact output table; the full result remains in `Scored Results`.
+
+Example verified with the pinned WranglesPY runtime. Include a string `snippet`: the pinned runtime's result formatter raises an error when it is missing or null.
+
 <details className="ww-field-disclosure">
 
-<summary>Complete configuration schema</summary>
+<summary>Parameters</summary>
+
+<div className="ww-parameters-table">
+
+| Name | Description | Accepted Values | Default | Required |
+| --- | --- | --- | --- | --- |
+| <span className="ww-param-group-label">I/O</span> |  |  |  |  |
+| `input` | Three to five ordered column names: results, suppliers, part_codes, optional MPNs, optional descriptions. Results cells contain lists of payloads with search_metadata and search_results. Text-input cells accept scalar values or lists. To use descriptions without an MPN, provide five inputs and leave the fourth column's values blank. | array | — | Yes |
+| `output` | One name or a one-element list receives scored dictionaries. Two names receive parallel dictionary and formatted-summary lists in that order. Each row retains its result lists; results are not expanded into rows. Part-code evidence and counts remain nested in each dictionary, not in a third output column. Empty or non-list results cells produce empty lists. | string, array | — | Yes |
+| <span className="ww-param-group-label">Options</span> |  |  |  |  |
+| `must_match_part_code` | If true, mark results filtered when their scoring match category is not allowed. If false, keep such results eligible, while part_code_found still reports category eligibility. Blacklisting applies in both cases. Filtered dictionaries remain in the output with their scores and reasons. | boolean | `true` | No |
+| `allow_mpn_exact` | Allow the mpn_exact scoring category. Containment of an MPN with at least four normalized characters can receive this category even when its diagnostic evidence is partial. Does not change scores or evidence. | boolean | `true` | No |
+| `allow_mpn_partial` | Allow the mpn_partial scoring category, not every partial diagnostic evidence record. MPN categories take precedence over other-code categories. | boolean | `true` | No |
+| `allow_other_exact` | Allow other_code_exact when no positive MPN match is recognized. Normalized containment can receive exact points. Disallowing an MPN category does not fall back to this category. | boolean | `true` | No |
+| `allow_other_partial` | Allow other_code_partial when no positive MPN match is recognized. Applies to the scoring category, not the diagnostic match_level. | boolean | `true` | No |
+| `blacklist_keywords` | Literal substrings of the full lowercased URL to mark as filtered. A comma-separated string is trimmed and lowercased; list entries are used as supplied, so provide trimmed lowercase strings. Does not match titles or snippets and applies even when must_match_part_code is false. | string, array | `""` | No |
+| `mpn_exact_score` | Exact-score MPN points, including normalized containment for inputs of at least four characters. Only the higher MPN or other-code contribution is added; a tie prefers the MPN explanation. Keep exact weights positive. | number | `8` | No |
+| `mpn_partial_base` | Base points for partial/variant MPN scoring. Ordinary normalized containment already receives exact points; this is not a weight for every partial diagnostic evidence record. | number | `4` | No |
+| `part_code_exact_score` | Exact-score other-code points, including normalized containment for inputs of at least four characters. Not added on top of the MPN score. | number | `6` | No |
+| `part_code_partial_base` | Base points for partial/variant other-code scoring. Does not change diagnostic levels; containment can already receive exact points. | number | `2` | No |
+| `supplier_exact_score` | Points when a normalized supplier name equals a complete title, snippet, or URL field. An embedded name instead uses supplier_partial_base. | number | `3` | No |
+| `supplier_partial_base` | Base for embedded supplier text; reverse containment uses 95 percent of the base, and fuzzy matches at the fixed 0.8 cutoff use their similarity times the base. Only the strongest text match contributes. | number | `1` | No |
+| `context_match_base` | Points when all normalized unique input context terms match. Terms include suppliers, codes, MPNs, full descriptions, and description words longer than two characters. The matched fraction times this base is rounded to one decimal place; repeated occurrences do not add points. | number | `2` | No |
+| `fuzzy_match_threshold` | Similarity cutoff for context terms and supplier-text recognition in brand_found. Does not change the fixed supplier fuzzy-scoring cutoff, part-code evidence levels, or allowed scoring categories. Domain evidence can set brand_found independently of this threshold. | number | `0.8` | No |
+| <span className="ww-param-group-label">Conditions</span> |  |  |  |  |
+| `if` | Condition that determines whether the wrangle runs as a whole. Recipe variables may be referenced with `${variable}`. | string | — | No |
+| `where` | Filter rows before applying the wrangle using SQL-like criteria, such as `column1 = 123 OR column2 = 'abc'`. | string | — | No |
+| `where_params` | Values used with `where` for parameterized criteria. Uses SQLite placeholder syntax such as `?` or `:name`. | array, object | — | No |
+
+</div>
+
+Required follows the recipe schema. Default records the Python argument default;
+a schema may require an argument even when Python provides a default.
+
+</details>
+
+<details className="ww-field-disclosure">
+
+<summary>JSON schema</summary>
 
 Schema source: upstream-docstring. Conditional and cross-parameter
 rules below apply in addition to the parameter table. References resolve against
@@ -394,90 +478,6 @@ the [complete recipe schema](/schemas/recipes/registry/schema.json).
 
 </details>
 
-### Examples
-
-This template scores search results using supplier and part-code context. The fields added to each result dictionary depend on the scoring configuration.
-
-
-
-```yaml
-wrangles:
-  - compute.score_search_results:
-      input:
-        - Search Results
-        - Suppliers
-        - Part Codes
-      output:
-        - Scored Results
-      allow_other_exact: true
-      must_match_part_code: true
-  - select.element:
-      input: Scored Results[0]['summary']['score']
-      output: Score
-```
-
-<div className="ww-sample-grid">
-
-<div className="ww-sample-panel ww-sample-panel--input" data-sample-role="input">
-
-| Search Results | Suppliers | Part Codes |
-| --- | --- | --- |
-| `[{"search_results": [{"title": "SKF 6202 bearing", "link": "https://example.com/6202", "snippet": "SKF 6202 bearing"}]}]` | `["SKF"]` | `["6202"]` |
-
-</div>
-
-<div className="ww-sample-panel ww-sample-panel--output" data-sample-role="output">
-
-| Score |
-| --- |
-| 12.0 |
-
-</div>
-
-</div>
-
-The input contains search-response objects, each with a `search_results` list, not a flat list of results. This local example scores supplied data without visiting the URL. The final step selects the first result's score for a compact output table; the full result remains in `Scored Results`.
-
-Example verified with the pinned WranglesPY runtime. Include a string `snippet`: the pinned runtime's result formatter raises an error when it is missing or null.
-
-<details className="ww-field-disclosure">
-
-<summary>Parameters</summary>
-
-<div className="ww-parameters-table">
-
-| Name | Description | Accepted Values | Default | Required |
-| --- | --- | --- | --- | --- |
-| <span className="ww-param-group-label">I/O</span> |  |  |  |  |
-| `input` | Three to five ordered column names: results, suppliers, part_codes, optional MPNs, optional descriptions. Results cells contain lists of payloads with search_metadata and search_results. Text-input cells accept scalar values or lists. To use descriptions without an MPN, provide five inputs and leave the fourth column's values blank. | array | — | Yes |
-| `output` | One name or a one-element list receives scored dictionaries. Two names receive parallel dictionary and formatted-summary lists in that order. Each row retains its result lists; results are not expanded into rows. Part-code evidence and counts remain nested in each dictionary, not in a third output column. Empty or non-list results cells produce empty lists. | string, array | — | Yes |
-| <span className="ww-param-group-label">Options</span> |  |  |  |  |
-| `must_match_part_code` | If true, mark results filtered when their scoring match category is not allowed. If false, keep such results eligible, while part_code_found still reports category eligibility. Blacklisting applies in both cases. Filtered dictionaries remain in the output with their scores and reasons. | boolean | `true` | No |
-| `allow_mpn_exact` | Allow the mpn_exact scoring category. Containment of an MPN with at least four normalized characters can receive this category even when its diagnostic evidence is partial. Does not change scores or evidence. | boolean | `true` | No |
-| `allow_mpn_partial` | Allow the mpn_partial scoring category, not every partial diagnostic evidence record. MPN categories take precedence over other-code categories. | boolean | `true` | No |
-| `allow_other_exact` | Allow other_code_exact when no positive MPN match is recognized. Normalized containment can receive exact points. Disallowing an MPN category does not fall back to this category. | boolean | `true` | No |
-| `allow_other_partial` | Allow other_code_partial when no positive MPN match is recognized. Applies to the scoring category, not the diagnostic match_level. | boolean | `true` | No |
-| `blacklist_keywords` | Literal substrings of the full lowercased URL to mark as filtered. A comma-separated string is trimmed and lowercased; list entries are used as supplied, so provide trimmed lowercase strings. Does not match titles or snippets and applies even when must_match_part_code is false. | string, array | `""` | No |
-| `mpn_exact_score` | Exact-score MPN points, including normalized containment for inputs of at least four characters. Only the higher MPN or other-code contribution is added; a tie prefers the MPN explanation. Keep exact weights positive. | number | `8` | No |
-| `mpn_partial_base` | Base points for partial/variant MPN scoring. Ordinary normalized containment already receives exact points; this is not a weight for every partial diagnostic evidence record. | number | `4` | No |
-| `part_code_exact_score` | Exact-score other-code points, including normalized containment for inputs of at least four characters. Not added on top of the MPN score. | number | `6` | No |
-| `part_code_partial_base` | Base points for partial/variant other-code scoring. Does not change diagnostic levels; containment can already receive exact points. | number | `2` | No |
-| `supplier_exact_score` | Points when a normalized supplier name equals a complete title, snippet, or URL field. An embedded name instead uses supplier_partial_base. | number | `3` | No |
-| `supplier_partial_base` | Base for embedded supplier text; reverse containment uses 95 percent of the base, and fuzzy matches at the fixed 0.8 cutoff use their similarity times the base. Only the strongest text match contributes. | number | `1` | No |
-| `context_match_base` | Points when all normalized unique input context terms match. Terms include suppliers, codes, MPNs, full descriptions, and description words longer than two characters. The matched fraction times this base is rounded to one decimal place; repeated occurrences do not add points. | number | `2` | No |
-| `fuzzy_match_threshold` | Similarity cutoff for context terms and supplier-text recognition in brand_found. Does not change the fixed supplier fuzzy-scoring cutoff, part-code evidence levels, or allowed scoring categories. Domain evidence can set brand_found independently of this threshold. | number | `0.8` | No |
-| <span className="ww-param-group-label">Conditions</span> |  |  |  |  |
-| `if` | Condition that determines whether the wrangle runs as a whole. Recipe variables may be referenced with `${variable}`. | string | — | No |
-| `where` | Filter rows before applying the wrangle using SQL-like criteria, such as `column1 = 123 OR column2 = 'abc'`. | string | — | No |
-| `where_params` | Values used with `where` for parameterized criteria. Uses SQLite placeholder syntax such as `?` or `:name`. | array, object | — | No |
-
-</div>
-
-Required follows the recipe schema. Default records the Python argument default;
-a schema may require an argument even when Python provides a default.
-
-</details>
-
 <details className="ww-field-disclosure">
 
 <summary>Access</summary>
@@ -527,54 +527,6 @@ Apply mathematical calculations to columns. Also called as `maths`.
 :::info
 Spaces within column headers are replaced with underscores automatically. Account for this when writing expressions in `input`.
 :::
-
-<details className="ww-field-disclosure">
-
-<summary>Complete configuration schema</summary>
-
-Schema source: upstream-docstring. Conditional and cross-parameter
-rules below apply in addition to the parameter table. References resolve against
-the [complete recipe schema](/schemas/recipes/registry/schema.json).
-
-
-
-```json
-{
-  "type": "object",
-  "catalog_id": "82",
-  "status": "active",
-  "description": "Apply a mathematical calculation.",
-  "additionalProperties": false,
-  "required": [
-    "input",
-    "output"
-  ],
-  "properties": {
-    "input": {
-      "type": [
-        "string",
-        "integer"
-      ],
-      "description": "The mathematical expression using column names. e.g. column1 * column2\n+ column3.  Note: spaces within column names are replaced by underscores (_).\n"
-    },
-    "output": {
-      "type": "string",
-      "description": "The column to output the results to"
-    },
-    "if": {
-      "$ref": "#/$defs/wrangles/commonProperties/if"
-    },
-    "where": {
-      "$ref": "#/$defs/wrangles/commonProperties/where"
-    },
-    "where_params": {
-      "$ref": "#/$defs/wrangles/commonProperties/where_params"
-    }
-  }
-}
-```
-
-</details>
 
 ### Examples
 
@@ -634,6 +586,54 @@ a schema may require an argument even when Python provides a default.
 
 <details className="ww-field-disclosure">
 
+<summary>JSON schema</summary>
+
+Schema source: upstream-docstring. Conditional and cross-parameter
+rules below apply in addition to the parameter table. References resolve against
+the [complete recipe schema](/schemas/recipes/registry/schema.json).
+
+
+
+```json
+{
+  "type": "object",
+  "catalog_id": "82",
+  "status": "active",
+  "description": "Apply a mathematical calculation.",
+  "additionalProperties": false,
+  "required": [
+    "input",
+    "output"
+  ],
+  "properties": {
+    "input": {
+      "type": [
+        "string",
+        "integer"
+      ],
+      "description": "The mathematical expression using column names. e.g. column1 * column2\n+ column3.  Note: spaces within column names are replaced by underscores (_).\n"
+    },
+    "output": {
+      "type": "string",
+      "description": "The column to output the results to"
+    },
+    "if": {
+      "$ref": "#/$defs/wrangles/commonProperties/if"
+    },
+    "where": {
+      "$ref": "#/$defs/wrangles/commonProperties/where"
+    },
+    "where_params": {
+      "$ref": "#/$defs/wrangles/commonProperties/where_params"
+    }
+  }
+}
+```
+
+</details>
+
+<details className="ww-field-disclosure">
+
 <summary>Access</summary>
 
 | Requirement | Value |
@@ -681,72 +681,6 @@ The Python wrangle executes simple Python commands inline within a recipe. Row v
 :::caution
 This wrangle evaluates the Python command. Be cautious when including variables from untrusted sources in the command string.
 :::
-
-<details className="ww-field-disclosure">
-
-<summary>Complete configuration schema</summary>
-
-Schema source: upstream-docstring. Conditional and cross-parameter
-rules below apply in addition to the parameter table. References resolve against
-the [complete recipe schema](/schemas/recipes/registry/schema.json).
-
-
-
-```json
-{
-  "type": "object",
-  "catalog_id": "85",
-  "status": "active",
-  "description": "Apply a simple single-line python command. For more complex python use a custom function.\nNote, this evaluates the python command - be especially cautious including\nvariables from untrusted sources within the command string.\nThe python command will be evaluated once for each row and the result returned.\nReference column values by using their name.\nNon-alphanumeric characters within column names are replaced by underscores (_)\nAdditionally, all columns are available as a dict named kwargs.\nAdditional parameters set for the wrangle will also be available to the command.",
-  "required": [
-    "command",
-    "output"
-  ],
-  "properties": {
-    "input": {
-      "type": [
-        "string",
-        "integer",
-        "array"
-      ],
-      "description": "Name or list of input column(s) to filter the data available\nto the command. Useful in conjunction with kwargs to target\na variable range of columns.\nIf not specified, all columns will be available."
-    },
-    "output": {
-      "type": [
-        "string",
-        "array"
-      ],
-      "description": "Name or list of output column(s). To output multiple columns,\nreturn a list of the corresponding length."
-    },
-    "command": {
-      "type": "string",
-      "description": "Python command. This must return a value.\nNote: any non-alphanumeric characters in variable names\nare replaced by underscores (_)."
-    },
-    "except": {
-      "type": [
-        "string",
-        "array",
-        "number",
-        "integer",
-        "boolean",
-        "object"
-      ],
-      "description": "Value to return for the row if an exception occurs during the evaluation.\nIf not provided, an exception will be raised as normal.\nIf multiple output columns are specified, this must match the length."
-    },
-    "if": {
-      "$ref": "#/$defs/wrangles/commonProperties/if"
-    },
-    "where": {
-      "$ref": "#/$defs/wrangles/commonProperties/where"
-    },
-    "where_params": {
-      "$ref": "#/$defs/wrangles/commonProperties/where_params"
-    }
-  }
-}
-```
-
-</details>
 
 ### Examples
 
@@ -843,6 +777,72 @@ a schema may require an argument even when Python provides a default.
 
 <details className="ww-field-disclosure">
 
+<summary>JSON schema</summary>
+
+Schema source: upstream-docstring. Conditional and cross-parameter
+rules below apply in addition to the parameter table. References resolve against
+the [complete recipe schema](/schemas/recipes/registry/schema.json).
+
+
+
+```json
+{
+  "type": "object",
+  "catalog_id": "85",
+  "status": "active",
+  "description": "Apply a simple single-line python command. For more complex python use a custom function.\nNote, this evaluates the python command - be especially cautious including\nvariables from untrusted sources within the command string.\nThe python command will be evaluated once for each row and the result returned.\nReference column values by using their name.\nNon-alphanumeric characters within column names are replaced by underscores (_)\nAdditionally, all columns are available as a dict named kwargs.\nAdditional parameters set for the wrangle will also be available to the command.",
+  "required": [
+    "command",
+    "output"
+  ],
+  "properties": {
+    "input": {
+      "type": [
+        "string",
+        "integer",
+        "array"
+      ],
+      "description": "Name or list of input column(s) to filter the data available\nto the command. Useful in conjunction with kwargs to target\na variable range of columns.\nIf not specified, all columns will be available."
+    },
+    "output": {
+      "type": [
+        "string",
+        "array"
+      ],
+      "description": "Name or list of output column(s). To output multiple columns,\nreturn a list of the corresponding length."
+    },
+    "command": {
+      "type": "string",
+      "description": "Python command. This must return a value.\nNote: any non-alphanumeric characters in variable names\nare replaced by underscores (_)."
+    },
+    "except": {
+      "type": [
+        "string",
+        "array",
+        "number",
+        "integer",
+        "boolean",
+        "object"
+      ],
+      "description": "Value to return for the row if an exception occurs during the evaluation.\nIf not provided, an exception will be raised as normal.\nIf multiple output columns are specified, this must match the length."
+    },
+    "if": {
+      "$ref": "#/$defs/wrangles/commonProperties/if"
+    },
+    "where": {
+      "$ref": "#/$defs/wrangles/commonProperties/where"
+    },
+    "where_params": {
+      "$ref": "#/$defs/wrangles/commonProperties/where_params"
+    }
+  }
+}
+```
+
+</details>
+
+<details className="ww-field-disclosure">
+
 <summary>Access</summary>
 
 | Requirement | Value |
@@ -890,53 +890,6 @@ Apply a SQL command to the current dataframe. Only `SELECT` statements are suppo
 :::info
 SQL does not currently work with objects. If your table contains objects, use `convert.to_json` before using SQL. SQL is not compatible with `where` filtering.
 :::
-
-<details className="ww-field-disclosure">
-
-<summary>Complete configuration schema</summary>
-
-Schema source: upstream-docstring. Conditional and cross-parameter
-rules below apply in addition to the parameter table. References resolve against
-the [complete recipe schema](/schemas/recipes/registry/schema.json).
-
-
-
-```json
-{
-  "type": "object",
-  "catalog_id": "94",
-  "status": "active",
-  "description": "Apply a SQL command to the current dataframe. Only SELECT statements are supported - the result will be the output.",
-  "additionalProperties": false,
-  "required": [
-    "command"
-  ],
-  "properties": {
-    "command": {
-      "type": "string",
-      "description": "SQL Command. The table is called df. For specific SQL syntax, this uses the SQLite dialect."
-    },
-    "params": {
-      "type": [
-        "array",
-        "object"
-      ],
-      "description": "Variables to use in conjunctions with query.\nThis allows the query to be parameterized.\nThis uses sqlite syntax (? or :name)"
-    },
-    "if": {
-      "$ref": "#/$defs/wrangles/commonProperties/if"
-    },
-    "where": {
-      "$ref": "#/$defs/wrangles/commonProperties/where_special"
-    },
-    "where_params": {
-      "$ref": "#/$defs/wrangles/commonProperties/where_params"
-    }
-  }
-}
-```
-
-</details>
 
 ### Examples
 
@@ -1000,6 +953,53 @@ a schema may require an argument even when Python provides a default.
 
 <details className="ww-field-disclosure">
 
+<summary>JSON schema</summary>
+
+Schema source: upstream-docstring. Conditional and cross-parameter
+rules below apply in addition to the parameter table. References resolve against
+the [complete recipe schema](/schemas/recipes/registry/schema.json).
+
+
+
+```json
+{
+  "type": "object",
+  "catalog_id": "94",
+  "status": "active",
+  "description": "Apply a SQL command to the current dataframe. Only SELECT statements are supported - the result will be the output.",
+  "additionalProperties": false,
+  "required": [
+    "command"
+  ],
+  "properties": {
+    "command": {
+      "type": "string",
+      "description": "SQL Command. The table is called df. For specific SQL syntax, this uses the SQLite dialect."
+    },
+    "params": {
+      "type": [
+        "array",
+        "object"
+      ],
+      "description": "Variables to use in conjunctions with query.\nThis allows the query to be parameterized.\nThis uses sqlite syntax (? or :name)"
+    },
+    "if": {
+      "$ref": "#/$defs/wrangles/commonProperties/if"
+    },
+    "where": {
+      "$ref": "#/$defs/wrangles/commonProperties/where_special"
+    },
+    "where_params": {
+      "$ref": "#/$defs/wrangles/commonProperties/where_params"
+    }
+  }
+}
+```
+
+</details>
+
+<details className="ww-field-disclosure">
+
 <summary>Access</summary>
 
 | Requirement | Value |
@@ -1052,9 +1052,34 @@ Deprecated alias for `math`; evaluate an expression and write its result to an o
 
 This guidance was derived from the callable signature.
 
+
+
 <details className="ww-field-disclosure">
 
-<summary>Complete configuration schema</summary>
+<summary>Parameters</summary>
+
+<div className="ww-parameters-table">
+
+| Name | Description | Accepted Values | Default | Required |
+| --- | --- | --- | --- | --- |
+| <span className="ww-param-group-label">I/O</span> |  |  |  |  |
+| `input` | The mathematical expression using column names. e.g. column1 * column2<br />+ column3.  Note: spaces within column names are replaced by underscores (_).<br /> | string, integer | — | Yes |
+| `output` | The column to output the results to | string | — | Yes |
+| <span className="ww-param-group-label">Conditions</span> |  |  |  |  |
+| `if` | Condition that determines whether the wrangle runs as a whole. Recipe variables may be referenced with `${variable}`. | string | — | No |
+| `where` | Filter rows before applying the wrangle using SQL-like criteria, such as `column1 = 123 OR column2 = 'abc'`. | string | — | No |
+| `where_params` | Values used with `where` for parameterized criteria. Uses SQLite placeholder syntax such as `?` or `:name`. | array, object | — | No |
+
+</div>
+
+Required follows the recipe schema. Default records the Python argument default;
+a schema may require an argument even when Python provides a default.
+
+</details>
+
+<details className="ww-field-disclosure">
+
+<summary>JSON schema</summary>
 
 Schema source: deprecated-alias:math. Conditional and cross-parameter
 rules below apply in addition to the parameter table. References resolve against
@@ -1097,31 +1122,6 @@ Compatibility correction: Exclude math's status from the maths alias schema.
   }
 }
 ```
-
-</details>
-
-
-
-<details className="ww-field-disclosure">
-
-<summary>Parameters</summary>
-
-<div className="ww-parameters-table">
-
-| Name | Description | Accepted Values | Default | Required |
-| --- | --- | --- | --- | --- |
-| <span className="ww-param-group-label">I/O</span> |  |  |  |  |
-| `input` | The mathematical expression using column names. e.g. column1 * column2<br />+ column3.  Note: spaces within column names are replaced by underscores (_).<br /> | string, integer | — | Yes |
-| `output` | The column to output the results to | string | — | Yes |
-| <span className="ww-param-group-label">Conditions</span> |  |  |  |  |
-| `if` | Condition that determines whether the wrangle runs as a whole. Recipe variables may be referenced with `${variable}`. | string | — | No |
-| `where` | Filter rows before applying the wrangle using SQL-like criteria, such as `column1 = 123 OR column2 = 'abc'`. | string | — | No |
-| `where_params` | Values used with `where` for parameterized criteria. Uses SQLite placeholder syntax such as `?` or `:name`. | array, object | — | No |
-
-</div>
-
-Required follows the recipe schema. Default records the Python argument default;
-a schema may require an argument even when Python provides a default.
 
 </details>
 

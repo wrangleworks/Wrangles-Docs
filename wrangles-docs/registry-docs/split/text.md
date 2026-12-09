@@ -14,77 +14,6 @@ import CopyableCode from '@site/src/components/CopyableCode';
 
 Split text strings on certain characters. The text can be split into either multiple columns or a list.
 
-<details className="ww-field-disclosure">
-
-<summary>Complete configuration schema</summary>
-
-Schema source: upstream-docstring. Conditional and cross-parameter
-rules below apply in addition to the parameter table. References resolve against
-the [complete recipe schema](/schemas/recipes/registry/schema.json).
-
-
-
-```json
-{
-  "type": "object",
-  "catalog_id": "65",
-  "status": "legacy",
-  "description": "Split a string to multiple columns or a list.",
-  "additionalProperties": false,
-  "required": [
-    "input"
-  ],
-  "properties": {
-    "input": {
-      "type": "string",
-      "description": "Name of the column to be split"
-    },
-    "output": {
-      "type": [
-        "string",
-        "array"
-      ],
-      "description": "Name of the output column(s)\nIf a single column is provided,\nthe results will be returned as a list\nIf multiple columns are listed,\nthe results will be separated into the columns.\nIf omitted, will overwrite the input."
-    },
-    "char": {
-      "type": "string",
-      "description": "Set the character(s) to split on.\nDefault comma (,)\nCan also prefix with \"regex:\" to split on a pattern."
-    },
-    "pad": {
-      "type": "boolean",
-      "description": "Choose whether to pad to ensure a consistent length. Default true if outputting to columns, false for lists."
-    },
-    "element": {
-      "type": [
-        "integer",
-        "string"
-      ],
-      "description": "Select a specific element or range after splitting using slicing syntax. e.g. 0, \":5\", \"5:\", \"2:8:2\""
-    },
-    "inclusive": {
-      "type": "boolean",
-      "description": "If true, include the split character in the output. Default False"
-    },
-    "skip_empty": {
-      "type": "boolean",
-      "description": "Whether to skip empty values",
-      "default": false
-    },
-    "if": {
-      "$ref": "#/$defs/wrangles/commonProperties/if"
-    },
-    "where": {
-      "$ref": "#/$defs/wrangles/commonProperties/where"
-    },
-    "where_params": {
-      "$ref": "#/$defs/wrangles/commonProperties/where_params"
-    }
-  }
-}
-```
-
-</details>
-
 ## Examples
 
 ```yaml
@@ -277,6 +206,77 @@ wrangles:
 
 Required follows the recipe schema. Default records the Python argument default;
 a schema may require an argument even when Python provides a default.
+
+</details>
+
+<details className="ww-field-disclosure">
+
+<summary>JSON schema</summary>
+
+Schema source: upstream-docstring. Conditional and cross-parameter
+rules below apply in addition to the parameter table. References resolve against
+the [complete recipe schema](/schemas/recipes/registry/schema.json).
+
+
+
+```json
+{
+  "type": "object",
+  "catalog_id": "65",
+  "status": "legacy",
+  "description": "Split a string to multiple columns or a list.",
+  "additionalProperties": false,
+  "required": [
+    "input"
+  ],
+  "properties": {
+    "input": {
+      "type": "string",
+      "description": "Name of the column to be split"
+    },
+    "output": {
+      "type": [
+        "string",
+        "array"
+      ],
+      "description": "Name of the output column(s)\nIf a single column is provided,\nthe results will be returned as a list\nIf multiple columns are listed,\nthe results will be separated into the columns.\nIf omitted, will overwrite the input."
+    },
+    "char": {
+      "type": "string",
+      "description": "Set the character(s) to split on.\nDefault comma (,)\nCan also prefix with \"regex:\" to split on a pattern."
+    },
+    "pad": {
+      "type": "boolean",
+      "description": "Choose whether to pad to ensure a consistent length. Default true if outputting to columns, false for lists."
+    },
+    "element": {
+      "type": [
+        "integer",
+        "string"
+      ],
+      "description": "Select a specific element or range after splitting using slicing syntax. e.g. 0, \":5\", \"5:\", \"2:8:2\""
+    },
+    "inclusive": {
+      "type": "boolean",
+      "description": "If true, include the split character in the output. Default False"
+    },
+    "skip_empty": {
+      "type": "boolean",
+      "description": "Whether to skip empty values",
+      "default": false
+    },
+    "if": {
+      "$ref": "#/$defs/wrangles/commonProperties/if"
+    },
+    "where": {
+      "$ref": "#/$defs/wrangles/commonProperties/where"
+    },
+    "where_params": {
+      "$ref": "#/$defs/wrangles/commonProperties/where_params"
+    }
+  }
+}
+```
 
 </details>
 

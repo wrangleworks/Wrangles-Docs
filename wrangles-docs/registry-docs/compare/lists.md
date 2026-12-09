@@ -14,68 +14,6 @@ import CopyableCode from '@site/src/components/CopyableCode';
 
 Compare multiple lists and return the intersection, difference, or union.
 
-<details className="ww-field-disclosure">
-
-<summary>Complete configuration schema</summary>
-
-Schema source: upstream-docstring. Conditional and cross-parameter
-rules below apply in addition to the parameter table. References resolve against
-the [complete recipe schema](/schemas/recipes/registry/schema.json).
-
-
-
-```json
-{
-  "type": "object",
-  "catalog_id": "1",
-  "status": "active",
-  "description": "Compare multiple lists and return the intersection, difference, or union",
-  "required": [
-    "input",
-    "output",
-    "method"
-  ],
-  "properties": {
-    "input": {
-      "type": "array",
-      "description": "List of input columns containing lists to compare"
-    },
-    "output": {
-      "type": "string",
-      "description": "Name of the output column"
-    },
-    "method": {
-      "type": "string",
-      "description": "Type of comparison to perform",
-      "enum": [
-        "intersection",
-        "difference",
-        "union"
-      ]
-    },
-    "remove_duplicates": {
-      "type": "boolean",
-      "description": "Remove duplicates from the result"
-    },
-    "ignore_case": {
-      "type": "boolean",
-      "description": "Ignore case when comparing string items"
-    },
-    "if": {
-      "$ref": "#/$defs/wrangles/commonProperties/if"
-    },
-    "where": {
-      "$ref": "#/$defs/wrangles/commonProperties/where"
-    },
-    "where_params": {
-      "$ref": "#/$defs/wrangles/commonProperties/where_params"
-    }
-  }
-}
-```
-
-</details>
-
 ## Examples
 
 ```yaml
@@ -212,6 +150,68 @@ wrangles:
 
 Required follows the recipe schema. Default records the Python argument default;
 a schema may require an argument even when Python provides a default.
+
+</details>
+
+<details className="ww-field-disclosure">
+
+<summary>JSON schema</summary>
+
+Schema source: upstream-docstring. Conditional and cross-parameter
+rules below apply in addition to the parameter table. References resolve against
+the [complete recipe schema](/schemas/recipes/registry/schema.json).
+
+
+
+```json
+{
+  "type": "object",
+  "catalog_id": "1",
+  "status": "active",
+  "description": "Compare multiple lists and return the intersection, difference, or union",
+  "required": [
+    "input",
+    "output",
+    "method"
+  ],
+  "properties": {
+    "input": {
+      "type": "array",
+      "description": "List of input columns containing lists to compare"
+    },
+    "output": {
+      "type": "string",
+      "description": "Name of the output column"
+    },
+    "method": {
+      "type": "string",
+      "description": "Type of comparison to perform",
+      "enum": [
+        "intersection",
+        "difference",
+        "union"
+      ]
+    },
+    "remove_duplicates": {
+      "type": "boolean",
+      "description": "Remove duplicates from the result"
+    },
+    "ignore_case": {
+      "type": "boolean",
+      "description": "Ignore case when comparing string items"
+    },
+    "if": {
+      "$ref": "#/$defs/wrangles/commonProperties/if"
+    },
+    "where": {
+      "$ref": "#/$defs/wrangles/commonProperties/where"
+    },
+    "where_params": {
+      "$ref": "#/$defs/wrangles/commonProperties/where_params"
+    }
+  }
+}
+```
 
 </details>
 

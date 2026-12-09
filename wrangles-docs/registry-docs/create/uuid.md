@@ -14,49 +14,6 @@ import CopyableCode from '@site/src/components/CopyableCode';
 
 Create a column with a UUID (Universally Unique Identifier).
 
-<details className="ww-field-disclosure">
-
-<summary>Complete configuration schema</summary>
-
-Schema source: upstream-docstring. Conditional and cross-parameter
-rules below apply in addition to the parameter table. References resolve against
-the [complete recipe schema](/schemas/recipes/registry/schema.json).
-
-
-
-```json
-{
-  "type": "object",
-  "catalog_id": "19",
-  "status": "active",
-  "description": "Create column(s) with a UUID.",
-  "additionalProperties": false,
-  "required": [
-    "output"
-  ],
-  "properties": {
-    "output": {
-      "type": [
-        "string",
-        "array"
-      ],
-      "description": "Name or list of names of new columns"
-    },
-    "if": {
-      "$ref": "#/$defs/wrangles/commonProperties/if"
-    },
-    "where": {
-      "$ref": "#/$defs/wrangles/commonProperties/where"
-    },
-    "where_params": {
-      "$ref": "#/$defs/wrangles/commonProperties/where_params"
-    }
-  }
-}
-```
-
-</details>
-
 ## Examples
 
 A new random UUID is generated for each input row. The values below are illustrative and change on every run.
@@ -110,6 +67,49 @@ wrangles:
 
 Required follows the recipe schema. Default records the Python argument default;
 a schema may require an argument even when Python provides a default.
+
+</details>
+
+<details className="ww-field-disclosure">
+
+<summary>JSON schema</summary>
+
+Schema source: upstream-docstring. Conditional and cross-parameter
+rules below apply in addition to the parameter table. References resolve against
+the [complete recipe schema](/schemas/recipes/registry/schema.json).
+
+
+
+```json
+{
+  "type": "object",
+  "catalog_id": "19",
+  "status": "active",
+  "description": "Create column(s) with a UUID.",
+  "additionalProperties": false,
+  "required": [
+    "output"
+  ],
+  "properties": {
+    "output": {
+      "type": [
+        "string",
+        "array"
+      ],
+      "description": "Name or list of names of new columns"
+    },
+    "if": {
+      "$ref": "#/$defs/wrangles/commonProperties/if"
+    },
+    "where": {
+      "$ref": "#/$defs/wrangles/commonProperties/where"
+    },
+    "where_params": {
+      "$ref": "#/$defs/wrangles/commonProperties/where_params"
+    }
+  }
+}
+```
 
 </details>
 

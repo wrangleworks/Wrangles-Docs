@@ -31,8 +31,13 @@ Download files from an SFTP host and save to the local file system.
 | `port` | No | integer | The port to connect to. Default 22. |
 | `if` | No | string | Specify a condition to determine if this will execute or not. e.g. $&#123;variable&#125; == 1. Recipe variables $&#123;variable&#125; are parameterized and may be used within the statement. |
 
-<details>
-<summary>Full operation schema (including nested constraints)</summary>
+</details>
+
+<details className="ww-field-disclosure">
+
+<summary>JSON schema</summary>
+
+### Run
 
 ```json
 {
@@ -84,8 +89,6 @@ Download files from an SFTP host and save to the local file system.
   }
 }
 ```
-
-</details>
 
 </details>
 

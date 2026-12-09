@@ -16,62 +16,6 @@ Apply a matrix of wrangles to the dataframe. Each wrangle runs for the configure
 
 See the [Matrix connector](/py/connectors/matrix) for the connector equivalent.
 
-<details className="ww-field-disclosure">
-
-<summary>Complete configuration schema</summary>
-
-Schema source: upstream-docstring. Conditional and cross-parameter
-rules below apply in addition to the parameter table. References resolve against
-the [complete recipe schema](/schemas/recipes/registry/schema.json).
-
-
-
-```json
-{
-  "type": "object",
-  "catalog_id": "84",
-  "status": "active",
-  "description": "Apply a matrix of wrangles to the dataframe.\nThis will run the wrangles for each combination of the variables.",
-  "required": [
-    "variables",
-    "wrangles"
-  ],
-  "properties": {
-    "variables": {
-      "type": "object",
-      "description": "A dictionary of variables to pass to the wrangle.\nThe key is the variable name and the value is a list of values."
-    },
-    "wrangles": {
-      "type": "array",
-      "description": "The wrangles to apply to the dataframe.\nEach wrangle will be run for each combination of the variables.",
-      "minItems": 1,
-      "items": {
-        "$ref": "#/$defs/wrangles/items"
-      }
-    },
-    "strategy": {
-      "type": "string",
-      "enum": [
-        "permutations",
-        "loop"
-      ],
-      "description": "Determines how to combine variables when there are multiple. loop (default) iterates over each set of variables, repeating shorter lists  until the longest is completed. permutations uses the combination of all  variables against all other variables."
-    },
-    "if": {
-      "$ref": "#/$defs/wrangles/commonProperties/if"
-    },
-    "where": {
-      "$ref": "#/$defs/wrangles/commonProperties/where"
-    },
-    "where_params": {
-      "$ref": "#/$defs/wrangles/commonProperties/where_params"
-    }
-  }
-}
-```
-
-</details>
-
 ## Examples
 
 Run a custom function once for each configured variable value.
@@ -197,6 +141,62 @@ wrangles:
 
 Required follows the recipe schema. Default records the Python argument default;
 a schema may require an argument even when Python provides a default.
+
+</details>
+
+<details className="ww-field-disclosure">
+
+<summary>JSON schema</summary>
+
+Schema source: upstream-docstring. Conditional and cross-parameter
+rules below apply in addition to the parameter table. References resolve against
+the [complete recipe schema](/schemas/recipes/registry/schema.json).
+
+
+
+```json
+{
+  "type": "object",
+  "catalog_id": "84",
+  "status": "active",
+  "description": "Apply a matrix of wrangles to the dataframe.\nThis will run the wrangles for each combination of the variables.",
+  "required": [
+    "variables",
+    "wrangles"
+  ],
+  "properties": {
+    "variables": {
+      "type": "object",
+      "description": "A dictionary of variables to pass to the wrangle.\nThe key is the variable name and the value is a list of values."
+    },
+    "wrangles": {
+      "type": "array",
+      "description": "The wrangles to apply to the dataframe.\nEach wrangle will be run for each combination of the variables.",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/wrangles/items"
+      }
+    },
+    "strategy": {
+      "type": "string",
+      "enum": [
+        "permutations",
+        "loop"
+      ],
+      "description": "Determines how to combine variables when there are multiple. loop (default) iterates over each set of variables, repeating shorter lists  until the longest is completed. permutations uses the combination of all  variables against all other variables."
+    },
+    "if": {
+      "$ref": "#/$defs/wrangles/commonProperties/if"
+    },
+    "where": {
+      "$ref": "#/$defs/wrangles/commonProperties/where"
+    },
+    "where_params": {
+      "$ref": "#/$defs/wrangles/commonProperties/where_params"
+    }
+  }
+}
+```
 
 </details>
 

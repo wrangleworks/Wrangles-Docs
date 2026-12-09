@@ -14,65 +14,6 @@ import CopyableCode from '@site/src/components/CopyableCode';
 
 If the input is a list of columns, concatenate multiple columns into one as a delimited string. If the input is a single column, concatenate a list within that column into a delimited string.
 
-<details className="ww-field-disclosure">
-
-<summary>Complete configuration schema</summary>
-
-Schema source: upstream-docstring. Conditional and cross-parameter
-rules below apply in addition to the parameter table. References resolve against
-the [complete recipe schema](/schemas/recipes/registry/schema.json).
-
-
-
-```json
-{
-  "type": "object",
-  "catalog_id": "41",
-  "status": "active",
-  "description": "Concatenate a list of columns or a list within a single column.",
-  "additionalProperties": false,
-  "required": [
-    "input",
-    "output",
-    "char"
-  ],
-  "properties": {
-    "input": {
-      "type": [
-        "array",
-        "string",
-        "integer"
-      ],
-      "description": "Either a single column name or list of columns"
-    },
-    "output": {
-      "type": "string",
-      "description": "Name of the output column"
-    },
-    "char": {
-      "type": "string",
-      "description": "(Optional) Character to add between successive values"
-    },
-    "skip_empty": {
-      "type": "boolean",
-      "desription": "Whether to skip empty values",
-      "default": false
-    },
-    "if": {
-      "$ref": "#/$defs/wrangles/commonProperties/if"
-    },
-    "where": {
-      "$ref": "#/$defs/wrangles/commonProperties/where"
-    },
-    "where_params": {
-      "$ref": "#/$defs/wrangles/commonProperties/where_params"
-    }
-  }
-}
-```
-
-</details>
-
 ## Examples
 
 ```yaml
@@ -164,6 +105,65 @@ wrangles:
 
 Required follows the recipe schema. Default records the Python argument default;
 a schema may require an argument even when Python provides a default.
+
+</details>
+
+<details className="ww-field-disclosure">
+
+<summary>JSON schema</summary>
+
+Schema source: upstream-docstring. Conditional and cross-parameter
+rules below apply in addition to the parameter table. References resolve against
+the [complete recipe schema](/schemas/recipes/registry/schema.json).
+
+
+
+```json
+{
+  "type": "object",
+  "catalog_id": "41",
+  "status": "active",
+  "description": "Concatenate a list of columns or a list within a single column.",
+  "additionalProperties": false,
+  "required": [
+    "input",
+    "output",
+    "char"
+  ],
+  "properties": {
+    "input": {
+      "type": [
+        "array",
+        "string",
+        "integer"
+      ],
+      "description": "Either a single column name or list of columns"
+    },
+    "output": {
+      "type": "string",
+      "description": "Name of the output column"
+    },
+    "char": {
+      "type": "string",
+      "description": "(Optional) Character to add between successive values"
+    },
+    "skip_empty": {
+      "type": "boolean",
+      "desription": "Whether to skip empty values",
+      "default": false
+    },
+    "if": {
+      "$ref": "#/$defs/wrangles/commonProperties/if"
+    },
+    "where": {
+      "$ref": "#/$defs/wrangles/commonProperties/where"
+    },
+    "where_params": {
+      "$ref": "#/$defs/wrangles/commonProperties/where_params"
+    }
+  }
+}
+```
 
 </details>
 

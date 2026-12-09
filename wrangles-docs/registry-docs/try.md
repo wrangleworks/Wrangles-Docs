@@ -17,64 +17,6 @@ Run a list of wrangles and catch errors. When `except` is provided, its wrangles
 The runtime supports both forms, but the pinned upstream schema only permits a
 dictionary for `except`. Use fallback column values for schema-validated recipes.
 
-<details className="ww-field-disclosure">
-
-<summary>Complete configuration schema</summary>
-
-Schema source: upstream-docstring. Conditional and cross-parameter
-rules below apply in addition to the parameter table. References resolve against
-the [complete recipe schema](/schemas/recipes/registry/schema.json).
-
-
-
-```json
-{
-  "type": "object",
-  "catalog_id": "98",
-  "status": "active",
-  "description": "Try a list of wrangles and catch any errors that occur",
-  "required": [
-    "wrangles"
-  ],
-  "properties": {
-    "wrangles": {
-      "type": "array",
-      "description": "List of wrangles to apply",
-      "minItems": 1,
-      "items": {
-        "$ref": "#/$defs/wrangles/items"
-      }
-    },
-    "except": {
-      "type": [
-        "object"
-      ],
-      "description": "An action to take if the wrangles encounter an error.\nThis can contain a list of wrangles or a dictionary of column names and values.\nIf except is not provided, the error will be logged and the recipe will continue.",
-      "minItems": 1,
-      "items": {
-        "$ref": "#/$defs/wrangles/items"
-      }
-    },
-    "retries": {
-      "type": "integer",
-      "description": "Number of times to retry the wrangles if an error occurs. Default 0.",
-      "minimum": 0
-    },
-    "if": {
-      "$ref": "#/$defs/wrangles/commonProperties/if"
-    },
-    "where": {
-      "$ref": "#/$defs/wrangles/commonProperties/where"
-    },
-    "where_params": {
-      "$ref": "#/$defs/wrangles/commonProperties/where_params"
-    }
-  }
-}
-```
-
-</details>
-
 ## Examples
 
 This input deliberately lacks `column`, so the conversion raises a missing-column error and `except` creates it with the fallback value. Invalid numeric text alone does not trigger this fallback: `convert.data_type` retains unconvertible values unless a default is provided.
@@ -169,6 +111,64 @@ wrangles:
 
 Required follows the recipe schema. Default records the Python argument default;
 a schema may require an argument even when Python provides a default.
+
+</details>
+
+<details className="ww-field-disclosure">
+
+<summary>JSON schema</summary>
+
+Schema source: upstream-docstring. Conditional and cross-parameter
+rules below apply in addition to the parameter table. References resolve against
+the [complete recipe schema](/schemas/recipes/registry/schema.json).
+
+
+
+```json
+{
+  "type": "object",
+  "catalog_id": "98",
+  "status": "active",
+  "description": "Try a list of wrangles and catch any errors that occur",
+  "required": [
+    "wrangles"
+  ],
+  "properties": {
+    "wrangles": {
+      "type": "array",
+      "description": "List of wrangles to apply",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/wrangles/items"
+      }
+    },
+    "except": {
+      "type": [
+        "object"
+      ],
+      "description": "An action to take if the wrangles encounter an error.\nThis can contain a list of wrangles or a dictionary of column names and values.\nIf except is not provided, the error will be logged and the recipe will continue.",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/wrangles/items"
+      }
+    },
+    "retries": {
+      "type": "integer",
+      "description": "Number of times to retry the wrangles if an error occurs. Default 0.",
+      "minimum": 0
+    },
+    "if": {
+      "$ref": "#/$defs/wrangles/commonProperties/if"
+    },
+    "where": {
+      "$ref": "#/$defs/wrangles/commonProperties/where"
+    },
+    "where_params": {
+      "$ref": "#/$defs/wrangles/commonProperties/where_params"
+    }
+  }
+}
+```
 
 </details>
 

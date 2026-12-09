@@ -14,55 +14,6 @@ import CopyableCode from '@site/src/components/CopyableCode';
 
 Rename a column or list of columns.
 
-<details className="ww-field-disclosure">
-
-<summary>Complete configuration schema</summary>
-
-Schema source: upstream-docstring. Conditional and cross-parameter
-rules below apply in addition to the parameter table. References resolve against
-the [complete recipe schema](/schemas/recipes/registry/schema.json).
-
-
-
-```json
-{
-  "type": "object",
-  "catalog_id": "89",
-  "status": "active",
-  "description": "Rename a column or list of columns.",
-  "properties": {
-    "input": {
-      "type": [
-        "string",
-        "integer",
-        "array"
-      ],
-      "description": "Name or list of input columns."
-    },
-    "output": {
-      "type": [
-        "string",
-        "array"
-      ],
-      "description": "Name or list of output columns."
-    },
-    "wrangles": {
-      "type": "array",
-      "description": "Use wrangles to transform the column names.\nThe input is named 'columns' and the final result\nmust also include the column named 'columns'.\nThis can only be used instead of the standard rename.",
-      "minItems": 1,
-      "items": {
-        "$ref": "#/$defs/wrangles/items"
-      }
-    },
-    "if": {
-      "$ref": "#/$defs/wrangles/commonProperties/if"
-    }
-  }
-}
-```
-
-</details>
-
 ## Examples
 
 :::note
@@ -194,6 +145,55 @@ wrangles:
 
 Required follows the recipe schema. Default records the Python argument default;
 a schema may require an argument even when Python provides a default.
+
+</details>
+
+<details className="ww-field-disclosure">
+
+<summary>JSON schema</summary>
+
+Schema source: upstream-docstring. Conditional and cross-parameter
+rules below apply in addition to the parameter table. References resolve against
+the [complete recipe schema](/schemas/recipes/registry/schema.json).
+
+
+
+```json
+{
+  "type": "object",
+  "catalog_id": "89",
+  "status": "active",
+  "description": "Rename a column or list of columns.",
+  "properties": {
+    "input": {
+      "type": [
+        "string",
+        "integer",
+        "array"
+      ],
+      "description": "Name or list of input columns."
+    },
+    "output": {
+      "type": [
+        "string",
+        "array"
+      ],
+      "description": "Name or list of output columns."
+    },
+    "wrangles": {
+      "type": "array",
+      "description": "Use wrangles to transform the column names.\nThe input is named 'columns' and the final result\nmust also include the column named 'columns'.\nThis can only be used instead of the standard rename.",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/wrangles/items"
+      }
+    },
+    "if": {
+      "$ref": "#/$defs/wrangles/commonProperties/if"
+    }
+  }
+}
+```
 
 </details>
 

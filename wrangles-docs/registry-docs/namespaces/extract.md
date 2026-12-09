@@ -21,9 +21,70 @@ Extract wrangles, with recipe examples, parameters, and behavior.
 
 Extract geographical information from unstructured text such as streets, cities, or countries. Requires WrangleWorks Account.
 
+### Examples
+
+```yaml
+wrangles:
+  - extract.address:
+      input: Location
+      output: Street
+      dataType: streets
+      where: SUBSTRING(Location, 1, 3) = '221'
+```
+
+<div className="ww-sample-grid">
+
+<div className="ww-sample-panel ww-sample-panel--input" data-sample-role="input">
+
+| Location |
+| --- |
+| 221 B Baker St., London, England, United Kingdom |
+| London SW1A 1AA, London, England, United Kingdom |
+
+</div>
+
+<div className="ww-sample-panel ww-sample-panel--output" data-sample-role="output">
+
+| Street |
+| --- |
+| ['221 B Baker St.'] |
+|  |
+
+</div>
+
+</div>
+
 <details className="ww-field-disclosure">
 
-<summary>Complete configuration schema</summary>
+<summary>Parameters</summary>
+
+<div className="ww-parameters-table">
+
+| Name | Description | Accepted Values | Default | Required |
+| --- | --- | --- | --- | --- |
+| <span className="ww-param-group-label">I/O</span> |  |  |  |  |
+| `input` | Name of the input column. | string, integer, array | — | Yes |
+| `output` | Name of the output column. | string, array | — | Yes |
+| <span className="ww-param-group-label">Options</span> |  |  |  |  |
+| `dataType` | Specific part of the address to extract | string; one of:<ul className="ww-param-enum-values"><li>streets</li><li>cities</li><li>regions</li><li>countries</li></ul> | — | No |
+| <span className="ww-param-group-label">Formatting</span> |  |  |  |  |
+| `output_format` | Format of the extract output | string; one of:<ul className="ww-param-enum-values"><li>list</li><li>columns</li><li>concatenate</li></ul> | `null` | No |
+| `char` | Character to use when output_format is concatenate | string | `", "` | No |
+| <span className="ww-param-group-label">Conditions</span> |  |  |  |  |
+| `if` | Condition that determines whether the wrangle runs as a whole. Recipe variables may be referenced with `${variable}`. | string | — | No |
+| `where` | Filter rows before applying the wrangle using SQL-like criteria, such as `column1 = 123 OR column2 = 'abc'`. | string | — | No |
+| `where_params` | Values used with `where` for parameterized criteria. Uses SQLite placeholder syntax such as `?` or `:name`. | array, object | — | No |
+
+</div>
+
+Required follows the recipe schema. Default records the Python argument default;
+a schema may require an argument even when Python provides a default.
+
+</details>
+
+<details className="ww-field-disclosure">
+
+<summary>JSON schema</summary>
 
 Schema source: upstream-docstring. Conditional and cross-parameter
 rules below apply in addition to the parameter table. References resolve against
@@ -95,67 +156,6 @@ the [complete recipe schema](/schemas/recipes/registry/schema.json).
 
 </details>
 
-### Examples
-
-```yaml
-wrangles:
-  - extract.address:
-      input: Location
-      output: Street
-      dataType: streets
-      where: SUBSTRING(Location, 1, 3) = '221'
-```
-
-<div className="ww-sample-grid">
-
-<div className="ww-sample-panel ww-sample-panel--input" data-sample-role="input">
-
-| Location |
-| --- |
-| 221 B Baker St., London, England, United Kingdom |
-| London SW1A 1AA, London, England, United Kingdom |
-
-</div>
-
-<div className="ww-sample-panel ww-sample-panel--output" data-sample-role="output">
-
-| Street |
-| --- |
-| ['221 B Baker St.'] |
-|  |
-
-</div>
-
-</div>
-
-<details className="ww-field-disclosure">
-
-<summary>Parameters</summary>
-
-<div className="ww-parameters-table">
-
-| Name | Description | Accepted Values | Default | Required |
-| --- | --- | --- | --- | --- |
-| <span className="ww-param-group-label">I/O</span> |  |  |  |  |
-| `input` | Name of the input column. | string, integer, array | — | Yes |
-| `output` | Name of the output column. | string, array | — | Yes |
-| <span className="ww-param-group-label">Options</span> |  |  |  |  |
-| `dataType` | Specific part of the address to extract | string; one of:<ul className="ww-param-enum-values"><li>streets</li><li>cities</li><li>regions</li><li>countries</li></ul> | — | No |
-| <span className="ww-param-group-label">Formatting</span> |  |  |  |  |
-| `output_format` | Format of the extract output | string; one of:<ul className="ww-param-enum-values"><li>list</li><li>columns</li><li>concatenate</li></ul> | `null` | No |
-| `char` | Character to use when output_format is concatenate | string | `", "` | No |
-| <span className="ww-param-group-label">Conditions</span> |  |  |  |  |
-| `if` | Condition that determines whether the wrangle runs as a whole. Recipe variables may be referenced with `${variable}`. | string | — | No |
-| `where` | Filter rows before applying the wrangle using SQL-like criteria, such as `column1 = 123 OR column2 = 'abc'`. | string | — | No |
-| `where_params` | Values used with `where` for parameterized criteria. Uses SQLite placeholder syntax such as `?` or `:name`. | array, object | — | No |
-
-</div>
-
-Required follows the recipe schema. Default records the Python argument default;
-a schema may require an argument even when Python provides a default.
-
-</details>
-
 <details className="ww-field-disclosure">
 
 <summary>Access</summary>
@@ -206,9 +206,175 @@ Use AI to extract meaningful structured data. `extract.ai` can be used recipe-fi
 For saved extract.ai models, this is the preferred calling pattern compared with using `extract.custom`.
 :::
 
+### Examples
+
+```yaml
+wrangles:
+  - extract.ai:
+      api_key: Your OpenAI api key
+      input: Product Specs
+      output:
+        Blade Diameter:
+          type: number
+          description: The diameter of the blade used, reported in inches.
+          default: N/A
+          examples:
+            - 4.5"
+            - 8 inch
+        Max. RPM:
+          type: number
+          description: The maximum rotations per minute (rpm).
+          default: 3600
+          examples:
+            - 3600 max. rpm
+```
+
+<div className="ww-sample-grid">
+
+<div className="ww-sample-panel ww-sample-panel--input" data-sample-role="input">
+
+| Product Specs |
+| --- |
+| 18V Cordless 4.5in angle grinder |
+| 120V 12in chop saw 3600 max. rpm |
+
+</div>
+
+<div className="ww-sample-panel ww-sample-panel--output" data-sample-role="output">
+
+| Blade Diameter | Max. RPM |
+| --- | --- |
+| 4.5 inches |  |
+| 12 inches | 3600 |
+
+</div>
+
+</div>
+
+
+
+
+
+```yaml
+wrangles:
+  - extract.ai:
+      api_key: Your OpenAI api key
+      input: Product Specs
+      output:
+        Blade Diameter: The diameter of the blade used, reported in inches.
+        Max. RPM: The maximum rotations per minute (rpm).
+```
+
+<div className="ww-sample-grid">
+
+<div className="ww-sample-panel ww-sample-panel--input" data-sample-role="input">
+
+| Product Specs |
+| --- |
+| 18V Cordless 4.5in angle grinder |
+| 120V 12in chop saw 3600 max. rpm |
+
+</div>
+
+<div className="ww-sample-panel ww-sample-panel--output" data-sample-role="output">
+
+| Blade Diameter | Max. RPM |
+| --- | --- |
+| 4.5 inches |  |
+| 12 inches | 3600 |
+
+</div>
+
+</div>
+
+
+
+
+
+```yaml
+wrangles:
+  - extract.ai:
+      api_key: Your OpenAI api key
+      model_id: xxxx-xxxx-xxxxxxxx
+      output:
+        - Colors
+        - Sizes
+```
+
+<div className="ww-sample-grid">
+
+<div className="ww-sample-panel ww-sample-panel--input" data-sample-role="input">
+
+| Items |
+| --- |
+| Large yellow square |
+| Medium orange triangle |
+
+</div>
+
+<div className="ww-sample-panel ww-sample-panel--output" data-sample-role="output">
+
+| Colors | Sizes |
+| --- | --- |
+| [yellow] | Large |
+| [orange] | Medium |
+
+</div>
+
+</div>
+
 <details className="ww-field-disclosure">
 
-<summary>Complete configuration schema</summary>
+<summary>Parameters</summary>
+
+<div className="ww-parameters-table">
+
+| Name | Description | Accepted Values | Default | Required |
+| --- | --- | --- | --- | --- |
+| <span className="ww-param-group-label">I/O</span> |  |  |  |  |
+| `input` | Input column name, column index, or list of columns supplied together as DATA for each row. If omitted, all dataframe columns are supplied. | string, integer, array | `null` | No |
+| `output` | Desired extraction. Use an object keyed by output column name for structured fields, a string for one prompted value, or an array of field names/definitions. Each field may use the schema options below. | object, string, array | `null` | Conditional; see schema |
+| <span className="ww-param-group-label">Options</span> |  |  |  |  |
+| `record_examples` | Whole-record examples. Each example has a separate input value or record and the complete expected output record. Optional name and notes provide model-visible context. Use &#123;name: ..., notes: ..., input: ..., output: ...&#125;. Omitted nullable output fields are completed with null. Required non-null nested properties must be supplied. This differs from examples nested under one output field, which teach only that field. | array, object | `null` | No |
+| `web_search` | Enable OpenAI Responses web search; the model decides when searching helps. When true, every row also receives web_search_sources: a deduplicated list of &#123;title, url&#125; objects in source order, or an empty list when no source was used. This reserved column is automatic. Requires protocol responses. Defaults to false. | boolean | `false` | No |
+| `instructions` | General instructions applied to every input row, in addition to any GeneralInstructions in the saved model. Use this for decision rules, evidence priorities, normalization requirements, or other behavior that applies to the complete extraction. | string, array | `null` | No |
+| `metadata` | Labels attached to OpenAI requests, such as recipe_name and wrangles_user. Available recipe name and Wrangles user are added automatically. Explicit labels override those defaults; an empty object disables automatic labels. These appear with stored logs and are separate from model instructions. Up to 16 string pairs; keys may contain up to 64 characters and values up to 512 characters. Does not enable workflow tracing. | object | — | No |
+| <span className="ww-param-group-label">Formatting</span> |  |  |  |  |
+| `output_format` | How extracted fields are written. columns writes one dataframe column per field (default); dictionary keeps one object; concatenate joins fields into one string using char. | string; one of:<ul className="ww-param-enum-values"><li>dictionary</li><li>columns</li><li>concatenate</li></ul> | `null` | No |
+| `char` | Separator used only when output_format is concatenate. Defaults to comma-space. | string | `", "` | No |
+| <span className="ww-param-group-label">Execution</span> |  |  |  |  |
+| `threads` | Maximum number of row-level requests sent in parallel. The configured default is 32. | integer | — | No |
+| `timeout` | Network timeout in seconds for each HTTP attempt. The configured default is 12. Each retry uses the same timeout. | number | — | No |
+| <span className="ww-param-group-label">Errors</span> |  |  |  |  |
+| `retries` | Number of additional attempts per row after a retryable failure. The configured default is 1. Retry delays are separate from timeout. | integer | — | No |
+| <span className="ww-param-group-label">Details</span> |  |  |  |  |
+| `api_key` | OpenAI API key used for this wrangle, normally supplied through a recipe variable. | string | — | Yes |
+| `model_id` | ID of a saved extract.ai definition. Use it instead of defining an output schema. When output is also supplied with model_id in a recipe, output names the destination column or columns for the saved fields. | string | `null` | Conditional; see schema |
+| `model` | OpenAI model ID for this call. If omitted, uses the configured extract.ai default; a saved model definition may supply its own model. | string | — | No |
+| `url` | Override the endpoint for the selected protocol. A chat/completions URL<br />selects the legacy protocol only when protocol is omitted; new recipes<br />should use the configured Responses endpoint. | string | — | No |
+| `provider` | AI service provider. Currently only OpenAI is supported. | string; one of:<ul className="ww-param-enum-values"><li>openai</li></ul> | — | No |
+| `protocol` | OpenAI API protocol. Responses is the configured default and is required for web_search; chat_completions remains available for legacy definitions. | string; one of:<ul className="ww-param-enum-values"><li>responses</li><li>chat_completions</li></ul> | — | No |
+| `store` | Whether OpenAI may store Responses API results. Defaults to true. | boolean | — | No |
+| `cache` | Reuse identical successful results from the bounded warm-instance cache. Defaults to true. Set false when fresh model or web results are required. | boolean | — | No |
+| `cache_ttl` | Maximum age in seconds for a cached result used by this call. Applies to extracted values and web_search_sources together. | number | — | No |
+| `strict` | Require OpenAI structured-output strict mode. Defaults to true. Definitions with dynamic dictionary keys automatically switch to non-strict provider mode and are still validated locally. | boolean | — | No |
+| `reasoning` | Reasoning effort, such as none or low, or an object with effort and other reasoning options. Both forms are equivalent for setting effort. Defaults to none for every model. Explicit settings are always sent to the provider; unsupported settings produce a provider error. | string; one of:<ul className="ww-param-enum-values"><li>none</li><li>minimal</li><li>low</li><li>medium</li><li>high</li><li>xhigh</li><li>max</li></ul> or object | — | No |
+| `verbosity` | Responses API text verbosity for compatible models. Defaults to low when supported; ignored with a warning for incompatible models. | string; one of:<ul className="ww-param-enum-values"><li>low</li><li>medium</li><li>high</li></ul> | — | No |
+| <span className="ww-param-group-label">Conditions</span> |  |  |  |  |
+| `if` | Condition that determines whether the wrangle runs as a whole. Recipe variables may be referenced with `${variable}`. | string | — | No |
+| `where` | Filter rows before applying the wrangle using SQL-like criteria, such as `column1 = 123 OR column2 = 'abc'`. | string | — | No |
+| `where_params` | Values used with `where` for parameterized criteria. Uses SQLite placeholder syntax such as `?` or `:name`. | array, object | — | No |
+
+</div>
+
+Required follows the recipe schema. Default records the Python argument default;
+a schema may require an argument even when Python provides a default.
+
+</details>
+
+<details className="ww-field-disclosure">
+
+<summary>JSON schema</summary>
 
 Schema source: upstream-docstring. Conditional and cross-parameter
 rules below apply in addition to the parameter table. References resolve against
@@ -606,172 +772,6 @@ the [complete recipe schema](/schemas/recipes/registry/schema.json).
 
 </details>
 
-### Examples
-
-```yaml
-wrangles:
-  - extract.ai:
-      api_key: Your OpenAI api key
-      input: Product Specs
-      output:
-        Blade Diameter:
-          type: number
-          description: The diameter of the blade used, reported in inches.
-          default: N/A
-          examples:
-            - 4.5"
-            - 8 inch
-        Max. RPM:
-          type: number
-          description: The maximum rotations per minute (rpm).
-          default: 3600
-          examples:
-            - 3600 max. rpm
-```
-
-<div className="ww-sample-grid">
-
-<div className="ww-sample-panel ww-sample-panel--input" data-sample-role="input">
-
-| Product Specs |
-| --- |
-| 18V Cordless 4.5in angle grinder |
-| 120V 12in chop saw 3600 max. rpm |
-
-</div>
-
-<div className="ww-sample-panel ww-sample-panel--output" data-sample-role="output">
-
-| Blade Diameter | Max. RPM |
-| --- | --- |
-| 4.5 inches |  |
-| 12 inches | 3600 |
-
-</div>
-
-</div>
-
-
-
-
-
-```yaml
-wrangles:
-  - extract.ai:
-      api_key: Your OpenAI api key
-      input: Product Specs
-      output:
-        Blade Diameter: The diameter of the blade used, reported in inches.
-        Max. RPM: The maximum rotations per minute (rpm).
-```
-
-<div className="ww-sample-grid">
-
-<div className="ww-sample-panel ww-sample-panel--input" data-sample-role="input">
-
-| Product Specs |
-| --- |
-| 18V Cordless 4.5in angle grinder |
-| 120V 12in chop saw 3600 max. rpm |
-
-</div>
-
-<div className="ww-sample-panel ww-sample-panel--output" data-sample-role="output">
-
-| Blade Diameter | Max. RPM |
-| --- | --- |
-| 4.5 inches |  |
-| 12 inches | 3600 |
-
-</div>
-
-</div>
-
-
-
-
-
-```yaml
-wrangles:
-  - extract.ai:
-      api_key: Your OpenAI api key
-      model_id: xxxx-xxxx-xxxxxxxx
-      output:
-        - Colors
-        - Sizes
-```
-
-<div className="ww-sample-grid">
-
-<div className="ww-sample-panel ww-sample-panel--input" data-sample-role="input">
-
-| Items |
-| --- |
-| Large yellow square |
-| Medium orange triangle |
-
-</div>
-
-<div className="ww-sample-panel ww-sample-panel--output" data-sample-role="output">
-
-| Colors | Sizes |
-| --- | --- |
-| [yellow] | Large |
-| [orange] | Medium |
-
-</div>
-
-</div>
-
-<details className="ww-field-disclosure">
-
-<summary>Parameters</summary>
-
-<div className="ww-parameters-table">
-
-| Name | Description | Accepted Values | Default | Required |
-| --- | --- | --- | --- | --- |
-| <span className="ww-param-group-label">I/O</span> |  |  |  |  |
-| `input` | Input column name, column index, or list of columns supplied together as DATA for each row. If omitted, all dataframe columns are supplied. | string, integer, array | `null` | No |
-| `output` | Desired extraction. Use an object keyed by output column name for structured fields, a string for one prompted value, or an array of field names/definitions. Each field may use the schema options below. | object, string, array | `null` | Conditional; see schema |
-| <span className="ww-param-group-label">Options</span> |  |  |  |  |
-| `record_examples` | Whole-record examples. Each example has a separate input value or record and the complete expected output record. Optional name and notes provide model-visible context. Use &#123;name: ..., notes: ..., input: ..., output: ...&#125;. Omitted nullable output fields are completed with null. Required non-null nested properties must be supplied. This differs from examples nested under one output field, which teach only that field. | array, object | `null` | No |
-| `web_search` | Enable OpenAI Responses web search; the model decides when searching helps. When true, every row also receives web_search_sources: a deduplicated list of &#123;title, url&#125; objects in source order, or an empty list when no source was used. This reserved column is automatic. Requires protocol responses. Defaults to false. | boolean | `false` | No |
-| `instructions` | General instructions applied to every input row, in addition to any GeneralInstructions in the saved model. Use this for decision rules, evidence priorities, normalization requirements, or other behavior that applies to the complete extraction. | string, array | `null` | No |
-| `metadata` | Labels attached to OpenAI requests, such as recipe_name and wrangles_user. Available recipe name and Wrangles user are added automatically. Explicit labels override those defaults; an empty object disables automatic labels. These appear with stored logs and are separate from model instructions. Up to 16 string pairs; keys may contain up to 64 characters and values up to 512 characters. Does not enable workflow tracing. | object | — | No |
-| <span className="ww-param-group-label">Formatting</span> |  |  |  |  |
-| `output_format` | How extracted fields are written. columns writes one dataframe column per field (default); dictionary keeps one object; concatenate joins fields into one string using char. | string; one of:<ul className="ww-param-enum-values"><li>dictionary</li><li>columns</li><li>concatenate</li></ul> | `null` | No |
-| `char` | Separator used only when output_format is concatenate. Defaults to comma-space. | string | `", "` | No |
-| <span className="ww-param-group-label">Execution</span> |  |  |  |  |
-| `threads` | Maximum number of row-level requests sent in parallel. The configured default is 32. | integer | — | No |
-| `timeout` | Network timeout in seconds for each HTTP attempt. The configured default is 12. Each retry uses the same timeout. | number | — | No |
-| <span className="ww-param-group-label">Errors</span> |  |  |  |  |
-| `retries` | Number of additional attempts per row after a retryable failure. The configured default is 1. Retry delays are separate from timeout. | integer | — | No |
-| <span className="ww-param-group-label">Details</span> |  |  |  |  |
-| `api_key` | OpenAI API key used for this wrangle, normally supplied through a recipe variable. | string | — | Yes |
-| `model_id` | ID of a saved extract.ai definition. Use it instead of defining an output schema. When output is also supplied with model_id in a recipe, output names the destination column or columns for the saved fields. | string | `null` | Conditional; see schema |
-| `model` | OpenAI model ID for this call. If omitted, uses the configured extract.ai default; a saved model definition may supply its own model. | string | — | No |
-| `url` | Override the endpoint for the selected protocol. A chat/completions URL<br />selects the legacy protocol only when protocol is omitted; new recipes<br />should use the configured Responses endpoint. | string | — | No |
-| `provider` | AI service provider. Currently only OpenAI is supported. | string; one of:<ul className="ww-param-enum-values"><li>openai</li></ul> | — | No |
-| `protocol` | OpenAI API protocol. Responses is the configured default and is required for web_search; chat_completions remains available for legacy definitions. | string; one of:<ul className="ww-param-enum-values"><li>responses</li><li>chat_completions</li></ul> | — | No |
-| `store` | Whether OpenAI may store Responses API results. Defaults to true. | boolean | — | No |
-| `cache` | Reuse identical successful results from the bounded warm-instance cache. Defaults to true. Set false when fresh model or web results are required. | boolean | — | No |
-| `cache_ttl` | Maximum age in seconds for a cached result used by this call. Applies to extracted values and web_search_sources together. | number | — | No |
-| `strict` | Require OpenAI structured-output strict mode. Defaults to true. Definitions with dynamic dictionary keys automatically switch to non-strict provider mode and are still validated locally. | boolean | — | No |
-| `reasoning` | Reasoning effort, such as none or low, or an object with effort and other reasoning options. Both forms are equivalent for setting effort. Defaults to none for every model. Explicit settings are always sent to the provider; unsupported settings produce a provider error. | string; one of:<ul className="ww-param-enum-values"><li>none</li><li>minimal</li><li>low</li><li>medium</li><li>high</li><li>xhigh</li><li>max</li></ul> or object | — | No |
-| `verbosity` | Responses API text verbosity for compatible models. Defaults to low when supported; ignored with a warning for incompatible models. | string; one of:<ul className="ww-param-enum-values"><li>low</li><li>medium</li><li>high</li></ul> | — | No |
-| <span className="ww-param-group-label">Conditions</span> |  |  |  |  |
-| `if` | Condition that determines whether the wrangle runs as a whole. Recipe variables may be referenced with `${variable}`. | string | — | No |
-| `where` | Filter rows before applying the wrangle using SQL-like criteria, such as `column1 = 123 OR column2 = 'abc'`. | string | — | No |
-| `where_params` | Values used with `where` for parameterized criteria. Uses SQLite placeholder syntax such as `?` or `:name`. | array, object | — | No |
-
-</div>
-
-Required follows the recipe schema. Default records the Python argument default;
-a schema may require an argument even when Python provides a default.
-
-</details>
-
 <details className="ww-field-disclosure">
 
 <summary>Access</summary>
@@ -817,128 +817,6 @@ a schema may require an argument even when Python provides a default.
 ## Attributes <CopyableCode value="extract.attributes" /> {#attributes}
 
 Extract numeric attributes from unstructured text such as lengths, voltages, weights, or temperatures. Requires WrangleWorks Account.
-
-<details className="ww-field-disclosure">
-
-<summary>Complete configuration schema</summary>
-
-Schema source: upstream-docstring. Conditional and cross-parameter
-rules below apply in addition to the parameter table. References resolve against
-the [complete recipe schema](/schemas/recipes/registry/schema.json).
-
-
-
-```json
-{
-  "type": "object",
-  "catalog_id": "22",
-  "status": "active",
-  "description": "Extract numeric attributes from the input such as weights or lengths. Requires WrangleWorks Account.",
-  "required": [
-    "input",
-    "output"
-  ],
-  "properties": {
-    "input": {
-      "type": [
-        "string",
-        "integer",
-        "array"
-      ],
-      "description": "Name of the input column."
-    },
-    "output": {
-      "type": [
-        "string",
-        "array"
-      ],
-      "description": "Name of the output column."
-    },
-    "attribute_type": {
-      "type": "string",
-      "description": "Request only a specific type of attribute",
-      "enum": [
-        "angle",
-        "area",
-        "capacitance",
-        "charge",
-        "current",
-        "data transfer rate",
-        "electrical conductance",
-        "electrical resistance",
-        "energy",
-        "force",
-        "frequency",
-        "inductance",
-        "instance frequency",
-        "length",
-        "luminous flux",
-        "weight",
-        "power",
-        "pressure",
-        "speed",
-        "velocity",
-        "temperature",
-        "time",
-        "voltage",
-        "volume",
-        "volumetric flow"
-      ]
-    },
-    "responseContent": {
-      "type": "string",
-      "description": "span - returns the text found. object - returns an object with the value and unit",
-      "enum": [
-        "span",
-        "object"
-      ]
-    },
-    "bound": {
-      "type": "string",
-      "description": "When returning an object, if the input is a range (e.g. 10-20mm) set the value to return. min, mid or max. Default mid.",
-      "enum": [
-        "min",
-        "mid",
-        "max"
-      ]
-    },
-    "desired_unit": {
-      "type": "string",
-      "description": "Convert the extracted unit to the desired unit"
-    },
-    "first_element": {
-      "type": "boolean",
-      "description": "Get the first element from results"
-    },
-    "output_format": {
-      "type": "string",
-      "description": "Format of the extract output",
-      "enum": [
-        "list",
-        "dictionary",
-        "columns",
-        "concatenate"
-      ]
-    },
-    "char": {
-      "type": "string",
-      "description": "Character to use when output_format is concatenate"
-    },
-    "if": {
-      "$ref": "#/$defs/wrangles/commonProperties/if"
-    },
-    "where": {
-      "$ref": "#/$defs/wrangles/commonProperties/where"
-    },
-    "where_params": {
-      "$ref": "#/$defs/wrangles/commonProperties/where_params"
-    }
-  },
-  "$ref": "#/$defs/misc/unit_entity_map"
-}
-```
-
-</details>
 
 ### Examples
 
@@ -1065,6 +943,128 @@ a schema may require an argument even when Python provides a default.
 
 <details className="ww-field-disclosure">
 
+<summary>JSON schema</summary>
+
+Schema source: upstream-docstring. Conditional and cross-parameter
+rules below apply in addition to the parameter table. References resolve against
+the [complete recipe schema](/schemas/recipes/registry/schema.json).
+
+
+
+```json
+{
+  "type": "object",
+  "catalog_id": "22",
+  "status": "active",
+  "description": "Extract numeric attributes from the input such as weights or lengths. Requires WrangleWorks Account.",
+  "required": [
+    "input",
+    "output"
+  ],
+  "properties": {
+    "input": {
+      "type": [
+        "string",
+        "integer",
+        "array"
+      ],
+      "description": "Name of the input column."
+    },
+    "output": {
+      "type": [
+        "string",
+        "array"
+      ],
+      "description": "Name of the output column."
+    },
+    "attribute_type": {
+      "type": "string",
+      "description": "Request only a specific type of attribute",
+      "enum": [
+        "angle",
+        "area",
+        "capacitance",
+        "charge",
+        "current",
+        "data transfer rate",
+        "electrical conductance",
+        "electrical resistance",
+        "energy",
+        "force",
+        "frequency",
+        "inductance",
+        "instance frequency",
+        "length",
+        "luminous flux",
+        "weight",
+        "power",
+        "pressure",
+        "speed",
+        "velocity",
+        "temperature",
+        "time",
+        "voltage",
+        "volume",
+        "volumetric flow"
+      ]
+    },
+    "responseContent": {
+      "type": "string",
+      "description": "span - returns the text found. object - returns an object with the value and unit",
+      "enum": [
+        "span",
+        "object"
+      ]
+    },
+    "bound": {
+      "type": "string",
+      "description": "When returning an object, if the input is a range (e.g. 10-20mm) set the value to return. min, mid or max. Default mid.",
+      "enum": [
+        "min",
+        "mid",
+        "max"
+      ]
+    },
+    "desired_unit": {
+      "type": "string",
+      "description": "Convert the extracted unit to the desired unit"
+    },
+    "first_element": {
+      "type": "boolean",
+      "description": "Get the first element from results"
+    },
+    "output_format": {
+      "type": "string",
+      "description": "Format of the extract output",
+      "enum": [
+        "list",
+        "dictionary",
+        "columns",
+        "concatenate"
+      ]
+    },
+    "char": {
+      "type": "string",
+      "description": "Character to use when output_format is concatenate"
+    },
+    "if": {
+      "$ref": "#/$defs/wrangles/commonProperties/if"
+    },
+    "where": {
+      "$ref": "#/$defs/wrangles/commonProperties/where"
+    },
+    "where_params": {
+      "$ref": "#/$defs/wrangles/commonProperties/where_params"
+    }
+  },
+  "$ref": "#/$defs/misc/unit_entity_map"
+}
+```
+
+</details>
+
+<details className="ww-field-disclosure">
+
 <summary>Access</summary>
 
 | Requirement | Value |
@@ -1109,9 +1109,73 @@ a schema may require an argument even when Python provides a default.
 
 Extract text in brackets from the input.
 
+### Examples
+
+```yaml
+wrangles:
+  - extract.brackets:
+      input: Data
+      output: Output
+```
+
+<div className="ww-sample-grid">
+
+<div className="ww-sample-panel ww-sample-panel--input" data-sample-role="input">
+
+| Data |
+| --- |
+| `{Hello}` |
+| `[Wrangles]` |
+| `(!)` |
+| `<!>` |
+
+</div>
+
+<div className="ww-sample-panel ww-sample-panel--output" data-sample-role="output">
+
+| Output |
+| --- |
+| ["Hello"] |
+| ["Wrangles"] |
+| ["!"] |
+| ["!"] |
+
+</div>
+
+</div>
+
 <details className="ww-field-disclosure">
 
-<summary>Complete configuration schema</summary>
+<summary>Parameters</summary>
+
+<div className="ww-parameters-table">
+
+| Name | Description | Accepted Values | Default | Required |
+| --- | --- | --- | --- | --- |
+| <span className="ww-param-group-label">I/O</span> |  |  |  |  |
+| `input` | Name of the input column | string, integer, array | — | Yes |
+| `output` | Name of the output columns | string, array | — | Yes |
+| <span className="ww-param-group-label">Options</span> |  |  |  |  |
+| `find` | (Optional) The type of brackets to find (round '()', square '[]', curly '&#123;&#125;', angled '&lt;&gt;'). Default is all brackets. | string, array | `"all"` | No |
+| `include_brackets` | (Optional) Include the brackets in the output | boolean | `false` | No |
+| <span className="ww-param-group-label">Formatting</span> |  |  |  |  |
+| `output_format` | Format of the extract output | string; one of:<ul className="ww-param-enum-values"><li>list</li><li>columns</li><li>concatenate</li></ul> | `null` | No |
+| `char` | Character to use when output_format is concatenate | string | `", "` | No |
+| <span className="ww-param-group-label">Conditions</span> |  |  |  |  |
+| `if` | Condition that determines whether the wrangle runs as a whole. Recipe variables may be referenced with `${variable}`. | string | — | No |
+| `where` | Filter rows before applying the wrangle using SQL-like criteria, such as `column1 = 123 OR column2 = 'abc'`. | string | — | No |
+| `where_params` | Values used with `where` for parameterized criteria. Uses SQLite placeholder syntax such as `?` or `:name`. | array, object | — | No |
+
+</div>
+
+Required follows the recipe schema. Default records the Python argument default;
+a schema may require an argument even when Python provides a default.
+
+</details>
+
+<details className="ww-field-disclosure">
+
+<summary>JSON schema</summary>
 
 Schema source: upstream-docstring. Conditional and cross-parameter
 rules below apply in addition to the parameter table. References resolve against
@@ -1185,70 +1249,6 @@ the [complete recipe schema](/schemas/recipes/registry/schema.json).
 
 </details>
 
-### Examples
-
-```yaml
-wrangles:
-  - extract.brackets:
-      input: Data
-      output: Output
-```
-
-<div className="ww-sample-grid">
-
-<div className="ww-sample-panel ww-sample-panel--input" data-sample-role="input">
-
-| Data |
-| --- |
-| `{Hello}` |
-| `[Wrangles]` |
-| `(!)` |
-| `<!>` |
-
-</div>
-
-<div className="ww-sample-panel ww-sample-panel--output" data-sample-role="output">
-
-| Output |
-| --- |
-| ["Hello"] |
-| ["Wrangles"] |
-| ["!"] |
-| ["!"] |
-
-</div>
-
-</div>
-
-<details className="ww-field-disclosure">
-
-<summary>Parameters</summary>
-
-<div className="ww-parameters-table">
-
-| Name | Description | Accepted Values | Default | Required |
-| --- | --- | --- | --- | --- |
-| <span className="ww-param-group-label">I/O</span> |  |  |  |  |
-| `input` | Name of the input column | string, integer, array | — | Yes |
-| `output` | Name of the output columns | string, array | — | Yes |
-| <span className="ww-param-group-label">Options</span> |  |  |  |  |
-| `find` | (Optional) The type of brackets to find (round '()', square '[]', curly '&#123;&#125;', angled '&lt;&gt;'). Default is all brackets. | string, array | `"all"` | No |
-| `include_brackets` | (Optional) Include the brackets in the output | boolean | `false` | No |
-| <span className="ww-param-group-label">Formatting</span> |  |  |  |  |
-| `output_format` | Format of the extract output | string; one of:<ul className="ww-param-enum-values"><li>list</li><li>columns</li><li>concatenate</li></ul> | `null` | No |
-| `char` | Character to use when output_format is concatenate | string | `", "` | No |
-| <span className="ww-param-group-label">Conditions</span> |  |  |  |  |
-| `if` | Condition that determines whether the wrangle runs as a whole. Recipe variables may be referenced with `${variable}`. | string | — | No |
-| `where` | Filter rows before applying the wrangle using SQL-like criteria, such as `column1 = 123 OR column2 = 'abc'`. | string | — | No |
-| `where_params` | Values used with `where` for parameterized criteria. Uses SQLite placeholder syntax such as `?` or `:name`. | array, object | — | No |
-
-</div>
-
-Required follows the recipe schema. Default records the Python argument default;
-a schema may require an argument even when Python provides a default.
-
-</details>
-
 <details className="ww-field-disclosure">
 
 <summary>Access</summary>
@@ -1295,9 +1295,108 @@ a schema may require an argument even when Python provides a default.
 
 Extract alphanumeric codes from unstructured text. Can be performed on one column or multiple columns. Requires WrangleWorks Account.
 
+### Examples
+
+```yaml
+# One column input
+wrangles:
+  - extract.codes:
+      input: Secret
+      output: Code Extract
+```
+
+<div className="ww-sample-grid">
+
+<div className="ww-sample-panel ww-sample-panel--input" data-sample-role="input">
+
+| Secret |
+| --- |
+| to gain access use Z1ON0101 |
+
+</div>
+
+<div className="ww-sample-panel ww-sample-panel--output" data-sample-role="output">
+
+| Code Extract |
+| --- |
+| ['Z1ON0101'] |
+
+</div>
+
+</div>
+
+
+
+
+
+```yaml
+# Multi column input
+wrangles:
+  - extract.codes:
+      input:
+        - code1
+        - code2
+      output: Codes
+```
+
+<div className="ww-sample-grid">
+
+<div className="ww-sample-panel ww-sample-panel--input" data-sample-role="input">
+
+| code1 | code2 |
+| --- | --- |
+| code CH465517080-1 | code CH465517080-2 |
+
+</div>
+
+<div className="ww-sample-panel ww-sample-panel--output" data-sample-role="output">
+
+| Codes |
+| --- |
+| ['CH465517080-1', 'CH465517080-2'] |
+
+</div>
+
+</div>
+
 <details className="ww-field-disclosure">
 
-<summary>Complete configuration schema</summary>
+<summary>Parameters</summary>
+
+<div className="ww-parameters-table">
+
+| Name | Description | Accepted Values | Default | Required |
+| --- | --- | --- | --- | --- |
+| <span className="ww-param-group-label">I/O</span> |  |  |  |  |
+| `input` | Name or list of input columns. | string, integer, array | — | Yes |
+| `output` | Name or list of output columns | string, array | — | Yes |
+| <span className="ww-param-group-label">Options</span> |  |  |  |  |
+| `min_length` | Minimum length of allowed results | integer, string | — | No |
+| `max_length` | Maximum length of allowed results | integer, string | — | No |
+| `strategy` | Controls filtering of likely false positives such as measurements. Lenient skips this filter; balanced and strict currently apply the same filter. Default is balanced. Unless min_length is provided, minimum lengths default to 3 for lenient, 4 for balanced, and 5 for strict. | string; one of:<ul className="ww-param-enum-values"><li>lenient</li><li>balanced</li><li>strict</li></ul> | — | No |
+| `disallowed_patterns` | A pattern or JSON array of regex patterns to not include in the found codes | string | — | No |
+| `include_multi_part_tokens` | Whether to include multi-part tokens that have a space. Default True. | boolean | — | No |
+| `extract_raw` | Whether to return tokens with their adjacent non-whitespace characters included, rather than the cleaned token. Default False. | boolean | — | No |
+| <span className="ww-param-group-label">Formatting</span> |  |  |  |  |
+| `first_element` | Get the first element from results | boolean | `false` | No |
+| `output_format` | Format of the extract output | string; one of:<ul className="ww-param-enum-values"><li>list</li><li>columns</li><li>concatenate</li></ul> | `null` | No |
+| `char` | Character to use when output_format is concatenate | string | `", "` | No |
+| `sort_order` | Default is input order. Also allows longest or shortest. | string; one of:<ul className="ww-param-enum-values"><li>input</li><li>longest</li><li>shortest</li></ul> | — | No |
+| <span className="ww-param-group-label">Conditions</span> |  |  |  |  |
+| `if` | Condition that determines whether the wrangle runs as a whole. Recipe variables may be referenced with `${variable}`. | string | — | No |
+| `where` | Filter rows before applying the wrangle using SQL-like criteria, such as `column1 = 123 OR column2 = 'abc'`. | string | — | No |
+| `where_params` | Values used with `where` for parameterized criteria. Uses SQLite placeholder syntax such as `?` or `:name`. | array, object | — | No |
+
+</div>
+
+Required follows the recipe schema. Default records the Python argument default;
+a schema may require an argument even when Python provides a default.
+
+</details>
+
+<details className="ww-field-disclosure">
+
+<summary>JSON schema</summary>
 
 Schema source: upstream-docstring. Conditional and cross-parameter
 rules below apply in addition to the parameter table. References resolve against
@@ -1407,105 +1506,6 @@ the [complete recipe schema](/schemas/recipes/registry/schema.json).
 
 </details>
 
-### Examples
-
-```yaml
-# One column input
-wrangles:
-  - extract.codes:
-      input: Secret
-      output: Code Extract
-```
-
-<div className="ww-sample-grid">
-
-<div className="ww-sample-panel ww-sample-panel--input" data-sample-role="input">
-
-| Secret |
-| --- |
-| to gain access use Z1ON0101 |
-
-</div>
-
-<div className="ww-sample-panel ww-sample-panel--output" data-sample-role="output">
-
-| Code Extract |
-| --- |
-| ['Z1ON0101'] |
-
-</div>
-
-</div>
-
-
-
-
-
-```yaml
-# Multi column input
-wrangles:
-  - extract.codes:
-      input:
-        - code1
-        - code2
-      output: Codes
-```
-
-<div className="ww-sample-grid">
-
-<div className="ww-sample-panel ww-sample-panel--input" data-sample-role="input">
-
-| code1 | code2 |
-| --- | --- |
-| code CH465517080-1 | code CH465517080-2 |
-
-</div>
-
-<div className="ww-sample-panel ww-sample-panel--output" data-sample-role="output">
-
-| Codes |
-| --- |
-| ['CH465517080-1', 'CH465517080-2'] |
-
-</div>
-
-</div>
-
-<details className="ww-field-disclosure">
-
-<summary>Parameters</summary>
-
-<div className="ww-parameters-table">
-
-| Name | Description | Accepted Values | Default | Required |
-| --- | --- | --- | --- | --- |
-| <span className="ww-param-group-label">I/O</span> |  |  |  |  |
-| `input` | Name or list of input columns. | string, integer, array | — | Yes |
-| `output` | Name or list of output columns | string, array | — | Yes |
-| <span className="ww-param-group-label">Options</span> |  |  |  |  |
-| `min_length` | Minimum length of allowed results | integer, string | — | No |
-| `max_length` | Maximum length of allowed results | integer, string | — | No |
-| `strategy` | Controls filtering of likely false positives such as measurements. Lenient skips this filter; balanced and strict currently apply the same filter. Default is balanced. Unless min_length is provided, minimum lengths default to 3 for lenient, 4 for balanced, and 5 for strict. | string; one of:<ul className="ww-param-enum-values"><li>lenient</li><li>balanced</li><li>strict</li></ul> | — | No |
-| `disallowed_patterns` | A pattern or JSON array of regex patterns to not include in the found codes | string | — | No |
-| `include_multi_part_tokens` | Whether to include multi-part tokens that have a space. Default True. | boolean | — | No |
-| `extract_raw` | Whether to return tokens with their adjacent non-whitespace characters included, rather than the cleaned token. Default False. | boolean | — | No |
-| <span className="ww-param-group-label">Formatting</span> |  |  |  |  |
-| `first_element` | Get the first element from results | boolean | `false` | No |
-| `output_format` | Format of the extract output | string; one of:<ul className="ww-param-enum-values"><li>list</li><li>columns</li><li>concatenate</li></ul> | `null` | No |
-| `char` | Character to use when output_format is concatenate | string | `", "` | No |
-| `sort_order` | Default is input order. Also allows longest or shortest. | string; one of:<ul className="ww-param-enum-values"><li>input</li><li>longest</li><li>shortest</li></ul> | — | No |
-| <span className="ww-param-group-label">Conditions</span> |  |  |  |  |
-| `if` | Condition that determines whether the wrangle runs as a whole. Recipe variables may be referenced with `${variable}`. | string | — | No |
-| `where` | Filter rows before applying the wrangle using SQL-like criteria, such as `column1 = 123 OR column2 = 'abc'`. | string | — | No |
-| `where_params` | Values used with `where` for parameterized criteria. Uses SQLite placeholder syntax such as `?` or `:name`. | array, object | — | No |
-
-</div>
-
-Required follows the recipe schema. Default records the Python argument default;
-a schema may require an argument even when Python provides a default.
-
-</details>
-
 <details className="ww-field-disclosure">
 
 <summary>Access</summary>
@@ -1555,116 +1555,6 @@ Extract data from the input using a DIY or bespoke extraction wrangle. Can be pe
 :::info
 Non-regex pattern matching extracts whole-word matches separated by word boundaries. Word boundaries include anything that is not a letter, number, or underscore.
 :::
-
-<details className="ww-field-disclosure">
-
-<summary>Complete configuration schema</summary>
-
-Schema source: upstream-docstring. Conditional and cross-parameter
-rules below apply in addition to the parameter table. References resolve against
-the [complete recipe schema](/schemas/recipes/registry/schema.json).
-
-
-
-```json
-{
-  "type": "object",
-  "catalog_id": "25",
-  "status": "active",
-  "description": "Extract data from the input using a DIY or bespoke extraction wrangle. Requires WrangleWorks Account and Subscription.",
-  "required": [
-    "input",
-    "model_id"
-  ],
-  "properties": {
-    "input": {
-      "type": [
-        "string",
-        "integer",
-        "array"
-      ],
-      "description": "Name or list of input columns."
-    },
-    "output": {
-      "type": [
-        "string",
-        "array"
-      ],
-      "description": "Name or list of output columns"
-    },
-    "model_id": {
-      "type": [
-        "string",
-        "array"
-      ],
-      "description": "The ID of the wrangle to use"
-    },
-    "use_labels": {
-      "type": "boolean",
-      "description": "Use Labels in the extract output {label: value}"
-    },
-    "first_element": {
-      "type": "boolean",
-      "description": "Get the first element from results"
-    },
-    "case_sensitive": {
-      "type": "boolean",
-      "description": "Allows the wrangle to be case sensitive if set to True, default is False."
-    },
-    "extract_raw": {
-      "type": "boolean",
-      "description": "Extract the raw data from the wrangle"
-    },
-    "use_spellcheck": {
-      "type": "boolean",
-      "description": "Use spellcheck to also find minor mispellings compared to the reference data"
-    },
-    "sort": {
-      "type": "string",
-      "description": "Sort the results",
-      "enum": [
-        "training_order",
-        "input_order",
-        "longest",
-        "shortest",
-        "alphabetical",
-        "reverse_alphabetical",
-        "ascending",
-        "descending"
-      ]
-    },
-    "output_format": {
-      "type": "string",
-      "description": "Format of the extract output",
-      "enum": [
-        "list",
-        "dictionary",
-        "columns",
-        "concatenate"
-      ]
-    },
-    "char": {
-      "type": "string",
-      "description": "Character to use when output_format is concatenate"
-    },
-    "include_empty_labels": {
-      "type": "boolean",
-      "description": "Include labels with no found values in the output when using use_labels=True"
-    },
-    "if": {
-      "$ref": "#/$defs/wrangles/commonProperties/if"
-    },
-    "where": {
-      "$ref": "#/$defs/wrangles/commonProperties/where"
-    },
-    "where_params": {
-      "$ref": "#/$defs/wrangles/commonProperties/where_params"
-    }
-  }
-}
-```
-
-</details>
 
 ### Examples
 
@@ -1810,6 +1700,116 @@ a schema may require an argument even when Python provides a default.
 
 <details className="ww-field-disclosure">
 
+<summary>JSON schema</summary>
+
+Schema source: upstream-docstring. Conditional and cross-parameter
+rules below apply in addition to the parameter table. References resolve against
+the [complete recipe schema](/schemas/recipes/registry/schema.json).
+
+
+
+```json
+{
+  "type": "object",
+  "catalog_id": "25",
+  "status": "active",
+  "description": "Extract data from the input using a DIY or bespoke extraction wrangle. Requires WrangleWorks Account and Subscription.",
+  "required": [
+    "input",
+    "model_id"
+  ],
+  "properties": {
+    "input": {
+      "type": [
+        "string",
+        "integer",
+        "array"
+      ],
+      "description": "Name or list of input columns."
+    },
+    "output": {
+      "type": [
+        "string",
+        "array"
+      ],
+      "description": "Name or list of output columns"
+    },
+    "model_id": {
+      "type": [
+        "string",
+        "array"
+      ],
+      "description": "The ID of the wrangle to use"
+    },
+    "use_labels": {
+      "type": "boolean",
+      "description": "Use Labels in the extract output {label: value}"
+    },
+    "first_element": {
+      "type": "boolean",
+      "description": "Get the first element from results"
+    },
+    "case_sensitive": {
+      "type": "boolean",
+      "description": "Allows the wrangle to be case sensitive if set to True, default is False."
+    },
+    "extract_raw": {
+      "type": "boolean",
+      "description": "Extract the raw data from the wrangle"
+    },
+    "use_spellcheck": {
+      "type": "boolean",
+      "description": "Use spellcheck to also find minor mispellings compared to the reference data"
+    },
+    "sort": {
+      "type": "string",
+      "description": "Sort the results",
+      "enum": [
+        "training_order",
+        "input_order",
+        "longest",
+        "shortest",
+        "alphabetical",
+        "reverse_alphabetical",
+        "ascending",
+        "descending"
+      ]
+    },
+    "output_format": {
+      "type": "string",
+      "description": "Format of the extract output",
+      "enum": [
+        "list",
+        "dictionary",
+        "columns",
+        "concatenate"
+      ]
+    },
+    "char": {
+      "type": "string",
+      "description": "Character to use when output_format is concatenate"
+    },
+    "include_empty_labels": {
+      "type": "boolean",
+      "description": "Include labels with no found values in the output when using use_labels=True"
+    },
+    "if": {
+      "$ref": "#/$defs/wrangles/commonProperties/if"
+    },
+    "where": {
+      "$ref": "#/$defs/wrangles/commonProperties/where"
+    },
+    "where_params": {
+      "$ref": "#/$defs/wrangles/commonProperties/where_params"
+    }
+  }
+}
+```
+
+</details>
+
+<details className="ww-field-disclosure">
+
 <summary>Access</summary>
 
 | Requirement | Value |
@@ -1854,9 +1854,64 @@ a schema may require an argument even when Python provides a default.
 
 Extract date properties from a date, such as day, month, year, weekday, or quarter.
 
+### Examples
+
+```yaml
+wrangles:
+  - extract.date_properties:
+      input: Date
+      output: Output
+      property: month_name
+```
+
+<div className="ww-sample-grid">
+
+<div className="ww-sample-panel ww-sample-panel--input" data-sample-role="input">
+
+| Date |
+| --- |
+| 1992-08-13 00:00:00 |
+
+</div>
+
+<div className="ww-sample-panel ww-sample-panel--output" data-sample-role="output">
+
+| Output |
+| --- |
+| August |
+
+</div>
+
+</div>
+
 <details className="ww-field-disclosure">
 
-<summary>Complete configuration schema</summary>
+<summary>Parameters</summary>
+
+<div className="ww-parameters-table">
+
+| Name | Description | Accepted Values | Default | Required |
+| --- | --- | --- | --- | --- |
+| <span className="ww-param-group-label">I/O</span> |  |  |  |  |
+| `input` | Name of the input column | string, integer, array | — | Yes |
+| `output` | Name of the output columns | string, array | `null` | No |
+| <span className="ww-param-group-label">Options</span> |  |  |  |  |
+| `property` | Property to extract from date | string; one of:<ul className="ww-param-enum-values"><li>day</li><li>day_of_year</li><li>month</li><li>month_name</li><li>weekday</li><li>week_day_name</li><li>week_year</li><li>quarter</li></ul> | — | Yes |
+| <span className="ww-param-group-label">Conditions</span> |  |  |  |  |
+| `if` | Condition that determines whether the wrangle runs as a whole. Recipe variables may be referenced with `${variable}`. | string | — | No |
+| `where` | Filter rows before applying the wrangle using SQL-like criteria, such as `column1 = 123 OR column2 = 'abc'`. | string | — | No |
+| `where_params` | Values used with `where` for parameterized criteria. Uses SQLite placeholder syntax such as `?` or `:name`. | array, object | — | No |
+
+</div>
+
+Required follows the recipe schema. Default records the Python argument default;
+a schema may require an argument even when Python provides a default.
+
+</details>
+
+<details className="ww-field-disclosure">
+
+<summary>JSON schema</summary>
 
 Schema source: upstream-docstring. Conditional and cross-parameter
 rules below apply in addition to the parameter table. References resolve against
@@ -1920,61 +1975,6 @@ the [complete recipe schema](/schemas/recipes/registry/schema.json).
 
 </details>
 
-### Examples
-
-```yaml
-wrangles:
-  - extract.date_properties:
-      input: Date
-      output: Output
-      property: month_name
-```
-
-<div className="ww-sample-grid">
-
-<div className="ww-sample-panel ww-sample-panel--input" data-sample-role="input">
-
-| Date |
-| --- |
-| 1992-08-13 00:00:00 |
-
-</div>
-
-<div className="ww-sample-panel ww-sample-panel--output" data-sample-role="output">
-
-| Output |
-| --- |
-| August |
-
-</div>
-
-</div>
-
-<details className="ww-field-disclosure">
-
-<summary>Parameters</summary>
-
-<div className="ww-parameters-table">
-
-| Name | Description | Accepted Values | Default | Required |
-| --- | --- | --- | --- | --- |
-| <span className="ww-param-group-label">I/O</span> |  |  |  |  |
-| `input` | Name of the input column | string, integer, array | — | Yes |
-| `output` | Name of the output columns | string, array | `null` | No |
-| <span className="ww-param-group-label">Options</span> |  |  |  |  |
-| `property` | Property to extract from date | string; one of:<ul className="ww-param-enum-values"><li>day</li><li>day_of_year</li><li>month</li><li>month_name</li><li>weekday</li><li>week_day_name</li><li>week_year</li><li>quarter</li></ul> | — | Yes |
-| <span className="ww-param-group-label">Conditions</span> |  |  |  |  |
-| `if` | Condition that determines whether the wrangle runs as a whole. Recipe variables may be referenced with `${variable}`. | string | — | No |
-| `where` | Filter rows before applying the wrangle using SQL-like criteria, such as `column1 = 123 OR column2 = 'abc'`. | string | — | No |
-| `where_params` | Values used with `where` for parameterized criteria. Uses SQLite placeholder syntax such as `?` or `:name`. | array, object | — | No |
-
-</div>
-
-Required follows the recipe schema. Default records the Python argument default;
-a schema may require an argument even when Python provides a default.
-
-</details>
-
 <details className="ww-field-disclosure">
 
 <summary>Access</summary>
@@ -2021,9 +2021,66 @@ a schema may require an argument even when Python provides a default.
 
 Extract date range frequency from two dates.
 
+### Examples
+
+```yaml
+wrangles:
+  - extract.date_range:
+      start_time: Start
+      end_time: End
+      output: Output
+      range: months
+```
+
+<div className="ww-sample-grid">
+
+<div className="ww-sample-panel ww-sample-panel--input" data-sample-role="input">
+
+| Start | End |
+| --- | --- |
+| 1992-08-13 00:00:00 | 2023-08-13 00:00:00 |
+
+</div>
+
+<div className="ww-sample-panel ww-sample-panel--output" data-sample-role="output">
+
+| Output |
+| --- |
+| 371 |
+
+</div>
+
+</div>
+
 <details className="ww-field-disclosure">
 
-<summary>Complete configuration schema</summary>
+<summary>Parameters</summary>
+
+<div className="ww-parameters-table">
+
+| Name | Description | Accepted Values | Default | Required |
+| --- | --- | --- | --- | --- |
+| <span className="ww-param-group-label">I/O</span> |  |  |  |  |
+| `start_time` | Name of the start date column | string | — | Yes |
+| `end_time` | Name of the end date column | string | — | Yes |
+| `output` | Name of the output column | string | — | Yes |
+| <span className="ww-param-group-label">Options</span> |  |  |  |  |
+| `range` | Type of frequency to count | string; one of:<ul className="ww-param-enum-values"><li>business days</li><li>days</li><li>weeks</li><li>months</li><li>semi months</li><li>business month ends</li><li>month starts</li><li>semi month starts</li><li>business month starts</li><li>quarters</li><li>quarter starts</li><li>years</li><li>business hours</li><li>hours</li><li>minutes</li><li>seconds</li><li>milliseconds</li></ul> | `"day"` | Yes |
+| <span className="ww-param-group-label">Conditions</span> |  |  |  |  |
+| `if` | Condition that determines whether the wrangle runs as a whole. Recipe variables may be referenced with `${variable}`. | string | — | No |
+| `where` | Filter rows before applying the wrangle using SQL-like criteria, such as `column1 = 123 OR column2 = 'abc'`. | string | — | No |
+| `where_params` | Values used with `where` for parameterized criteria. Uses SQLite placeholder syntax such as `?` or `:name`. | array, object | — | No |
+
+</div>
+
+Required follows the recipe schema. Default records the Python argument default;
+a schema may require an argument even when Python provides a default.
+
+</details>
+
+<details className="ww-field-disclosure">
+
+<summary>JSON schema</summary>
 
 Schema source: upstream-docstring. Conditional and cross-parameter
 rules below apply in addition to the parameter table. References resolve against
@@ -2095,63 +2152,6 @@ the [complete recipe schema](/schemas/recipes/registry/schema.json).
 
 </details>
 
-### Examples
-
-```yaml
-wrangles:
-  - extract.date_range:
-      start_time: Start
-      end_time: End
-      output: Output
-      range: months
-```
-
-<div className="ww-sample-grid">
-
-<div className="ww-sample-panel ww-sample-panel--input" data-sample-role="input">
-
-| Start | End |
-| --- | --- |
-| 1992-08-13 00:00:00 | 2023-08-13 00:00:00 |
-
-</div>
-
-<div className="ww-sample-panel ww-sample-panel--output" data-sample-role="output">
-
-| Output |
-| --- |
-| 371 |
-
-</div>
-
-</div>
-
-<details className="ww-field-disclosure">
-
-<summary>Parameters</summary>
-
-<div className="ww-parameters-table">
-
-| Name | Description | Accepted Values | Default | Required |
-| --- | --- | --- | --- | --- |
-| <span className="ww-param-group-label">I/O</span> |  |  |  |  |
-| `start_time` | Name of the start date column | string | — | Yes |
-| `end_time` | Name of the end date column | string | — | Yes |
-| `output` | Name of the output column | string | — | Yes |
-| <span className="ww-param-group-label">Options</span> |  |  |  |  |
-| `range` | Type of frequency to count | string; one of:<ul className="ww-param-enum-values"><li>business days</li><li>days</li><li>weeks</li><li>months</li><li>semi months</li><li>business month ends</li><li>month starts</li><li>semi month starts</li><li>business month starts</li><li>quarters</li><li>quarter starts</li><li>years</li><li>business hours</li><li>hours</li><li>minutes</li><li>seconds</li><li>milliseconds</li></ul> | `"day"` | Yes |
-| <span className="ww-param-group-label">Conditions</span> |  |  |  |  |
-| `if` | Condition that determines whether the wrangle runs as a whole. Recipe variables may be referenced with `${variable}`. | string | — | No |
-| `where` | Filter rows before applying the wrangle using SQL-like criteria, such as `column1 = 123 OR column2 = 'abc'`. | string | — | No |
-| `where_params` | Values used with `where` for parameterized criteria. Uses SQLite placeholder syntax such as `?` or `:name`. | array, object | — | No |
-
-</div>
-
-Required follows the recipe schema. Default records the Python argument default;
-a schema may require an argument even when Python provides a default.
-
-</details>
-
 <details className="ww-field-disclosure">
 
 <summary>Access</summary>
@@ -2197,79 +2197,6 @@ a schema may require an argument even when Python provides a default.
 ## HTML <CopyableCode value="extract.html" /> {#html}
 
 Extract text and links from HTML elements. Requires WrangleWorks Account.
-
-<details className="ww-field-disclosure">
-
-<summary>Complete configuration schema</summary>
-
-Schema source: upstream-docstring. Conditional and cross-parameter
-rules below apply in addition to the parameter table. References resolve against
-the [complete recipe schema](/schemas/recipes/registry/schema.json).
-
-
-
-```json
-{
-  "type": "object",
-  "catalog_id": "28",
-  "status": "active",
-  "description": "Extract elements from strings containing html. Requires WrangleWorks Account.",
-  "required": [
-    "input",
-    "output",
-    "data_type"
-  ],
-  "properties": {
-    "input": {
-      "type": [
-        "string",
-        "integer",
-        "array"
-      ],
-      "description": "Name or list of input columns."
-    },
-    "output": {
-      "type": [
-        "string",
-        "array"
-      ],
-      "description": "Name or list of output columns"
-    },
-    "data_type": {
-      "type": "string",
-      "description": "The type of data to extract",
-      "enum": [
-        "text",
-        "links"
-      ]
-    },
-    "output_format": {
-      "type": "string",
-      "description": "Format of the extract output",
-      "enum": [
-        "list",
-        "columns",
-        "concatenate"
-      ]
-    },
-    "char": {
-      "type": "string",
-      "description": "Character to use when output_format is concatenate"
-    },
-    "if": {
-      "$ref": "#/$defs/wrangles/commonProperties/if"
-    },
-    "where": {
-      "$ref": "#/$defs/wrangles/commonProperties/where"
-    },
-    "where_params": {
-      "$ref": "#/$defs/wrangles/commonProperties/where_params"
-    }
-  }
-}
-```
-
-</details>
 
 ### Examples
 
@@ -2363,6 +2290,79 @@ a schema may require an argument even when Python provides a default.
 
 <details className="ww-field-disclosure">
 
+<summary>JSON schema</summary>
+
+Schema source: upstream-docstring. Conditional and cross-parameter
+rules below apply in addition to the parameter table. References resolve against
+the [complete recipe schema](/schemas/recipes/registry/schema.json).
+
+
+
+```json
+{
+  "type": "object",
+  "catalog_id": "28",
+  "status": "active",
+  "description": "Extract elements from strings containing html. Requires WrangleWorks Account.",
+  "required": [
+    "input",
+    "output",
+    "data_type"
+  ],
+  "properties": {
+    "input": {
+      "type": [
+        "string",
+        "integer",
+        "array"
+      ],
+      "description": "Name or list of input columns."
+    },
+    "output": {
+      "type": [
+        "string",
+        "array"
+      ],
+      "description": "Name or list of output columns"
+    },
+    "data_type": {
+      "type": "string",
+      "description": "The type of data to extract",
+      "enum": [
+        "text",
+        "links"
+      ]
+    },
+    "output_format": {
+      "type": "string",
+      "description": "Format of the extract output",
+      "enum": [
+        "list",
+        "columns",
+        "concatenate"
+      ]
+    },
+    "char": {
+      "type": "string",
+      "description": "Character to use when output_format is concatenate"
+    },
+    "if": {
+      "$ref": "#/$defs/wrangles/commonProperties/if"
+    },
+    "where": {
+      "$ref": "#/$defs/wrangles/commonProperties/where"
+    },
+    "where_params": {
+      "$ref": "#/$defs/wrangles/commonProperties/where_params"
+    }
+  }
+}
+```
+
+</details>
+
+<details className="ww-field-disclosure">
+
 <summary>Access</summary>
 
 | Requirement | Value |
@@ -2406,93 +2406,6 @@ a schema may require an argument even when Python provides a default.
 ## Properties <CopyableCode value="extract.properties" /> {#properties}
 
 Extract categorical properties from unstructured text, such as colours or materials. Requires WrangleWorks Account.
-
-<details className="ww-field-disclosure">
-
-<summary>Complete configuration schema</summary>
-
-Schema source: upstream-docstring. Conditional and cross-parameter
-rules below apply in addition to the parameter table. References resolve against
-the [complete recipe schema](/schemas/recipes/registry/schema.json).
-
-
-
-```json
-{
-  "type": "object",
-  "catalog_id": "29",
-  "status": "active",
-  "description": "Extract text properties from the input. Requires WrangleWorks Account.",
-  "required": [
-    "input",
-    "output"
-  ],
-  "properties": {
-    "input": {
-      "type": [
-        "string",
-        "integer",
-        "array"
-      ],
-      "description": "Name of the input column"
-    },
-    "output": {
-      "type": [
-        "string",
-        "array"
-      ],
-      "description": "Name of the output columns"
-    },
-    "property_type": {
-      "type": "string",
-      "description": "The specific type of properties to extract",
-      "enum": [
-        "Colours",
-        "Materials",
-        "Shapes",
-        "Standards"
-      ]
-    },
-    "return_data_type": {
-      "type": "string",
-      "description": "Legacy format option. Prefer output_format.",
-      "enum": [
-        "list",
-        "string"
-      ]
-    },
-    "first_element": {
-      "type": "boolean",
-      "description": "Get the first element from results"
-    },
-    "output_format": {
-      "type": "string",
-      "description": "Format of the extract output",
-      "enum": [
-        "list",
-        "dictionary",
-        "columns",
-        "concatenate"
-      ]
-    },
-    "char": {
-      "type": "string",
-      "description": "Character to use when output_format is concatenate"
-    },
-    "if": {
-      "$ref": "#/$defs/wrangles/commonProperties/if"
-    },
-    "where": {
-      "$ref": "#/$defs/wrangles/commonProperties/where"
-    },
-    "where_params": {
-      "$ref": "#/$defs/wrangles/commonProperties/where_params"
-    }
-  }
-}
-```
-
-</details>
 
 ### Examples
 
@@ -2585,6 +2498,93 @@ a schema may require an argument even when Python provides a default.
 
 <details className="ww-field-disclosure">
 
+<summary>JSON schema</summary>
+
+Schema source: upstream-docstring. Conditional and cross-parameter
+rules below apply in addition to the parameter table. References resolve against
+the [complete recipe schema](/schemas/recipes/registry/schema.json).
+
+
+
+```json
+{
+  "type": "object",
+  "catalog_id": "29",
+  "status": "active",
+  "description": "Extract text properties from the input. Requires WrangleWorks Account.",
+  "required": [
+    "input",
+    "output"
+  ],
+  "properties": {
+    "input": {
+      "type": [
+        "string",
+        "integer",
+        "array"
+      ],
+      "description": "Name of the input column"
+    },
+    "output": {
+      "type": [
+        "string",
+        "array"
+      ],
+      "description": "Name of the output columns"
+    },
+    "property_type": {
+      "type": "string",
+      "description": "The specific type of properties to extract",
+      "enum": [
+        "Colours",
+        "Materials",
+        "Shapes",
+        "Standards"
+      ]
+    },
+    "return_data_type": {
+      "type": "string",
+      "description": "Legacy format option. Prefer output_format.",
+      "enum": [
+        "list",
+        "string"
+      ]
+    },
+    "first_element": {
+      "type": "boolean",
+      "description": "Get the first element from results"
+    },
+    "output_format": {
+      "type": "string",
+      "description": "Format of the extract output",
+      "enum": [
+        "list",
+        "dictionary",
+        "columns",
+        "concatenate"
+      ]
+    },
+    "char": {
+      "type": "string",
+      "description": "Character to use when output_format is concatenate"
+    },
+    "if": {
+      "$ref": "#/$defs/wrangles/commonProperties/if"
+    },
+    "where": {
+      "$ref": "#/$defs/wrangles/commonProperties/where"
+    },
+    "where_params": {
+      "$ref": "#/$defs/wrangles/commonProperties/where_params"
+    }
+  }
+}
+```
+
+</details>
+
+<details className="ww-field-disclosure">
+
 <summary>Access</summary>
 
 | Requirement | Value |
@@ -2628,84 +2628,6 @@ a schema may require an argument even when Python provides a default.
 ## Regex <CopyableCode value="extract.regex" /> {#regex}
 
 Extract single values, matches, or specific capture groups using regex.
-
-<details className="ww-field-disclosure">
-
-<summary>Complete configuration schema</summary>
-
-Schema source: upstream-docstring. Conditional and cross-parameter
-rules below apply in addition to the parameter table. References resolve against
-the [complete recipe schema](/schemas/recipes/registry/schema.json).
-
-
-
-```json
-{
-  "type": "object",
-  "catalog_id": "30",
-  "status": "active",
-  "description": "Extract matches or specific capture groups using regex",
-  "additionalProperties": false,
-  "required": [
-    "input",
-    "output",
-    "find"
-  ],
-  "properties": {
-    "input": {
-      "type": [
-        "string",
-        "integer",
-        "array"
-      ],
-      "description": "Name of the input column(s)."
-    },
-    "output": {
-      "type": [
-        "string",
-        "array"
-      ],
-      "description": "Name of the output column(s)."
-    },
-    "find": {
-      "type": "string",
-      "description": "Pattern to find using regex"
-    },
-    "output_pattern": {
-      "type": "string",
-      "description": "Specifies the format to output matches and specific capture groups using backreferences (e.g., `\\1`, `\\2`). Default is to return entire matches.\n\n**Example**: For a regex pattern `r'(\\d+)\\s(\\w+)'` and `output_pattern = '\\2 \\1'`, with input `'120 volt'`, the output would be `'volt 120'`.\n"
-    },
-    "first_element": {
-      "type": "boolean",
-      "description": "Get the first element from results"
-    },
-    "output_format": {
-      "type": "string",
-      "description": "Format of the extract output",
-      "enum": [
-        "list",
-        "columns",
-        "concatenate"
-      ]
-    },
-    "char": {
-      "type": "string",
-      "description": "Character to use when output_format is concatenate"
-    },
-    "if": {
-      "$ref": "#/$defs/wrangles/commonProperties/if"
-    },
-    "where": {
-      "$ref": "#/$defs/wrangles/commonProperties/where"
-    },
-    "where_params": {
-      "$ref": "#/$defs/wrangles/commonProperties/where_params"
-    }
-  }
-}
-```
-
-</details>
 
 ### Examples
 
@@ -2801,6 +2723,84 @@ wrangles:
 
 Required follows the recipe schema. Default records the Python argument default;
 a schema may require an argument even when Python provides a default.
+
+</details>
+
+<details className="ww-field-disclosure">
+
+<summary>JSON schema</summary>
+
+Schema source: upstream-docstring. Conditional and cross-parameter
+rules below apply in addition to the parameter table. References resolve against
+the [complete recipe schema](/schemas/recipes/registry/schema.json).
+
+
+
+```json
+{
+  "type": "object",
+  "catalog_id": "30",
+  "status": "active",
+  "description": "Extract matches or specific capture groups using regex",
+  "additionalProperties": false,
+  "required": [
+    "input",
+    "output",
+    "find"
+  ],
+  "properties": {
+    "input": {
+      "type": [
+        "string",
+        "integer",
+        "array"
+      ],
+      "description": "Name of the input column(s)."
+    },
+    "output": {
+      "type": [
+        "string",
+        "array"
+      ],
+      "description": "Name of the output column(s)."
+    },
+    "find": {
+      "type": "string",
+      "description": "Pattern to find using regex"
+    },
+    "output_pattern": {
+      "type": "string",
+      "description": "Specifies the format to output matches and specific capture groups using backreferences (e.g., `\\1`, `\\2`). Default is to return entire matches.\n\n**Example**: For a regex pattern `r'(\\d+)\\s(\\w+)'` and `output_pattern = '\\2 \\1'`, with input `'120 volt'`, the output would be `'volt 120'`.\n"
+    },
+    "first_element": {
+      "type": "boolean",
+      "description": "Get the first element from results"
+    },
+    "output_format": {
+      "type": "string",
+      "description": "Format of the extract output",
+      "enum": [
+        "list",
+        "columns",
+        "concatenate"
+      ]
+    },
+    "char": {
+      "type": "string",
+      "description": "Character to use when output_format is concatenate"
+    },
+    "if": {
+      "$ref": "#/$defs/wrangles/commonProperties/if"
+    },
+    "where": {
+      "$ref": "#/$defs/wrangles/commonProperties/where"
+    },
+    "where_params": {
+      "$ref": "#/$defs/wrangles/commonProperties/where_params"
+    }
+  }
+}
+```
 
 </details>
 

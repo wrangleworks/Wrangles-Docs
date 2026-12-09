@@ -14,47 +14,6 @@ import CopyableCode from '@site/src/components/CopyableCode';
 
 Transpose a dataframe.
 
-<details className="ww-field-disclosure">
-
-<summary>Complete configuration schema</summary>
-
-Schema source: upstream-docstring. Conditional and cross-parameter
-rules below apply in addition to the parameter table. References resolve against
-the [complete recipe schema](/schemas/recipes/registry/schema.json).
-
-Compatibility correction: Normalize schema type null to null.
-
-```json
-{
-  "type": "object",
-  "catalog_id": "97",
-  "status": "active",
-  "description": "Transpose the DataFrame (swap columns to rows)",
-  "additionalProperties": false,
-  "properties": {
-    "header_column": {
-      "type": [
-        "string",
-        "integer",
-        "null"
-      ],
-      "description": "Name or position of the column that will be used as the column headings for the transposed DataFrame. Default 0 (first column). Use header_column = null to not use any column as header."
-    },
-    "if": {
-      "$ref": "#/$defs/wrangles/commonProperties/if"
-    },
-    "where": {
-      "$ref": "#/$defs/wrangles/commonProperties/where_special"
-    },
-    "where_params": {
-      "$ref": "#/$defs/wrangles/commonProperties/where_params"
-    }
-  }
-}
-```
-
-</details>
-
 ## Examples
 
 :::note
@@ -111,6 +70,47 @@ wrangles:
 
 Required follows the recipe schema. Default records the Python argument default;
 a schema may require an argument even when Python provides a default.
+
+</details>
+
+<details className="ww-field-disclosure">
+
+<summary>JSON schema</summary>
+
+Schema source: upstream-docstring. Conditional and cross-parameter
+rules below apply in addition to the parameter table. References resolve against
+the [complete recipe schema](/schemas/recipes/registry/schema.json).
+
+Compatibility correction: Normalize schema type null to null.
+
+```json
+{
+  "type": "object",
+  "catalog_id": "97",
+  "status": "active",
+  "description": "Transpose the DataFrame (swap columns to rows)",
+  "additionalProperties": false,
+  "properties": {
+    "header_column": {
+      "type": [
+        "string",
+        "integer",
+        "null"
+      ],
+      "description": "Name or position of the column that will be used as the column headings for the transposed DataFrame. Default 0 (first column). Use header_column = null to not use any column as header."
+    },
+    "if": {
+      "$ref": "#/$defs/wrangles/commonProperties/if"
+    },
+    "where": {
+      "$ref": "#/$defs/wrangles/commonProperties/where_special"
+    },
+    "where_params": {
+      "$ref": "#/$defs/wrangles/commonProperties/where_params"
+    }
+  }
+}
+```
 
 </details>
 

@@ -14,73 +14,6 @@ import CopyableCode from '@site/src/components/CopyableCode';
 
 Apply a series of wrangles to the individual elements of one or more lists.
 
-<details className="ww-field-disclosure">
-
-<summary>Complete configuration schema</summary>
-
-Schema source: upstream-docstring. Conditional and cross-parameter
-rules below apply in addition to the parameter table. References resolve against
-the [complete recipe schema](/schemas/recipes/registry/schema.json).
-
-
-
-```json
-{
-  "type": "object",
-  "catalog_id": "69",
-  "status": "active",
-  "description": "Apply a series of wrangles to column(s) containing lists. The wrangles will be applied to each element in the list and the results will be returned back as a list.",
-  "additionalProperties": false,
-  "required": [
-    "input",
-    "wrangles"
-  ],
-  "properties": {
-    "input": {
-      "type": [
-        "string",
-        "integer",
-        "array"
-      ],
-      "description": "The column(s) containing the list(s) that the wrangles will be applied to the elements of."
-    },
-    "propagate": {
-      "type": [
-        "string",
-        "array"
-      ],
-      "description": "Limit the column(s) that will be available to the wrangles and replicated for each element. If not specified, all columns will be propogated. This may be useful to limit the memory use for large datasets."
-    },
-    "output": {
-      "type": [
-        "string",
-        "array"
-      ],
-      "description": "Output of the wrangles to save back to the dataframe."
-    },
-    "wrangles": {
-      "type": "array",
-      "description": "List of wrangles to apply",
-      "minItems": 1,
-      "items": {
-        "$ref": "#/$defs/wrangles/items"
-      }
-    },
-    "if": {
-      "$ref": "#/$defs/wrangles/commonProperties/if"
-    },
-    "where": {
-      "$ref": "#/$defs/wrangles/commonProperties/where"
-    },
-    "where_params": {
-      "$ref": "#/$defs/wrangles/commonProperties/where_params"
-    }
-  }
-}
-```
-
-</details>
-
 ## Examples
 
 This example applies `convert.case` to each string in a list, where the wrangle would not normally operate on the list as a whole.
@@ -144,6 +77,73 @@ wrangles:
 
 Required follows the recipe schema. Default records the Python argument default;
 a schema may require an argument even when Python provides a default.
+
+</details>
+
+<details className="ww-field-disclosure">
+
+<summary>JSON schema</summary>
+
+Schema source: upstream-docstring. Conditional and cross-parameter
+rules below apply in addition to the parameter table. References resolve against
+the [complete recipe schema](/schemas/recipes/registry/schema.json).
+
+
+
+```json
+{
+  "type": "object",
+  "catalog_id": "69",
+  "status": "active",
+  "description": "Apply a series of wrangles to column(s) containing lists. The wrangles will be applied to each element in the list and the results will be returned back as a list.",
+  "additionalProperties": false,
+  "required": [
+    "input",
+    "wrangles"
+  ],
+  "properties": {
+    "input": {
+      "type": [
+        "string",
+        "integer",
+        "array"
+      ],
+      "description": "The column(s) containing the list(s) that the wrangles will be applied to the elements of."
+    },
+    "propagate": {
+      "type": [
+        "string",
+        "array"
+      ],
+      "description": "Limit the column(s) that will be available to the wrangles and replicated for each element. If not specified, all columns will be propogated. This may be useful to limit the memory use for large datasets."
+    },
+    "output": {
+      "type": [
+        "string",
+        "array"
+      ],
+      "description": "Output of the wrangles to save back to the dataframe."
+    },
+    "wrangles": {
+      "type": "array",
+      "description": "List of wrangles to apply",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/wrangles/items"
+      }
+    },
+    "if": {
+      "$ref": "#/$defs/wrangles/commonProperties/if"
+    },
+    "where": {
+      "$ref": "#/$defs/wrangles/commonProperties/where"
+    },
+    "where_params": {
+      "$ref": "#/$defs/wrangles/commonProperties/where_params"
+    }
+  }
+}
+```
 
 </details>
 

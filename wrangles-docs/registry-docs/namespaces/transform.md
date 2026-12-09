@@ -21,58 +21,6 @@ Transform wrangles, with recipe examples, parameters, and behavior.
 
 Create a copy of columns in a dataframe.
 
-<details className="ww-field-disclosure">
-
-<summary>Complete configuration schema</summary>
-
-Schema source: upstream-docstring. Conditional and cross-parameter
-rules below apply in addition to the parameter table. References resolve against
-the [complete recipe schema](/schemas/recipes/registry/schema.json).
-
-
-
-```json
-{
-  "type": "object",
-  "catalog_id": "74",
-  "status": "active",
-  "description": "Make a copy of a column or a list of columns",
-  "additionalProperties": false,
-  "required": [
-    "input",
-    "output"
-  ],
-  "properties": {
-    "input": {
-      "type": [
-        "string",
-        "integer",
-        "array"
-      ],
-      "description": "Name of the input columns or columns"
-    },
-    "output": {
-      "type": [
-        "string",
-        "array"
-      ],
-      "description": "Name of the output columns or columns"
-    },
-    "if": {
-      "$ref": "#/$defs/wrangles/commonProperties/if"
-    },
-    "where": {
-      "$ref": "#/$defs/wrangles/commonProperties/where"
-    },
-    "where_params": {
-      "$ref": "#/$defs/wrangles/commonProperties/where_params"
-    }
-  }
-}
-```
-
-</details>
-
 ### Examples
 
 ```yaml
@@ -165,6 +113,58 @@ a schema may require an argument even when Python provides a default.
 
 <details className="ww-field-disclosure">
 
+<summary>JSON schema</summary>
+
+Schema source: upstream-docstring. Conditional and cross-parameter
+rules below apply in addition to the parameter table. References resolve against
+the [complete recipe schema](/schemas/recipes/registry/schema.json).
+
+
+
+```json
+{
+  "type": "object",
+  "catalog_id": "74",
+  "status": "active",
+  "description": "Make a copy of a column or a list of columns",
+  "additionalProperties": false,
+  "required": [
+    "input",
+    "output"
+  ],
+  "properties": {
+    "input": {
+      "type": [
+        "string",
+        "integer",
+        "array"
+      ],
+      "description": "Name of the input columns or columns"
+    },
+    "output": {
+      "type": [
+        "string",
+        "array"
+      ],
+      "description": "Name of the output columns or columns"
+    },
+    "if": {
+      "$ref": "#/$defs/wrangles/commonProperties/if"
+    },
+    "where": {
+      "$ref": "#/$defs/wrangles/commonProperties/where"
+    },
+    "where_params": {
+      "$ref": "#/$defs/wrangles/commonProperties/where_params"
+    }
+  }
+}
+```
+
+</details>
+
+<details className="ww-field-disclosure">
+
 <summary>Access</summary>
 
 | Requirement | Value |
@@ -208,52 +208,6 @@ a schema may require an argument even when Python provides a default.
 ## Reindex <CopyableCode value="reindex" /> {#reindex}
 
 Conform a DataFrame to a new index with optional filling logic.
-
-<details className="ww-field-disclosure">
-
-<summary>Complete configuration schema</summary>
-
-Schema source: upstream-docstring. Conditional and cross-parameter
-rules below apply in addition to the parameter table. References resolve against
-the [complete recipe schema](/schemas/recipes/registry/schema.json).
-
-
-
-```json
-{
-  "type": "object",
-  "catalog_id": "87",
-  "status": "active",
-  "description": "Changes the row labels and column labels of a DataFrame.",
-  "additionalProperties": false,
-  "properties": {
-    "labels": {
-      "type": "array",
-      "description": "New labels / index to conform the axis specified by ‘axis’ to."
-    },
-    "index": {
-      "type": "array",
-      "description": "New labels for the index. Preferably an Index object to avoid duplicating data."
-    },
-    "columns": {
-      "type": "array",
-      "description": "New labels for the columns. Preferably an Index object to avoid duplicating data."
-    },
-    "axis": {
-      "type": [
-        "number",
-        "string"
-      ],
-      "description": "Axis to target. Can be either the axis name (‘index’, ‘columns’) or number (0, 1)."
-    },
-    "if": {
-      "$ref": "#/$defs/wrangles/commonProperties/if"
-    }
-  }
-}
-```
-
-</details>
 
 ### Examples
 
@@ -330,6 +284,52 @@ a schema may require an argument even when Python provides a default.
 
 <details className="ww-field-disclosure">
 
+<summary>JSON schema</summary>
+
+Schema source: upstream-docstring. Conditional and cross-parameter
+rules below apply in addition to the parameter table. References resolve against
+the [complete recipe schema](/schemas/recipes/registry/schema.json).
+
+
+
+```json
+{
+  "type": "object",
+  "catalog_id": "87",
+  "status": "active",
+  "description": "Changes the row labels and column labels of a DataFrame.",
+  "additionalProperties": false,
+  "properties": {
+    "labels": {
+      "type": "array",
+      "description": "New labels / index to conform the axis specified by ‘axis’ to."
+    },
+    "index": {
+      "type": "array",
+      "description": "New labels for the index. Preferably an Index object to avoid duplicating data."
+    },
+    "columns": {
+      "type": "array",
+      "description": "New labels for the columns. Preferably an Index object to avoid duplicating data."
+    },
+    "axis": {
+      "type": [
+        "number",
+        "string"
+      ],
+      "description": "Axis to target. Can be either the axis name (‘index’, ‘columns’) or number (0, 1)."
+    },
+    "if": {
+      "$ref": "#/$defs/wrangles/commonProperties/if"
+    }
+  }
+}
+```
+
+</details>
+
+<details className="ww-field-disclosure">
+
 <summary>Access</summary>
 
 | Requirement | Value |
@@ -373,55 +373,6 @@ a schema may require an argument even when Python provides a default.
 ## Rename <CopyableCode value="rename" /> {#rename}
 
 Rename a column or list of columns.
-
-<details className="ww-field-disclosure">
-
-<summary>Complete configuration schema</summary>
-
-Schema source: upstream-docstring. Conditional and cross-parameter
-rules below apply in addition to the parameter table. References resolve against
-the [complete recipe schema](/schemas/recipes/registry/schema.json).
-
-
-
-```json
-{
-  "type": "object",
-  "catalog_id": "89",
-  "status": "active",
-  "description": "Rename a column or list of columns.",
-  "properties": {
-    "input": {
-      "type": [
-        "string",
-        "integer",
-        "array"
-      ],
-      "description": "Name or list of input columns."
-    },
-    "output": {
-      "type": [
-        "string",
-        "array"
-      ],
-      "description": "Name or list of output columns."
-    },
-    "wrangles": {
-      "type": "array",
-      "description": "Use wrangles to transform the column names.\nThe input is named 'columns' and the final result\nmust also include the column named 'columns'.\nThis can only be used instead of the standard rename.",
-      "minItems": 1,
-      "items": {
-        "$ref": "#/$defs/wrangles/items"
-      }
-    },
-    "if": {
-      "$ref": "#/$defs/wrangles/commonProperties/if"
-    }
-  }
-}
-```
-
-</details>
 
 ### Examples
 
@@ -559,6 +510,55 @@ a schema may require an argument even when Python provides a default.
 
 <details className="ww-field-disclosure">
 
+<summary>JSON schema</summary>
+
+Schema source: upstream-docstring. Conditional and cross-parameter
+rules below apply in addition to the parameter table. References resolve against
+the [complete recipe schema](/schemas/recipes/registry/schema.json).
+
+
+
+```json
+{
+  "type": "object",
+  "catalog_id": "89",
+  "status": "active",
+  "description": "Rename a column or list of columns.",
+  "properties": {
+    "input": {
+      "type": [
+        "string",
+        "integer",
+        "array"
+      ],
+      "description": "Name or list of input columns."
+    },
+    "output": {
+      "type": [
+        "string",
+        "array"
+      ],
+      "description": "Name or list of output columns."
+    },
+    "wrangles": {
+      "type": "array",
+      "description": "Use wrangles to transform the column names.\nThe input is named 'columns' and the final result\nmust also include the column named 'columns'.\nThis can only be used instead of the standard rename.",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/wrangles/items"
+      }
+    },
+    "if": {
+      "$ref": "#/$defs/wrangles/commonProperties/if"
+    }
+  }
+}
+```
+
+</details>
+
+<details className="ww-field-disclosure">
+
 <summary>Access</summary>
 
 | Requirement | Value |
@@ -603,47 +603,6 @@ a schema may require an argument even when Python provides a default.
 ## Transpose <CopyableCode value="transpose" /> {#transpose}
 
 Transpose a dataframe.
-
-<details className="ww-field-disclosure">
-
-<summary>Complete configuration schema</summary>
-
-Schema source: upstream-docstring. Conditional and cross-parameter
-rules below apply in addition to the parameter table. References resolve against
-the [complete recipe schema](/schemas/recipes/registry/schema.json).
-
-Compatibility correction: Normalize schema type null to null.
-
-```json
-{
-  "type": "object",
-  "catalog_id": "97",
-  "status": "active",
-  "description": "Transpose the DataFrame (swap columns to rows)",
-  "additionalProperties": false,
-  "properties": {
-    "header_column": {
-      "type": [
-        "string",
-        "integer",
-        "null"
-      ],
-      "description": "Name or position of the column that will be used as the column headings for the transposed DataFrame. Default 0 (first column). Use header_column = null to not use any column as header."
-    },
-    "if": {
-      "$ref": "#/$defs/wrangles/commonProperties/if"
-    },
-    "where": {
-      "$ref": "#/$defs/wrangles/commonProperties/where_special"
-    },
-    "where_params": {
-      "$ref": "#/$defs/wrangles/commonProperties/where_params"
-    }
-  }
-}
-```
-
-</details>
 
 ### Examples
 
@@ -701,6 +660,47 @@ wrangles:
 
 Required follows the recipe schema. Default records the Python argument default;
 a schema may require an argument even when Python provides a default.
+
+</details>
+
+<details className="ww-field-disclosure">
+
+<summary>JSON schema</summary>
+
+Schema source: upstream-docstring. Conditional and cross-parameter
+rules below apply in addition to the parameter table. References resolve against
+the [complete recipe schema](/schemas/recipes/registry/schema.json).
+
+Compatibility correction: Normalize schema type null to null.
+
+```json
+{
+  "type": "object",
+  "catalog_id": "97",
+  "status": "active",
+  "description": "Transpose the DataFrame (swap columns to rows)",
+  "additionalProperties": false,
+  "properties": {
+    "header_column": {
+      "type": [
+        "string",
+        "integer",
+        "null"
+      ],
+      "description": "Name or position of the column that will be used as the column headings for the transposed DataFrame. Default 0 (first column). Use header_column = null to not use any column as header."
+    },
+    "if": {
+      "$ref": "#/$defs/wrangles/commonProperties/if"
+    },
+    "where": {
+      "$ref": "#/$defs/wrangles/commonProperties/where_special"
+    },
+    "where_params": {
+      "$ref": "#/$defs/wrangles/commonProperties/where_params"
+    }
+  }
+}
+```
 
 </details>
 

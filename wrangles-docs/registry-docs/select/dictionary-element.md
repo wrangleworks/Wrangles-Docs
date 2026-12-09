@@ -14,76 +14,6 @@ import CopyableCode from '@site/src/components/CopyableCode';
 
 Select one or more element of a dictionary.
 
-<details className="ww-field-disclosure">
-
-<summary>Complete configuration schema</summary>
-
-Schema source: upstream-docstring. Conditional and cross-parameter
-rules below apply in addition to the parameter table. References resolve against
-the [complete recipe schema](/schemas/recipes/registry/schema.json).
-
-
-
-```json
-{
-  "type": "object",
-  "catalog_id": "50",
-  "status": "active",
-  "description": "Select one or more element of a dictionary.",
-  "additionalProperties": false,
-  "required": [
-    "input",
-    "element"
-  ],
-  "properties": {
-    "input": {
-      "type": [
-        "string",
-        "integer",
-        "array"
-      ],
-      "description": "Name of the input column"
-    },
-    "output": {
-      "type": [
-        "string",
-        "array"
-      ],
-      "description": "Name of the output column. If omitted, the input column will be replaced."
-    },
-    "element": {
-      "type": [
-        "string",
-        "array"
-      ],
-      "description": "The key or keys from the dictionary to select.\nIf a single key is provided, the value will be returned\nIf a lists of keys are selected,\nthe result will be a new dictionary."
-    },
-    "default": {
-      "type": [
-        "string",
-        "number",
-        "array",
-        "object",
-        "boolean",
-        "null"
-      ],
-      "description": "Set the default value to return if the specified element doesn't exist.\nIf selecting multiple elements, a dict of defaults can be set."
-    },
-    "if": {
-      "$ref": "#/$defs/wrangles/commonProperties/if"
-    },
-    "where": {
-      "$ref": "#/$defs/wrangles/commonProperties/where"
-    },
-    "where_params": {
-      "$ref": "#/$defs/wrangles/commonProperties/where_params"
-    }
-  }
-}
-```
-
-</details>
-
 ## Examples
 
 ```yaml
@@ -316,6 +246,76 @@ wrangles:
 
 Required follows the recipe schema. Default records the Python argument default;
 a schema may require an argument even when Python provides a default.
+
+</details>
+
+<details className="ww-field-disclosure">
+
+<summary>JSON schema</summary>
+
+Schema source: upstream-docstring. Conditional and cross-parameter
+rules below apply in addition to the parameter table. References resolve against
+the [complete recipe schema](/schemas/recipes/registry/schema.json).
+
+
+
+```json
+{
+  "type": "object",
+  "catalog_id": "50",
+  "status": "active",
+  "description": "Select one or more element of a dictionary.",
+  "additionalProperties": false,
+  "required": [
+    "input",
+    "element"
+  ],
+  "properties": {
+    "input": {
+      "type": [
+        "string",
+        "integer",
+        "array"
+      ],
+      "description": "Name of the input column"
+    },
+    "output": {
+      "type": [
+        "string",
+        "array"
+      ],
+      "description": "Name of the output column. If omitted, the input column will be replaced."
+    },
+    "element": {
+      "type": [
+        "string",
+        "array"
+      ],
+      "description": "The key or keys from the dictionary to select.\nIf a single key is provided, the value will be returned\nIf a lists of keys are selected,\nthe result will be a new dictionary."
+    },
+    "default": {
+      "type": [
+        "string",
+        "number",
+        "array",
+        "object",
+        "boolean",
+        "null"
+      ],
+      "description": "Set the default value to return if the specified element doesn't exist.\nIf selecting multiple elements, a dict of defaults can be set."
+    },
+    "if": {
+      "$ref": "#/$defs/wrangles/commonProperties/if"
+    },
+    "where": {
+      "$ref": "#/$defs/wrangles/commonProperties/where"
+    },
+    "where_params": {
+      "$ref": "#/$defs/wrangles/commonProperties/where_params"
+    }
+  }
+}
+```
 
 </details>
 

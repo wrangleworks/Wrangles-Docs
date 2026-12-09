@@ -14,64 +14,6 @@ import CopyableCode from '@site/src/components/CopyableCode';
 
 Create a new incremental index.
 
-<details className="ww-field-disclosure">
-
-<summary>Complete configuration schema</summary>
-
-Schema source: upstream-docstring. Conditional and cross-parameter
-rules below apply in addition to the parameter table. References resolve against
-the [complete recipe schema](/schemas/recipes/registry/schema.json).
-
-
-
-```json
-{
-  "type": "object",
-  "catalog_id": "17",
-  "status": "active",
-  "description": "Create column(s) with an incremental index. e.g. 1,2,3...",
-  "additionalProperties": false,
-  "required": [
-    "output"
-  ],
-  "properties": {
-    "output": {
-      "type": [
-        "string",
-        "array"
-      ],
-      "description": "Name or list of names of new columns"
-    },
-    "start": {
-      "type": "integer",
-      "description": "(Optional; default 1) Starting number for the index"
-    },
-    "step": {
-      "type": "integer",
-      "description": "(Optional; default 1) Step between successive rows"
-    },
-    "by": {
-      "type": [
-        "string",
-        "array"
-      ],
-      "description": "Optional. Cluster the created indexes by one or more columns"
-    },
-    "if": {
-      "$ref": "#/$defs/wrangles/commonProperties/if"
-    },
-    "where": {
-      "$ref": "#/$defs/wrangles/commonProperties/where"
-    },
-    "where_params": {
-      "$ref": "#/$defs/wrangles/commonProperties/where_params"
-    }
-  }
-}
-```
-
-</details>
-
 ## Examples
 
 ```yaml
@@ -127,6 +69,64 @@ wrangles:
 
 Required follows the recipe schema. Default records the Python argument default;
 a schema may require an argument even when Python provides a default.
+
+</details>
+
+<details className="ww-field-disclosure">
+
+<summary>JSON schema</summary>
+
+Schema source: upstream-docstring. Conditional and cross-parameter
+rules below apply in addition to the parameter table. References resolve against
+the [complete recipe schema](/schemas/recipes/registry/schema.json).
+
+
+
+```json
+{
+  "type": "object",
+  "catalog_id": "17",
+  "status": "active",
+  "description": "Create column(s) with an incremental index. e.g. 1,2,3...",
+  "additionalProperties": false,
+  "required": [
+    "output"
+  ],
+  "properties": {
+    "output": {
+      "type": [
+        "string",
+        "array"
+      ],
+      "description": "Name or list of names of new columns"
+    },
+    "start": {
+      "type": "integer",
+      "description": "(Optional; default 1) Starting number for the index"
+    },
+    "step": {
+      "type": "integer",
+      "description": "(Optional; default 1) Step between successive rows"
+    },
+    "by": {
+      "type": [
+        "string",
+        "array"
+      ],
+      "description": "Optional. Cluster the created indexes by one or more columns"
+    },
+    "if": {
+      "$ref": "#/$defs/wrangles/commonProperties/if"
+    },
+    "where": {
+      "$ref": "#/$defs/wrangles/commonProperties/where"
+    },
+    "where_params": {
+      "$ref": "#/$defs/wrangles/commonProperties/where_params"
+    }
+  }
+}
+```
 
 </details>
 

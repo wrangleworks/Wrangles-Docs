@@ -16,57 +16,6 @@ Run multiple wrangles concurrently instead of sequentially. Concurrent wrangles 
 
 See the [Concurrent connector](/py/connectors/concurrent) for the connector equivalent.
 
-<details className="ww-field-disclosure">
-
-<summary>Complete configuration schema</summary>
-
-Schema source: upstream-docstring. Conditional and cross-parameter
-rules below apply in addition to the parameter table. References resolve against
-the [complete recipe schema](/schemas/recipes/registry/schema.json).
-
-
-
-```json
-{
-  "type": "object",
-  "catalog_id": "73",
-  "status": "active",
-  "description": "Run multiple wrangles concurrently rather than sequentially. Wrangles must specify output columns to be used concurrently. When using concurrent, Wrangles may not complete in a predictable order and it is not recommended to update overlapping columns with different wrangles.",
-  "additionalProperties": false,
-  "required": [
-    "wrangles"
-  ],
-  "properties": {
-    "wrangles": {
-      "type": "array",
-      "description": "The wrangles section of a recipe to execute for each combination of variables",
-      "minItems": 1,
-      "items": [
-        {
-          "$ref": "#/$defs/wrangles/items"
-        }
-      ]
-    },
-    "max_concurrency": {
-      "type": "integer",
-      "description": "The maximum number of wrangles to execute in parallel",
-      "minimum": 1
-    },
-    "if": {
-      "$ref": "#/$defs/wrangles/commonProperties/if"
-    },
-    "where": {
-      "$ref": "#/$defs/wrangles/commonProperties/where"
-    },
-    "where_params": {
-      "$ref": "#/$defs/wrangles/commonProperties/where_params"
-    }
-  }
-}
-```
-
-</details>
-
 ## Examples
 
 ```yaml
@@ -126,6 +75,57 @@ wrangles:
 
 Required follows the recipe schema. Default records the Python argument default;
 a schema may require an argument even when Python provides a default.
+
+</details>
+
+<details className="ww-field-disclosure">
+
+<summary>JSON schema</summary>
+
+Schema source: upstream-docstring. Conditional and cross-parameter
+rules below apply in addition to the parameter table. References resolve against
+the [complete recipe schema](/schemas/recipes/registry/schema.json).
+
+
+
+```json
+{
+  "type": "object",
+  "catalog_id": "73",
+  "status": "active",
+  "description": "Run multiple wrangles concurrently rather than sequentially. Wrangles must specify output columns to be used concurrently. When using concurrent, Wrangles may not complete in a predictable order and it is not recommended to update overlapping columns with different wrangles.",
+  "additionalProperties": false,
+  "required": [
+    "wrangles"
+  ],
+  "properties": {
+    "wrangles": {
+      "type": "array",
+      "description": "The wrangles section of a recipe to execute for each combination of variables",
+      "minItems": 1,
+      "items": [
+        {
+          "$ref": "#/$defs/wrangles/items"
+        }
+      ]
+    },
+    "max_concurrency": {
+      "type": "integer",
+      "description": "The maximum number of wrangles to execute in parallel",
+      "minimum": 1
+    },
+    "if": {
+      "$ref": "#/$defs/wrangles/commonProperties/if"
+    },
+    "where": {
+      "$ref": "#/$defs/wrangles/commonProperties/where"
+    },
+    "where_params": {
+      "$ref": "#/$defs/wrangles/commonProperties/where_params"
+    }
+  }
+}
+```
 
 </details>
 

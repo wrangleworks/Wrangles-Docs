@@ -14,67 +14,6 @@ import CopyableCode from '@site/src/components/CopyableCode';
 
 Print the current status of the dataframe. Only a sample of rows is logged.
 
-<details className="ww-field-disclosure">
-
-<summary>Complete configuration schema</summary>
-
-Schema source: upstream-docstring. Conditional and cross-parameter
-rules below apply in addition to the parameter table. References resolve against
-the [complete recipe schema](/schemas/recipes/registry/schema.json).
-
-
-
-```json
-{
-  "type": "object",
-  "catalog_id": "80",
-  "status": "active",
-  "description": "Log the current status of the dataframe.",
-  "additionalProperties": false,
-  "properties": {
-    "columns": {
-      "type": "array",
-      "description": "(Optional, default all columns) List of specific columns to log."
-    },
-    "write": {
-      "type": "array",
-      "description": "(Optional) Allows for an intermediate output to a file/dataframe/database etc.",
-      "minItems": 1,
-      "items": {
-        "$ref": "#/$defs/write/items"
-      }
-    },
-    "error": {
-      "type": "string",
-      "description": "Log an error to the console"
-    },
-    "warning": {
-      "type": "string",
-      "description": "Log a warning to the console"
-    },
-    "info": {
-      "type": "string",
-      "description": "Log info to the console"
-    },
-    "log_data": {
-      "type": "boolean",
-      "description": "Whether to log a sample of the contents of the dataframe. Default True if not logging to a write, error, warning or info. Default False otherwise."
-    },
-    "if": {
-      "$ref": "#/$defs/wrangles/commonProperties/if"
-    },
-    "where": {
-      "$ref": "#/$defs/wrangles/commonProperties/where"
-    },
-    "where_params": {
-      "$ref": "#/$defs/wrangles/commonProperties/where_params"
-    }
-  }
-}
-```
-
-</details>
-
 ## Examples
 
 ```yaml
@@ -207,6 +146,67 @@ _Logs a sample of rows or status information to the configured destination._
 
 Required follows the recipe schema. Default records the Python argument default;
 a schema may require an argument even when Python provides a default.
+
+</details>
+
+<details className="ww-field-disclosure">
+
+<summary>JSON schema</summary>
+
+Schema source: upstream-docstring. Conditional and cross-parameter
+rules below apply in addition to the parameter table. References resolve against
+the [complete recipe schema](/schemas/recipes/registry/schema.json).
+
+
+
+```json
+{
+  "type": "object",
+  "catalog_id": "80",
+  "status": "active",
+  "description": "Log the current status of the dataframe.",
+  "additionalProperties": false,
+  "properties": {
+    "columns": {
+      "type": "array",
+      "description": "(Optional, default all columns) List of specific columns to log."
+    },
+    "write": {
+      "type": "array",
+      "description": "(Optional) Allows for an intermediate output to a file/dataframe/database etc.",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/write/items"
+      }
+    },
+    "error": {
+      "type": "string",
+      "description": "Log an error to the console"
+    },
+    "warning": {
+      "type": "string",
+      "description": "Log a warning to the console"
+    },
+    "info": {
+      "type": "string",
+      "description": "Log info to the console"
+    },
+    "log_data": {
+      "type": "boolean",
+      "description": "Whether to log a sample of the contents of the dataframe. Default True if not logging to a write, error, warning or info. Default False otherwise."
+    },
+    "if": {
+      "$ref": "#/$defs/wrangles/commonProperties/if"
+    },
+    "where": {
+      "$ref": "#/$defs/wrangles/commonProperties/where"
+    },
+    "where_params": {
+      "$ref": "#/$defs/wrangles/commonProperties/where_params"
+    }
+  }
+}
+```
 
 </details>
 

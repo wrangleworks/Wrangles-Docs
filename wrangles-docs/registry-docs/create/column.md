@@ -14,76 +14,6 @@ import CopyableCode from '@site/src/components/CopyableCode';
 
 Create column(s) with a user defined value. Defaults to `None` (empty). If you need to copy an existing column, use the copy wrangle instead.
 
-<details className="ww-field-disclosure">
-
-<summary>Complete configuration schema</summary>
-
-Schema source: upstream-docstring. Conditional and cross-parameter
-rules below apply in addition to the parameter table. References resolve against
-the [complete recipe schema](/schemas/recipes/registry/schema.json).
-
-
-
-```json
-{
-  "type": "object",
-  "catalog_id": "13",
-  "status": "active",
-  "description": "Create column(s) with a user defined value. Defaults to None (empty).",
-  "additionalProperties": false,
-  "required": [
-    "output"
-  ],
-  "properties": {
-    "output": {
-      "type": [
-        "string",
-        "array"
-      ],
-      "description": "Name or list of names of new columns or column_name: value pairs."
-    },
-    "value": {
-      "type": [
-        "string",
-        "number",
-        "object",
-        "array",
-        "boolean"
-      ],
-      "description": "(Optional) Value(s) to add in the new column(s). If using a dictionary in output, value can only be a string."
-    },
-    "value_if_exists": {
-      "type": "string",
-      "description": "Determines behaviour when the output column already exists. existing (default): leave the column unchanged. coalesce: fill empty/null cells with the new value, keeping non-null cells. new: overwrite the entire column with the new value.",
-      "enum": [
-        "existing",
-        "coalesce",
-        "new"
-      ]
-    },
-    "coalesce_value": {
-      "type": "string",
-      "description": "Only used when value_if_exists is coalesce. Determines which side is preferred when both the existing and new values are non-empty. existing (default): keep the existing value, only fill empty/null cells with the new value. new: keep the new value, only fall back to the existing value where the new value is empty/null.",
-      "enum": [
-        "existing",
-        "new"
-      ]
-    },
-    "if": {
-      "$ref": "#/$defs/wrangles/commonProperties/if"
-    },
-    "where": {
-      "$ref": "#/$defs/wrangles/commonProperties/where"
-    },
-    "where_params": {
-      "$ref": "#/$defs/wrangles/commonProperties/where_params"
-    }
-  }
-}
-```
-
-</details>
-
 ## Examples
 
 ```yaml
@@ -218,6 +148,76 @@ Columns of empty lists can also be created by passing an empty list (`[]`) as th
 
 Required follows the recipe schema. Default records the Python argument default;
 a schema may require an argument even when Python provides a default.
+
+</details>
+
+<details className="ww-field-disclosure">
+
+<summary>JSON schema</summary>
+
+Schema source: upstream-docstring. Conditional and cross-parameter
+rules below apply in addition to the parameter table. References resolve against
+the [complete recipe schema](/schemas/recipes/registry/schema.json).
+
+
+
+```json
+{
+  "type": "object",
+  "catalog_id": "13",
+  "status": "active",
+  "description": "Create column(s) with a user defined value. Defaults to None (empty).",
+  "additionalProperties": false,
+  "required": [
+    "output"
+  ],
+  "properties": {
+    "output": {
+      "type": [
+        "string",
+        "array"
+      ],
+      "description": "Name or list of names of new columns or column_name: value pairs."
+    },
+    "value": {
+      "type": [
+        "string",
+        "number",
+        "object",
+        "array",
+        "boolean"
+      ],
+      "description": "(Optional) Value(s) to add in the new column(s). If using a dictionary in output, value can only be a string."
+    },
+    "value_if_exists": {
+      "type": "string",
+      "description": "Determines behaviour when the output column already exists. existing (default): leave the column unchanged. coalesce: fill empty/null cells with the new value, keeping non-null cells. new: overwrite the entire column with the new value.",
+      "enum": [
+        "existing",
+        "coalesce",
+        "new"
+      ]
+    },
+    "coalesce_value": {
+      "type": "string",
+      "description": "Only used when value_if_exists is coalesce. Determines which side is preferred when both the existing and new values are non-empty. existing (default): keep the existing value, only fill empty/null cells with the new value. new: keep the new value, only fall back to the existing value where the new value is empty/null.",
+      "enum": [
+        "existing",
+        "new"
+      ]
+    },
+    "if": {
+      "$ref": "#/$defs/wrangles/commonProperties/if"
+    },
+    "where": {
+      "$ref": "#/$defs/wrangles/commonProperties/where"
+    },
+    "where_params": {
+      "$ref": "#/$defs/wrangles/commonProperties/where_params"
+    }
+  }
+}
+```
 
 </details>
 

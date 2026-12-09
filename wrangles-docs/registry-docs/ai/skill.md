@@ -50,9 +50,85 @@ Title-case Description into Name. Count matching normalized names across all sup
 
 Set `skill_package` to the folder containing `plugin.json`. Relative paths are resolved from the recipe process's working directory. You can also set `WRANGLES_AGENT_PLUGIN` to that folder and omit `skill_package`.
 
+## Examples
+
+### Apply a reusable product cleanup Skill
+
+The output below illustrates the transformation defined by the local Skill. A hosted runner needs the same Skill folder at its configured path, along with the optional runtime and AI credentials.
+
+```yaml
+wrangles:
+  - ai.skill:
+      input: Description
+      output:
+        Name:
+          type: string
+          description: Product description in title case.
+        Count:
+          type: integer
+          description: Number of rows with the same normalized Name.
+      skill: normalize-products
+      skill_package: ./product-skills
+      api_key: ${OPENAI_API_KEY}
+```
+
+<div className="ww-sample-grid">
+
+<div className="ww-sample-panel ww-sample-panel--input" data-sample-role="input">
+
+| Description |
+| --- |
+| PUMP seal |
+| valve kit |
+| pump SEAL |
+
+</div>
+
+<div className="ww-sample-panel ww-sample-panel--output" data-sample-role="output">
+
+| Name | Count |
+| --- | --- |
+| Pump Seal | 2 |
+| Valve Kit | 1 |
+| Pump Seal | 2 |
+
+</div>
+
+</div>
+
 <details className="ww-field-disclosure">
 
-<summary>Complete configuration schema</summary>
+<summary>Parameters</summary>
+
+<div className="ww-parameters-table">
+
+| Name | Description | Accepted Values | Default | Required |
+| --- | --- | --- | --- | --- |
+| <span className="ww-param-group-label">I/O</span> |  |  |  |  |
+| `input` | The input parameter. | string or array | — | Yes |
+| `output` | The output parameter. | object | — | Yes |
+| <span className="ww-param-group-label">Options</span> |  |  |  |  |
+| `skill` | The skill parameter. | string | `null` | Conditional; see schema |
+| `skill_package` | Agent Plugins directory. Defaults to WRANGLES_AGENT_PLUGIN. | string | `null` | No |
+| `model` | OpenAI inference model ID; distinct from the Skill name. | string | `"gpt-5-mini"` | No |
+| `api_key` | OpenAI BYOK key; defaults to OPENAI_API_KEY. | string | `null` | No |
+| `timeout` | The timeout parameter. | number | `120` | No |
+| `model_id` | The model_id parameter. | string | `null` | Conditional; see schema |
+| <span className="ww-param-group-label">Conditions</span> |  |  |  |  |
+| `if` | Condition that determines whether the wrangle runs as a whole. Recipe variables may be referenced with `${variable}`. | string | — | No |
+| `where` | Filter rows before applying the wrangle using SQL-like criteria, such as `column1 = 123 OR column2 = 'abc'`. | string | — | No |
+| `where_params` | Values used with `where` for parameterized criteria. Uses SQLite placeholder syntax such as `?` or `:name`. | array, object | — | No |
+
+</div>
+
+Required follows the recipe schema. Default records the Python argument default;
+a schema may require an argument even when Python provides a default.
+
+</details>
+
+<details className="ww-field-disclosure">
+
+<summary>JSON schema</summary>
 
 Schema source: upstream-docstring. Conditional and cross-parameter
 rules below apply in addition to the parameter table. References resolve against
@@ -163,82 +239,6 @@ the [complete recipe schema](/schemas/recipes/registry/schema.json).
   ]
 }
 ```
-
-</details>
-
-## Examples
-
-### Apply a reusable product cleanup Skill
-
-The output below illustrates the transformation defined by the local Skill. A hosted runner needs the same Skill folder at its configured path, along with the optional runtime and AI credentials.
-
-```yaml
-wrangles:
-  - ai.skill:
-      input: Description
-      output:
-        Name:
-          type: string
-          description: Product description in title case.
-        Count:
-          type: integer
-          description: Number of rows with the same normalized Name.
-      skill: normalize-products
-      skill_package: ./product-skills
-      api_key: ${OPENAI_API_KEY}
-```
-
-<div className="ww-sample-grid">
-
-<div className="ww-sample-panel ww-sample-panel--input" data-sample-role="input">
-
-| Description |
-| --- |
-| PUMP seal |
-| valve kit |
-| pump SEAL |
-
-</div>
-
-<div className="ww-sample-panel ww-sample-panel--output" data-sample-role="output">
-
-| Name | Count |
-| --- | --- |
-| Pump Seal | 2 |
-| Valve Kit | 1 |
-| Pump Seal | 2 |
-
-</div>
-
-</div>
-
-<details className="ww-field-disclosure">
-
-<summary>Parameters</summary>
-
-<div className="ww-parameters-table">
-
-| Name | Description | Accepted Values | Default | Required |
-| --- | --- | --- | --- | --- |
-| <span className="ww-param-group-label">I/O</span> |  |  |  |  |
-| `input` | The input parameter. | string or array | — | Yes |
-| `output` | The output parameter. | object | — | Yes |
-| <span className="ww-param-group-label">Options</span> |  |  |  |  |
-| `skill` | The skill parameter. | string | `null` | Conditional; see schema |
-| `skill_package` | Agent Plugins directory. Defaults to WRANGLES_AGENT_PLUGIN. | string | `null` | No |
-| `model` | OpenAI inference model ID; distinct from the Skill name. | string | `"gpt-5-mini"` | No |
-| `api_key` | OpenAI BYOK key; defaults to OPENAI_API_KEY. | string | `null` | No |
-| `timeout` | The timeout parameter. | number | `120` | No |
-| `model_id` | The model_id parameter. | string | `null` | Conditional; see schema |
-| <span className="ww-param-group-label">Conditions</span> |  |  |  |  |
-| `if` | Condition that determines whether the wrangle runs as a whole. Recipe variables may be referenced with `${variable}`. | string | — | No |
-| `where` | Filter rows before applying the wrangle using SQL-like criteria, such as `column1 = 123 OR column2 = 'abc'`. | string | — | No |
-| `where_params` | Values used with `where` for parameterized criteria. Uses SQLite placeholder syntax such as `?` or `:name`. | array, object | — | No |
-
-</div>
-
-Required follows the recipe schema. Default records the Python argument default;
-a schema may require an argument even when Python provides a default.
 
 </details>
 

@@ -14,9 +14,65 @@ import CopyableCode from '@site/src/components/CopyableCode';
 
 Condense multiple spaces to a single space and convert special space characters to a standard space.
 
+## Examples
+
+```yaml
+wrangles:
+  - clean_whitespaces:
+      input: Products
+```
+
+<div className="ww-sample-grid">
+
+<div className="ww-sample-panel ww-sample-panel--input" data-sample-role="input">
+
+| Products |
+| --- |
+| `Hello     world!` |
+| `Hello     universe!` |
+
+</div>
+
+<div className="ww-sample-panel ww-sample-panel--output" data-sample-role="output">
+
+| Products |
+| --- |
+| Hello world! |
+| Hello universe! |
+
+</div>
+
+</div>
+
 <details className="ww-field-disclosure">
 
-<summary>Complete configuration schema</summary>
+<summary>Parameters</summary>
+
+<div className="ww-parameters-table">
+
+| Name | Description | Accepted Values | Default | Required |
+| --- | --- | --- | --- | --- |
+| <span className="ww-param-group-label">I/O</span> |  |  |  |  |
+| `input` | Name or list of input columns. | string, integer, array | — | Yes |
+| `output` | Name or list of output columns. | string, array | `null` | No |
+| <span className="ww-param-group-label">Options</span> |  |  |  |  |
+| `trim` | Trim leading and trailing whitespace after normalization, including boundary tabs and newlines even when remove_literals is false. | boolean | `true` | No |
+| `remove_literals` | Convert tabs and line-break characters to spaces. When false, normalize Unicode space characters and U+0081 while preserving internal tabs and line breaks. This option does not interpret backslash escape sequences. | boolean | `true` | No |
+| <span className="ww-param-group-label">Conditions</span> |  |  |  |  |
+| `if` | Condition that determines whether the wrangle runs as a whole. Recipe variables may be referenced with `${variable}`. | string | — | No |
+| `where` | Filter rows before applying the wrangle using SQL-like criteria, such as `column1 = 123 OR column2 = 'abc'`. | string | — | No |
+| `where_params` | Values used with `where` for parameterized criteria. Uses SQLite placeholder syntax such as `?` or `:name`. | array, object | — | No |
+
+</div>
+
+Required follows the recipe schema. Default records the Python argument default;
+a schema may require an argument even when Python provides a default.
+
+</details>
+
+<details className="ww-field-disclosure">
+
+<summary>JSON schema</summary>
 
 Schema source: upstream-docstring. Conditional and cross-parameter
 rules below apply in addition to the parameter table. References resolve against
@@ -72,62 +128,6 @@ the [complete recipe schema](/schemas/recipes/registry/schema.json).
   }
 }
 ```
-
-</details>
-
-## Examples
-
-```yaml
-wrangles:
-  - clean_whitespaces:
-      input: Products
-```
-
-<div className="ww-sample-grid">
-
-<div className="ww-sample-panel ww-sample-panel--input" data-sample-role="input">
-
-| Products |
-| --- |
-| `Hello     world!` |
-| `Hello     universe!` |
-
-</div>
-
-<div className="ww-sample-panel ww-sample-panel--output" data-sample-role="output">
-
-| Products |
-| --- |
-| Hello world! |
-| Hello universe! |
-
-</div>
-
-</div>
-
-<details className="ww-field-disclosure">
-
-<summary>Parameters</summary>
-
-<div className="ww-parameters-table">
-
-| Name | Description | Accepted Values | Default | Required |
-| --- | --- | --- | --- | --- |
-| <span className="ww-param-group-label">I/O</span> |  |  |  |  |
-| `input` | Name or list of input columns. | string, integer, array | — | Yes |
-| `output` | Name or list of output columns. | string, array | `null` | No |
-| <span className="ww-param-group-label">Options</span> |  |  |  |  |
-| `trim` | Trim leading and trailing whitespace after normalization, including boundary tabs and newlines even when remove_literals is false. | boolean | `true` | No |
-| `remove_literals` | Convert tabs and line-break characters to spaces. When false, normalize Unicode space characters and U+0081 while preserving internal tabs and line breaks. This option does not interpret backslash escape sequences. | boolean | `true` | No |
-| <span className="ww-param-group-label">Conditions</span> |  |  |  |  |
-| `if` | Condition that determines whether the wrangle runs as a whole. Recipe variables may be referenced with `${variable}`. | string | — | No |
-| `where` | Filter rows before applying the wrangle using SQL-like criteria, such as `column1 = 123 OR column2 = 'abc'`. | string | — | No |
-| `where_params` | Values used with `where` for parameterized criteria. Uses SQLite placeholder syntax such as `?` or `:name`. | array, object | — | No |
-
-</div>
-
-Required follows the recipe schema. Default records the Python argument default;
-a schema may require an argument even when Python provides a default.
 
 </details>
 

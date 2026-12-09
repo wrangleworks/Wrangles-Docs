@@ -104,6 +104,7 @@ function renderConnector(record, snapshot, slug = record.slug) {
   result += `# ${text(record.title)} <CopyableCode value=${JSON.stringify(record.runtime_key)} />\n\n`;
   result += record.guidance.replace(/^# [^\n]+\n*/, '') + '\n\n';
   result += '<details className="ww-field-disclosure">\n\n<summary>Parameters</summary>\n\n';
+  const schemaSections = [];
   for (const [op, original] of Object.entries(record.operations)) {
     const schema = operationSchema(original, op);
     const target = schema.properties ? schema : schema.anyOf?.at(-1) || schema;
@@ -120,10 +121,12 @@ function renderConnector(record, snapshot, slug = record.slug) {
       const type = Array.isArray(resolved.type) ? resolved.type.join(' / ') : resolved.type || 'See schema';
       result += `| \`${name}\` | ${required.has(name) ? 'Yes' : 'No'} | ${text(type)} | ${text(resolved.description || '')} |\n`;
     }
-    result += '\n<details>\n<summary>Full operation schema (including nested constraints)</summary>\n\n```json\n';
-    result += JSON.stringify(schema, null, 2) + '\n```\n\n</details>\n\n';
+    result += '\n';
+    schemaSections.push(`### ${op[0].toUpperCase() + op.slice(1)}\n\n\`\`\`json\n${JSON.stringify(schema, null, 2)}\n\`\`\``);
   }
   result += '</details>\n\n';
+  result += '<details className="ww-field-disclosure">\n\n<summary>JSON schema</summary>\n\n';
+  result += schemaSections.join('\n\n') + '\n\n</details>\n\n';
   result += `[Machine-readable contract](/registry/connectors/${record.runtime_key}.json) · `;
   result += `[WranglesPY source commit](https://github.com/wrangleworks/WranglesPY/tree/${record.source.revision})\n`;
   return result;

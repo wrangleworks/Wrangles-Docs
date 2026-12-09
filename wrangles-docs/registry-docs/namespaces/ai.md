@@ -25,9 +25,86 @@ Select the columns with `input` and declare each destination column and its type
 
 Running this example requires the optional `wrangles[agent]` runtime and an `OPENAI_API_KEY` in the recipe execution environment. A hosted runner must have those dependencies and credentials configured before it can run this example.
 
+### Examples
+
+### Normalize product names and count matching rows
+
+The output below illustrates the requested transformation. The agent uses dataframe tools for capitalization and counting; completing the live recipe requires the configured AI runtime.
+
+```yaml
+wrangles:
+  - ai.agent:
+      input: Description
+      output:
+        Name:
+          type: string
+          description: Product description in title case.
+        Count:
+          type: integer
+          description: Number of rows with the same normalized Name.
+      instructions: Title-case Description into Name. Count matching normalized names across
+        all supplied rows into Count.
+      api_key: ${OPENAI_API_KEY}
+```
+
+<div className="ww-sample-grid">
+
+<div className="ww-sample-panel ww-sample-panel--input" data-sample-role="input">
+
+| Description |
+| --- |
+| PUMP seal |
+| valve kit |
+| pump SEAL |
+
+</div>
+
+<div className="ww-sample-panel ww-sample-panel--output" data-sample-role="output">
+
+| Name | Count |
+| --- | --- |
+| Pump Seal | 2 |
+| Valve Kit | 1 |
+| Pump Seal | 2 |
+
+</div>
+
+</div>
+
 <details className="ww-field-disclosure">
 
-<summary>Complete configuration schema</summary>
+<summary>Parameters</summary>
+
+<div className="ww-parameters-table">
+
+| Name | Description | Accepted Values | Default | Required |
+| --- | --- | --- | --- | --- |
+| <span className="ww-param-group-label">I/O</span> |  |  |  |  |
+| `input` | The input parameter. | string or array | — | Yes |
+| `output` | The output parameter. | object | — | Yes |
+| <span className="ww-param-group-label">Options</span> |  |  |  |  |
+| `instructions` | The instructions parameter. | string | `null` | Conditional; see schema |
+| `skill` | The skill parameter. | string | `null` | Conditional; see schema |
+| `skill_package` | Agent Plugins directory. Defaults to WRANGLES_AGENT_PLUGIN. | string | `null` | No |
+| `model` | OpenAI inference model ID; distinct from the Skill name. | string | `"gpt-5-mini"` | No |
+| `api_key` | OpenAI BYOK key; defaults to OPENAI_API_KEY. | string | `null` | No |
+| `timeout` | The timeout parameter. | number | `120` | No |
+| `skills` | The skills parameter. | array | `null` | Conditional; see schema |
+| <span className="ww-param-group-label">Conditions</span> |  |  |  |  |
+| `if` | Condition that determines whether the wrangle runs as a whole. Recipe variables may be referenced with `${variable}`. | string | — | No |
+| `where` | Filter rows before applying the wrangle using SQL-like criteria, such as `column1 = 123 OR column2 = 'abc'`. | string | — | No |
+| `where_params` | Values used with `where` for parameterized criteria. Uses SQLite placeholder syntax such as `?` or `:name`. | array, object | — | No |
+
+</div>
+
+Required follows the recipe schema. Default records the Python argument default;
+a schema may require an argument even when Python provides a default.
+
+</details>
+
+<details className="ww-field-disclosure">
+
+<summary>JSON schema</summary>
 
 Schema source: upstream-docstring. Conditional and cross-parameter
 rules below apply in addition to the parameter table. References resolve against
@@ -189,83 +266,6 @@ the [complete recipe schema](/schemas/recipes/registry/schema.json).
 
 </details>
 
-### Examples
-
-### Normalize product names and count matching rows
-
-The output below illustrates the requested transformation. The agent uses dataframe tools for capitalization and counting; completing the live recipe requires the configured AI runtime.
-
-```yaml
-wrangles:
-  - ai.agent:
-      input: Description
-      output:
-        Name:
-          type: string
-          description: Product description in title case.
-        Count:
-          type: integer
-          description: Number of rows with the same normalized Name.
-      instructions: Title-case Description into Name. Count matching normalized names across
-        all supplied rows into Count.
-      api_key: ${OPENAI_API_KEY}
-```
-
-<div className="ww-sample-grid">
-
-<div className="ww-sample-panel ww-sample-panel--input" data-sample-role="input">
-
-| Description |
-| --- |
-| PUMP seal |
-| valve kit |
-| pump SEAL |
-
-</div>
-
-<div className="ww-sample-panel ww-sample-panel--output" data-sample-role="output">
-
-| Name | Count |
-| --- | --- |
-| Pump Seal | 2 |
-| Valve Kit | 1 |
-| Pump Seal | 2 |
-
-</div>
-
-</div>
-
-<details className="ww-field-disclosure">
-
-<summary>Parameters</summary>
-
-<div className="ww-parameters-table">
-
-| Name | Description | Accepted Values | Default | Required |
-| --- | --- | --- | --- | --- |
-| <span className="ww-param-group-label">I/O</span> |  |  |  |  |
-| `input` | The input parameter. | string or array | — | Yes |
-| `output` | The output parameter. | object | — | Yes |
-| <span className="ww-param-group-label">Options</span> |  |  |  |  |
-| `instructions` | The instructions parameter. | string | `null` | Conditional; see schema |
-| `skill` | The skill parameter. | string | `null` | Conditional; see schema |
-| `skill_package` | Agent Plugins directory. Defaults to WRANGLES_AGENT_PLUGIN. | string | `null` | No |
-| `model` | OpenAI inference model ID; distinct from the Skill name. | string | `"gpt-5-mini"` | No |
-| `api_key` | OpenAI BYOK key; defaults to OPENAI_API_KEY. | string | `null` | No |
-| `timeout` | The timeout parameter. | number | `120` | No |
-| `skills` | The skills parameter. | array | `null` | Conditional; see schema |
-| <span className="ww-param-group-label">Conditions</span> |  |  |  |  |
-| `if` | Condition that determines whether the wrangle runs as a whole. Recipe variables may be referenced with `${variable}`. | string | — | No |
-| `where` | Filter rows before applying the wrangle using SQL-like criteria, such as `column1 = 123 OR column2 = 'abc'`. | string | — | No |
-| `where_params` | Values used with `where` for parameterized criteria. Uses SQLite placeholder syntax such as `?` or `:name`. | array, object | — | No |
-
-</div>
-
-Required follows the recipe schema. Default records the Python argument default;
-a schema may require an argument even when Python provides a default.
-
-</details>
-
 <details className="ww-field-disclosure">
 
 <summary>Access</summary>
@@ -319,9 +319,92 @@ Guidance adapted from the [original AI Wrangles documentation](https://wrangles.
 
 Use `ai.decisions` for new recipes. `ai.answers` is its legacy compatibility name and accepts the same questions and output definitions.
 
+### Examples
+
+### Run a mixed question recipe with the legacy name
+
+Set `TYPESAFE_API_KEY` in the recipe execution environment. Declare `type` inside every question and quote the `"true"` and `"false"` criterion keys. `is_repeat_contact` contains a probability from 0 to 1. The input column remains in the result.
+
+The output below is illustrative. AI answers, confidence, and probabilities can vary.
+
+```yaml
+wrangles:
+  - ai.answers:
+      input: Message
+      api_key: ${TYPESAFE_API_KEY}
+      questions:
+        issue_type:
+          type: choose
+          instructions: Which kind of issue is being reported?
+          criteria:
+            Bug: A feature behaves incorrectly or fails.
+            Account: Sign-in, access, or account administration.
+            Other: A request outside those categories.
+        is_repeat_contact:
+          type: true_false
+          instructions: Has the customer contacted support about this before?
+          criteria:
+            'true': Mentions an earlier attempt to contact support.
+            'false': Gives no indication of an earlier contact.
+```
+
+<div className="ww-sample-grid">
+
+<div className="ww-sample-panel ww-sample-panel--input" data-sample-role="input">
+
+| Message |
+| --- |
+| Export crashes in Safari. I have reported this twice already. |
+
+</div>
+
+<div className="ww-sample-panel ww-sample-panel--output" data-sample-role="output">
+
+| issue_type | issue_type_confidence | issue_type_probabilities | is_repeat_contact | is_repeat_contact_true_criteria |
+| --- | --- | --- | --- | --- |
+| Bug | 1.0 | `{"Bug": 1.0, "Account": 0.0, "Other": 0.0}` | 0.97 | Mentions an earlier attempt to contact support. |
+
+</div>
+
+</div>
+
 <details className="ww-field-disclosure">
 
-<summary>Complete configuration schema</summary>
+<summary>Parameters</summary>
+
+<div className="ww-parameters-table">
+
+| Name | Description | Accepted Values | Default | Required |
+| --- | --- | --- | --- | --- |
+| <span className="ww-param-group-label">I/O</span> |  |  |  |  |
+| `input` | Input column(s) sent as the shared provider state; omit to supply all columns. Question templates and for_each sources can reference other columns in the row. | string, integer, array | `null` | No |
+| <span className="ww-param-group-label">Options</span> |  |  |  |  |
+| `questions` | Questions to answer for each input row, keyed by their distinct labels. | object | — | Yes |
+| `api_key` | Provider API key; defaults to TYPESAFE_API_KEY or OPENROUTER_API_KEY for the selected provider. | string | `null` | No |
+| `model` | Model ID; defaults to this wrangle's AI catalog selection. | string | `null` | No |
+| `provider` | The packaged default is TypeSafe. Composite decisions also accept Microsoft as the model owner. | string; one of:<ul className="ww-param-enum-values"><li>typesafe</li><li>openrouter</li><li>microsoft</li></ul> | `null` | No |
+| `protocol` | Provider protocol selected through the AI catalog. | string; one of:<ul className="ww-param-enum-values"><li>systemone</li><li>decisions</li></ul> | `null` | No |
+| `threads` | Maximum row requests in parallel; defaults to the AI catalog. | integer | `null` | No |
+| `timeout` | Per-attempt request timeout in seconds; defaults to the AI catalog. | number | `null` | No |
+| `retries` | Additional attempts for retryable failures; defaults to the AI catalog. | integer | `null` | No |
+| `cache` | Reuse identical successful requests through the shared AI cache. Off by default for these wrangles; set true to enable. | boolean | `null` | No |
+| `cache_ttl` | Override the cache result lifetime in seconds. | number | `null` | No |
+| `decimals` | Decimal places for returned scores, confidence, and probabilities, including for_each answers. The packaged default is 2. Applies to output only. | integer | — | No |
+| <span className="ww-param-group-label">Conditions</span> |  |  |  |  |
+| `if` | Condition that determines whether the wrangle runs as a whole. Recipe variables may be referenced with `${variable}`. | string | — | No |
+| `where` | Filter rows before applying the wrangle using SQL-like criteria, such as `column1 = 123 OR column2 = 'abc'`. | string | — | No |
+| `where_params` | Values used with `where` for parameterized criteria. Uses SQLite placeholder syntax such as `?` or `:name`. | array, object | — | No |
+
+</div>
+
+Required follows the recipe schema. Default records the Python argument default;
+a schema may require an argument even when Python provides a default.
+
+</details>
+
+<details className="ww-field-disclosure">
+
+<summary>JSON schema</summary>
 
 Schema source: upstream-docstring. Conditional and cross-parameter
 rules below apply in addition to the parameter table. References resolve against
@@ -863,89 +946,6 @@ the [complete recipe schema](/schemas/recipes/registry/schema.json).
 
 </details>
 
-### Examples
-
-### Run a mixed question recipe with the legacy name
-
-Set `TYPESAFE_API_KEY` in the recipe execution environment. Declare `type` inside every question and quote the `"true"` and `"false"` criterion keys. `is_repeat_contact` contains a probability from 0 to 1. The input column remains in the result.
-
-The output below is illustrative. AI answers, confidence, and probabilities can vary.
-
-```yaml
-wrangles:
-  - ai.answers:
-      input: Message
-      api_key: ${TYPESAFE_API_KEY}
-      questions:
-        issue_type:
-          type: choose
-          instructions: Which kind of issue is being reported?
-          criteria:
-            Bug: A feature behaves incorrectly or fails.
-            Account: Sign-in, access, or account administration.
-            Other: A request outside those categories.
-        is_repeat_contact:
-          type: true_false
-          instructions: Has the customer contacted support about this before?
-          criteria:
-            'true': Mentions an earlier attempt to contact support.
-            'false': Gives no indication of an earlier contact.
-```
-
-<div className="ww-sample-grid">
-
-<div className="ww-sample-panel ww-sample-panel--input" data-sample-role="input">
-
-| Message |
-| --- |
-| Export crashes in Safari. I have reported this twice already. |
-
-</div>
-
-<div className="ww-sample-panel ww-sample-panel--output" data-sample-role="output">
-
-| issue_type | issue_type_confidence | issue_type_probabilities | is_repeat_contact | is_repeat_contact_true_criteria |
-| --- | --- | --- | --- | --- |
-| Bug | 1.0 | `{"Bug": 1.0, "Account": 0.0, "Other": 0.0}` | 0.97 | Mentions an earlier attempt to contact support. |
-
-</div>
-
-</div>
-
-<details className="ww-field-disclosure">
-
-<summary>Parameters</summary>
-
-<div className="ww-parameters-table">
-
-| Name | Description | Accepted Values | Default | Required |
-| --- | --- | --- | --- | --- |
-| <span className="ww-param-group-label">I/O</span> |  |  |  |  |
-| `input` | Input column(s) sent as the shared provider state; omit to supply all columns. Question templates and for_each sources can reference other columns in the row. | string, integer, array | `null` | No |
-| <span className="ww-param-group-label">Options</span> |  |  |  |  |
-| `questions` | Questions to answer for each input row, keyed by their distinct labels. | object | — | Yes |
-| `api_key` | Provider API key; defaults to TYPESAFE_API_KEY or OPENROUTER_API_KEY for the selected provider. | string | `null` | No |
-| `model` | Model ID; defaults to this wrangle's AI catalog selection. | string | `null` | No |
-| `provider` | The packaged default is TypeSafe. Composite decisions also accept Microsoft as the model owner. | string; one of:<ul className="ww-param-enum-values"><li>typesafe</li><li>openrouter</li><li>microsoft</li></ul> | `null` | No |
-| `protocol` | Provider protocol selected through the AI catalog. | string; one of:<ul className="ww-param-enum-values"><li>systemone</li><li>decisions</li></ul> | `null` | No |
-| `threads` | Maximum row requests in parallel; defaults to the AI catalog. | integer | `null` | No |
-| `timeout` | Per-attempt request timeout in seconds; defaults to the AI catalog. | number | `null` | No |
-| `retries` | Additional attempts for retryable failures; defaults to the AI catalog. | integer | `null` | No |
-| `cache` | Reuse identical successful requests through the shared AI cache. Off by default for these wrangles; set true to enable. | boolean | `null` | No |
-| `cache_ttl` | Override the cache result lifetime in seconds. | number | `null` | No |
-| `decimals` | Decimal places for returned scores, confidence, and probabilities, including for_each answers. The packaged default is 2. Applies to output only. | integer | — | No |
-| <span className="ww-param-group-label">Conditions</span> |  |  |  |  |
-| `if` | Condition that determines whether the wrangle runs as a whole. Recipe variables may be referenced with `${variable}`. | string | — | No |
-| `where` | Filter rows before applying the wrangle using SQL-like criteria, such as `column1 = 123 OR column2 = 'abc'`. | string | — | No |
-| `where_params` | Values used with `where` for parameterized criteria. Uses SQLite placeholder syntax such as `?` or `:name`. | array, object | — | No |
-
-</div>
-
-Required follows the recipe schema. Default records the Python argument default;
-a schema may require an argument even when Python provides a default.
-
-</details>
-
 <details className="ww-field-disclosure">
 
 <summary>Access</summary>
@@ -1000,9 +1000,85 @@ Use `api_key: ${TYPESAFE_API_KEY}` to supply your Typesafe credential. The key c
 
 Guidance adapted from the [original AI Wrangles documentation](https://wrangles.io/en/python/recipes/wrangles/ai). Parameter tables and nested validation rules are generated from the pinned WranglesPY schema, not maintained separately here.
 
+### Examples
+
+### Route a support message
+
+Set `TYPESAFE_API_KEY` in the recipe execution environment. The question label creates the three output column names. The input column remains in the result.
+
+The output below is illustrative. AI choices, confidence, and probabilities can vary.
+
+```yaml
+wrangles:
+  - ai.choose:
+      input: Message
+      api_key: ${TYPESAFE_API_KEY}
+      questions:
+        department:
+          instructions: Which department should handle this message?
+          criteria:
+            Billing: Charges, invoices, and refunds for payment errors.
+            Delivery: Parcel tracking and delivery problems.
+            Returns: Returning or exchanging a product.
+```
+
+<div className="ww-sample-grid">
+
+<div className="ww-sample-panel ww-sample-panel--input" data-sample-role="input">
+
+| Message |
+| --- |
+| The invoice lists two charges for one order. Please refund the extra charge. |
+
+</div>
+
+<div className="ww-sample-panel ww-sample-panel--output" data-sample-role="output">
+
+| department | department_confidence | department_probabilities |
+| --- | --- | --- |
+| Billing | 1.0 | `{"Billing": 1.0, "Delivery": 0.0, "Returns": 0.0}` |
+
+</div>
+
+</div>
+
 <details className="ww-field-disclosure">
 
-<summary>Complete configuration schema</summary>
+<summary>Parameters</summary>
+
+<div className="ww-parameters-table">
+
+| Name | Description | Accepted Values | Default | Required |
+| --- | --- | --- | --- | --- |
+| <span className="ww-param-group-label">I/O</span> |  |  |  |  |
+| `input` | Input column(s) sent as the shared provider state; omit to supply all columns. Question templates and for_each sources can reference other columns in the row. | string, integer, array | `null` | No |
+| <span className="ww-param-group-label">Options</span> |  |  |  |  |
+| `questions` | Questions to answer for each input row, keyed by their distinct labels. | object | — | Yes |
+| `api_key` | Provider API key; defaults to TYPESAFE_API_KEY or OPENROUTER_API_KEY for the selected provider. | string | `null` | No |
+| `model` | Model ID; defaults to this wrangle's AI catalog selection. | string | `null` | No |
+| `provider` | The packaged default is TypeSafe. Composite decisions also accept Microsoft as the model owner. | string; one of:<ul className="ww-param-enum-values"><li>typesafe</li><li>openrouter</li></ul> | `null` | No |
+| `protocol` | Provider protocol selected through the AI catalog. | string; one of:<ul className="ww-param-enum-values"><li>systemone</li><li>decisions</li></ul> | `null` | No |
+| `threads` | Maximum row requests in parallel; defaults to the AI catalog. | integer | `null` | No |
+| `timeout` | Per-attempt request timeout in seconds; defaults to the AI catalog. | number | `null` | No |
+| `retries` | Additional attempts for retryable failures; defaults to the AI catalog. | integer | `null` | No |
+| `cache` | Reuse identical successful requests through the shared AI cache. Off by default for these wrangles; set true to enable. | boolean | `null` | No |
+| `cache_ttl` | Override the cache result lifetime in seconds. | number | `null` | No |
+| `decimals` | Decimal places for returned scores, confidence, and probabilities, including for_each answers. The packaged default is 2. Applies to output only. | integer | `2` | No |
+| <span className="ww-param-group-label">Conditions</span> |  |  |  |  |
+| `if` | Condition that determines whether the wrangle runs as a whole. Recipe variables may be referenced with `${variable}`. | string | — | No |
+| `where` | Filter rows before applying the wrangle using SQL-like criteria, such as `column1 = 123 OR column2 = 'abc'`. | string | — | No |
+| `where_params` | Values used with `where` for parameterized criteria. Uses SQLite placeholder syntax such as `?` or `:name`. | array, object | — | No |
+
+</div>
+
+Required follows the recipe schema. Default records the Python argument default;
+a schema may require an argument even when Python provides a default.
+
+</details>
+
+<details className="ww-field-disclosure">
+
+<summary>JSON schema</summary>
 
 Schema source: upstream-docstring. Conditional and cross-parameter
 rules below apply in addition to the parameter table. References resolve against
@@ -1260,82 +1336,6 @@ the [complete recipe schema](/schemas/recipes/registry/schema.json).
 
 </details>
 
-### Examples
-
-### Route a support message
-
-Set `TYPESAFE_API_KEY` in the recipe execution environment. The question label creates the three output column names. The input column remains in the result.
-
-The output below is illustrative. AI choices, confidence, and probabilities can vary.
-
-```yaml
-wrangles:
-  - ai.choose:
-      input: Message
-      api_key: ${TYPESAFE_API_KEY}
-      questions:
-        department:
-          instructions: Which department should handle this message?
-          criteria:
-            Billing: Charges, invoices, and refunds for payment errors.
-            Delivery: Parcel tracking and delivery problems.
-            Returns: Returning or exchanging a product.
-```
-
-<div className="ww-sample-grid">
-
-<div className="ww-sample-panel ww-sample-panel--input" data-sample-role="input">
-
-| Message |
-| --- |
-| The invoice lists two charges for one order. Please refund the extra charge. |
-
-</div>
-
-<div className="ww-sample-panel ww-sample-panel--output" data-sample-role="output">
-
-| department | department_confidence | department_probabilities |
-| --- | --- | --- |
-| Billing | 1.0 | `{"Billing": 1.0, "Delivery": 0.0, "Returns": 0.0}` |
-
-</div>
-
-</div>
-
-<details className="ww-field-disclosure">
-
-<summary>Parameters</summary>
-
-<div className="ww-parameters-table">
-
-| Name | Description | Accepted Values | Default | Required |
-| --- | --- | --- | --- | --- |
-| <span className="ww-param-group-label">I/O</span> |  |  |  |  |
-| `input` | Input column(s) sent as the shared provider state; omit to supply all columns. Question templates and for_each sources can reference other columns in the row. | string, integer, array | `null` | No |
-| <span className="ww-param-group-label">Options</span> |  |  |  |  |
-| `questions` | Questions to answer for each input row, keyed by their distinct labels. | object | — | Yes |
-| `api_key` | Provider API key; defaults to TYPESAFE_API_KEY or OPENROUTER_API_KEY for the selected provider. | string | `null` | No |
-| `model` | Model ID; defaults to this wrangle's AI catalog selection. | string | `null` | No |
-| `provider` | The packaged default is TypeSafe. Composite decisions also accept Microsoft as the model owner. | string; one of:<ul className="ww-param-enum-values"><li>typesafe</li><li>openrouter</li></ul> | `null` | No |
-| `protocol` | Provider protocol selected through the AI catalog. | string; one of:<ul className="ww-param-enum-values"><li>systemone</li><li>decisions</li></ul> | `null` | No |
-| `threads` | Maximum row requests in parallel; defaults to the AI catalog. | integer | `null` | No |
-| `timeout` | Per-attempt request timeout in seconds; defaults to the AI catalog. | number | `null` | No |
-| `retries` | Additional attempts for retryable failures; defaults to the AI catalog. | integer | `null` | No |
-| `cache` | Reuse identical successful requests through the shared AI cache. Off by default for these wrangles; set true to enable. | boolean | `null` | No |
-| `cache_ttl` | Override the cache result lifetime in seconds. | number | `null` | No |
-| `decimals` | Decimal places for returned scores, confidence, and probabilities, including for_each answers. The packaged default is 2. Applies to output only. | integer | `2` | No |
-| <span className="ww-param-group-label">Conditions</span> |  |  |  |  |
-| `if` | Condition that determines whether the wrangle runs as a whole. Recipe variables may be referenced with `${variable}`. | string | — | No |
-| `where` | Filter rows before applying the wrangle using SQL-like criteria, such as `column1 = 123 OR column2 = 'abc'`. | string | — | No |
-| `where_params` | Values used with `where` for parameterized criteria. Uses SQLite placeholder syntax such as `?` or `:name`. | array, object | — | No |
-
-</div>
-
-Required follows the recipe schema. Default records the Python argument default;
-a schema may require an argument even when Python provides a default.
-
-</details>
-
 <details className="ww-field-disclosure">
 
 <summary>Access</summary>
@@ -1386,9 +1386,92 @@ Answers any combination of `choose`, `score`, and `true_false` questions about t
 
 Combine named questions with `type: choose`, `type: score`, or `type: true_false`. Each question follows the output rules of its type. Questions for one row share a provider request.
 
+### Examples
+
+### Classify an issue and identify repeat contact
+
+Set `TYPESAFE_API_KEY` in the recipe execution environment. Declare `type` inside every question and quote the `"true"` and `"false"` criterion keys. `is_repeat_contact` contains a probability from 0 to 1. The input column remains in the result.
+
+The output below is illustrative. AI answers, confidence, and probabilities can vary.
+
+```yaml
+wrangles:
+  - ai.decisions:
+      input: Message
+      api_key: ${TYPESAFE_API_KEY}
+      questions:
+        issue_type:
+          type: choose
+          instructions: Which kind of issue is being reported?
+          criteria:
+            Bug: A feature behaves incorrectly or fails.
+            Account: Sign-in, access, or account administration.
+            Other: A request outside those categories.
+        is_repeat_contact:
+          type: true_false
+          instructions: Has the customer contacted support about this before?
+          criteria:
+            'true': Mentions an earlier attempt to contact support.
+            'false': Gives no indication of an earlier contact.
+```
+
+<div className="ww-sample-grid">
+
+<div className="ww-sample-panel ww-sample-panel--input" data-sample-role="input">
+
+| Message |
+| --- |
+| Export crashes in Safari. I have reported this twice already. |
+
+</div>
+
+<div className="ww-sample-panel ww-sample-panel--output" data-sample-role="output">
+
+| issue_type | issue_type_confidence | issue_type_probabilities | is_repeat_contact | is_repeat_contact_true_criteria |
+| --- | --- | --- | --- | --- |
+| Bug | 1.0 | `{"Bug": 1.0, "Account": 0.0, "Other": 0.0}` | 0.97 | Mentions an earlier attempt to contact support. |
+
+</div>
+
+</div>
+
 <details className="ww-field-disclosure">
 
-<summary>Complete configuration schema</summary>
+<summary>Parameters</summary>
+
+<div className="ww-parameters-table">
+
+| Name | Description | Accepted Values | Default | Required |
+| --- | --- | --- | --- | --- |
+| <span className="ww-param-group-label">I/O</span> |  |  |  |  |
+| `input` | Input column(s) sent as the shared provider state; omit to supply all columns. Question templates and for_each sources can reference other columns in the row. | string, integer, array | `null` | No |
+| <span className="ww-param-group-label">Options</span> |  |  |  |  |
+| `questions` | Questions to answer for each input row, keyed by their distinct labels. | object | — | Yes |
+| `api_key` | Provider API key; defaults to TYPESAFE_API_KEY or OPENROUTER_API_KEY for the selected provider. | string | `null` | No |
+| `model` | Model ID; defaults to this wrangle's AI catalog selection. | string | `null` | No |
+| `provider` | The packaged default is TypeSafe. Composite decisions also accept Microsoft as the model owner. | string; one of:<ul className="ww-param-enum-values"><li>typesafe</li><li>openrouter</li><li>microsoft</li></ul> | `null` | No |
+| `protocol` | Provider protocol selected through the AI catalog. | string; one of:<ul className="ww-param-enum-values"><li>systemone</li><li>decisions</li></ul> | `null` | No |
+| `threads` | Maximum row requests in parallel; defaults to the AI catalog. | integer | `null` | No |
+| `timeout` | Per-attempt request timeout in seconds; defaults to the AI catalog. | number | `null` | No |
+| `retries` | Additional attempts for retryable failures; defaults to the AI catalog. | integer | `null` | No |
+| `cache` | Reuse identical successful requests through the shared AI cache. Off by default for these wrangles; set true to enable. | boolean | `null` | No |
+| `cache_ttl` | Override the cache result lifetime in seconds. | number | `null` | No |
+| `decimals` | Decimal places for returned scores, confidence, and probabilities, including for_each answers. The packaged default is 2. Applies to output only. | integer | — | No |
+| <span className="ww-param-group-label">Conditions</span> |  |  |  |  |
+| `if` | Condition that determines whether the wrangle runs as a whole. Recipe variables may be referenced with `${variable}`. | string | — | No |
+| `where` | Filter rows before applying the wrangle using SQL-like criteria, such as `column1 = 123 OR column2 = 'abc'`. | string | — | No |
+| `where_params` | Values used with `where` for parameterized criteria. Uses SQLite placeholder syntax such as `?` or `:name`. | array, object | — | No |
+
+</div>
+
+Required follows the recipe schema. Default records the Python argument default;
+a schema may require an argument even when Python provides a default.
+
+</details>
+
+<details className="ww-field-disclosure">
+
+<summary>JSON schema</summary>
 
 Schema source: upstream-docstring. Conditional and cross-parameter
 rules below apply in addition to the parameter table. References resolve against
@@ -1930,89 +2013,6 @@ the [complete recipe schema](/schemas/recipes/registry/schema.json).
 
 </details>
 
-### Examples
-
-### Classify an issue and identify repeat contact
-
-Set `TYPESAFE_API_KEY` in the recipe execution environment. Declare `type` inside every question and quote the `"true"` and `"false"` criterion keys. `is_repeat_contact` contains a probability from 0 to 1. The input column remains in the result.
-
-The output below is illustrative. AI answers, confidence, and probabilities can vary.
-
-```yaml
-wrangles:
-  - ai.decisions:
-      input: Message
-      api_key: ${TYPESAFE_API_KEY}
-      questions:
-        issue_type:
-          type: choose
-          instructions: Which kind of issue is being reported?
-          criteria:
-            Bug: A feature behaves incorrectly or fails.
-            Account: Sign-in, access, or account administration.
-            Other: A request outside those categories.
-        is_repeat_contact:
-          type: true_false
-          instructions: Has the customer contacted support about this before?
-          criteria:
-            'true': Mentions an earlier attempt to contact support.
-            'false': Gives no indication of an earlier contact.
-```
-
-<div className="ww-sample-grid">
-
-<div className="ww-sample-panel ww-sample-panel--input" data-sample-role="input">
-
-| Message |
-| --- |
-| Export crashes in Safari. I have reported this twice already. |
-
-</div>
-
-<div className="ww-sample-panel ww-sample-panel--output" data-sample-role="output">
-
-| issue_type | issue_type_confidence | issue_type_probabilities | is_repeat_contact | is_repeat_contact_true_criteria |
-| --- | --- | --- | --- | --- |
-| Bug | 1.0 | `{"Bug": 1.0, "Account": 0.0, "Other": 0.0}` | 0.97 | Mentions an earlier attempt to contact support. |
-
-</div>
-
-</div>
-
-<details className="ww-field-disclosure">
-
-<summary>Parameters</summary>
-
-<div className="ww-parameters-table">
-
-| Name | Description | Accepted Values | Default | Required |
-| --- | --- | --- | --- | --- |
-| <span className="ww-param-group-label">I/O</span> |  |  |  |  |
-| `input` | Input column(s) sent as the shared provider state; omit to supply all columns. Question templates and for_each sources can reference other columns in the row. | string, integer, array | `null` | No |
-| <span className="ww-param-group-label">Options</span> |  |  |  |  |
-| `questions` | Questions to answer for each input row, keyed by their distinct labels. | object | — | Yes |
-| `api_key` | Provider API key; defaults to TYPESAFE_API_KEY or OPENROUTER_API_KEY for the selected provider. | string | `null` | No |
-| `model` | Model ID; defaults to this wrangle's AI catalog selection. | string | `null` | No |
-| `provider` | The packaged default is TypeSafe. Composite decisions also accept Microsoft as the model owner. | string; one of:<ul className="ww-param-enum-values"><li>typesafe</li><li>openrouter</li><li>microsoft</li></ul> | `null` | No |
-| `protocol` | Provider protocol selected through the AI catalog. | string; one of:<ul className="ww-param-enum-values"><li>systemone</li><li>decisions</li></ul> | `null` | No |
-| `threads` | Maximum row requests in parallel; defaults to the AI catalog. | integer | `null` | No |
-| `timeout` | Per-attempt request timeout in seconds; defaults to the AI catalog. | number | `null` | No |
-| `retries` | Additional attempts for retryable failures; defaults to the AI catalog. | integer | `null` | No |
-| `cache` | Reuse identical successful requests through the shared AI cache. Off by default for these wrangles; set true to enable. | boolean | `null` | No |
-| `cache_ttl` | Override the cache result lifetime in seconds. | number | `null` | No |
-| `decimals` | Decimal places for returned scores, confidence, and probabilities, including for_each answers. The packaged default is 2. Applies to output only. | integer | — | No |
-| <span className="ww-param-group-label">Conditions</span> |  |  |  |  |
-| `if` | Condition that determines whether the wrangle runs as a whole. Recipe variables may be referenced with `${variable}`. | string | — | No |
-| `where` | Filter rows before applying the wrangle using SQL-like criteria, such as `column1 = 123 OR column2 = 'abc'`. | string | — | No |
-| `where_params` | Values used with `where` for parameterized criteria. Uses SQLite placeholder syntax such as `?` or `:name`. | array, object | — | No |
-
-</div>
-
-Required follows the recipe schema. Default records the Python argument default;
-a schema may require an argument even when Python provides a default.
-
-</details>
-
 <details className="ww-field-disclosure">
 
 <summary>Access</summary>
@@ -2066,9 +2066,85 @@ Column references in instructions can use `{{ column_name }}`. Use `for_each` wh
 
 Guidance adapted from the [original AI Wrangles documentation](https://wrangles.io/en/python/recipes/wrangles/ai). Parameter tables and nested validation rules are generated from the pinned WranglesPY schema, not maintained separately here.
 
+### Examples
+
+### Score the severity of a support issue
+
+Set `TYPESAFE_API_KEY` in the recipe execution environment. Criteria positions start at zero. This illustrative score is `0 × 0.0 + 1 × 0.6 + 2 × 0.4 = 1.4`; it can fall between levels. The probability dictionary uses the exact criterion descriptions as keys. The input column remains in the result.
+
+AI scores, confidence, and probabilities can vary.
+
+```yaml
+wrangles:
+  - ai.score:
+      input: Message
+      api_key: ${TYPESAFE_API_KEY}
+      questions:
+        bug_severity:
+          instructions: How much does this issue prevent users from completing their work?
+          criteria:
+            - Appearance issue; work is unaffected.
+            - A feature fails; another method remains available.
+            - Work cannot continue using any available method.
+```
+
+<div className="ww-sample-grid">
+
+<div className="ww-sample-panel ww-sample-panel--input" data-sample-role="input">
+
+| Message |
+| --- |
+| Export crashes in Safari but works in Chrome. Some users cannot switch browsers. |
+
+</div>
+
+<div className="ww-sample-panel ww-sample-panel--output" data-sample-role="output">
+
+| bug_severity | bug_severity_confidence | bug_severity_probabilities |
+| --- | --- | --- |
+| 1.4 | 0.4 | `{"Appearance issue; work is unaffected.": 0.0, "A feature fails; another method remains available.": 0.6, "Work cannot continue using any available method.": 0.4}` |
+
+</div>
+
+</div>
+
 <details className="ww-field-disclosure">
 
-<summary>Complete configuration schema</summary>
+<summary>Parameters</summary>
+
+<div className="ww-parameters-table">
+
+| Name | Description | Accepted Values | Default | Required |
+| --- | --- | --- | --- | --- |
+| <span className="ww-param-group-label">I/O</span> |  |  |  |  |
+| `input` | Input column(s) sent as the shared provider state; omit to supply all columns. Question templates and for_each sources can reference other columns in the row. | string, integer, array | `null` | No |
+| <span className="ww-param-group-label">Options</span> |  |  |  |  |
+| `questions` | Questions to answer for each input row, keyed by their distinct labels. | object | — | Yes |
+| `api_key` | Provider API key; defaults to TYPESAFE_API_KEY or OPENROUTER_API_KEY for the selected provider. | string | `null` | No |
+| `model` | Model ID; defaults to this wrangle's AI catalog selection. | string | `null` | No |
+| `provider` | The packaged default is TypeSafe. Composite decisions also accept Microsoft as the model owner. | string; one of:<ul className="ww-param-enum-values"><li>typesafe</li><li>openrouter</li></ul> | `null` | No |
+| `protocol` | Provider protocol selected through the AI catalog. | string; one of:<ul className="ww-param-enum-values"><li>systemone</li><li>decisions</li></ul> | `null` | No |
+| `threads` | Maximum row requests in parallel; defaults to the AI catalog. | integer | `null` | No |
+| `timeout` | Per-attempt request timeout in seconds; defaults to the AI catalog. | number | `null` | No |
+| `retries` | Additional attempts for retryable failures; defaults to the AI catalog. | integer | `null` | No |
+| `cache` | Reuse identical successful requests through the shared AI cache. Off by default for these wrangles; set true to enable. | boolean | `null` | No |
+| `cache_ttl` | Override the cache result lifetime in seconds. | number | `null` | No |
+| `decimals` | Decimal places for returned scores, confidence, and probabilities, including for_each answers. The packaged default is 2. Applies to output only. | integer | `2` | No |
+| <span className="ww-param-group-label">Conditions</span> |  |  |  |  |
+| `if` | Condition that determines whether the wrangle runs as a whole. Recipe variables may be referenced with `${variable}`. | string | — | No |
+| `where` | Filter rows before applying the wrangle using SQL-like criteria, such as `column1 = 123 OR column2 = 'abc'`. | string | — | No |
+| `where_params` | Values used with `where` for parameterized criteria. Uses SQLite placeholder syntax such as `?` or `:name`. | array, object | — | No |
+
+</div>
+
+Required follows the recipe schema. Default records the Python argument default;
+a schema may require an argument even when Python provides a default.
+
+</details>
+
+<details className="ww-field-disclosure">
+
+<summary>JSON schema</summary>
 
 Schema source: upstream-docstring. Conditional and cross-parameter
 rules below apply in addition to the parameter table. References resolve against
@@ -2309,82 +2385,6 @@ the [complete recipe schema](/schemas/recipes/registry/schema.json).
 
 </details>
 
-### Examples
-
-### Score the severity of a support issue
-
-Set `TYPESAFE_API_KEY` in the recipe execution environment. Criteria positions start at zero. This illustrative score is `0 × 0.0 + 1 × 0.6 + 2 × 0.4 = 1.4`; it can fall between levels. The probability dictionary uses the exact criterion descriptions as keys. The input column remains in the result.
-
-AI scores, confidence, and probabilities can vary.
-
-```yaml
-wrangles:
-  - ai.score:
-      input: Message
-      api_key: ${TYPESAFE_API_KEY}
-      questions:
-        bug_severity:
-          instructions: How much does this issue prevent users from completing their work?
-          criteria:
-            - Appearance issue; work is unaffected.
-            - A feature fails; another method remains available.
-            - Work cannot continue using any available method.
-```
-
-<div className="ww-sample-grid">
-
-<div className="ww-sample-panel ww-sample-panel--input" data-sample-role="input">
-
-| Message |
-| --- |
-| Export crashes in Safari but works in Chrome. Some users cannot switch browsers. |
-
-</div>
-
-<div className="ww-sample-panel ww-sample-panel--output" data-sample-role="output">
-
-| bug_severity | bug_severity_confidence | bug_severity_probabilities |
-| --- | --- | --- |
-| 1.4 | 0.4 | `{"Appearance issue; work is unaffected.": 0.0, "A feature fails; another method remains available.": 0.6, "Work cannot continue using any available method.": 0.4}` |
-
-</div>
-
-</div>
-
-<details className="ww-field-disclosure">
-
-<summary>Parameters</summary>
-
-<div className="ww-parameters-table">
-
-| Name | Description | Accepted Values | Default | Required |
-| --- | --- | --- | --- | --- |
-| <span className="ww-param-group-label">I/O</span> |  |  |  |  |
-| `input` | Input column(s) sent as the shared provider state; omit to supply all columns. Question templates and for_each sources can reference other columns in the row. | string, integer, array | `null` | No |
-| <span className="ww-param-group-label">Options</span> |  |  |  |  |
-| `questions` | Questions to answer for each input row, keyed by their distinct labels. | object | — | Yes |
-| `api_key` | Provider API key; defaults to TYPESAFE_API_KEY or OPENROUTER_API_KEY for the selected provider. | string | `null` | No |
-| `model` | Model ID; defaults to this wrangle's AI catalog selection. | string | `null` | No |
-| `provider` | The packaged default is TypeSafe. Composite decisions also accept Microsoft as the model owner. | string; one of:<ul className="ww-param-enum-values"><li>typesafe</li><li>openrouter</li></ul> | `null` | No |
-| `protocol` | Provider protocol selected through the AI catalog. | string; one of:<ul className="ww-param-enum-values"><li>systemone</li><li>decisions</li></ul> | `null` | No |
-| `threads` | Maximum row requests in parallel; defaults to the AI catalog. | integer | `null` | No |
-| `timeout` | Per-attempt request timeout in seconds; defaults to the AI catalog. | number | `null` | No |
-| `retries` | Additional attempts for retryable failures; defaults to the AI catalog. | integer | `null` | No |
-| `cache` | Reuse identical successful requests through the shared AI cache. Off by default for these wrangles; set true to enable. | boolean | `null` | No |
-| `cache_ttl` | Override the cache result lifetime in seconds. | number | `null` | No |
-| `decimals` | Decimal places for returned scores, confidence, and probabilities, including for_each answers. The packaged default is 2. Applies to output only. | integer | `2` | No |
-| <span className="ww-param-group-label">Conditions</span> |  |  |  |  |
-| `if` | Condition that determines whether the wrangle runs as a whole. Recipe variables may be referenced with `${variable}`. | string | — | No |
-| `where` | Filter rows before applying the wrangle using SQL-like criteria, such as `column1 = 123 OR column2 = 'abc'`. | string | — | No |
-| `where_params` | Values used with `where` for parameterized criteria. Uses SQLite placeholder syntax such as `?` or `:name`. | array, object | — | No |
-
-</div>
-
-Required follows the recipe schema. Default records the Python argument default;
-a schema may require an argument even when Python provides a default.
-
-</details>
-
 <details className="ww-field-disclosure">
 
 <summary>Access</summary>
@@ -2469,9 +2469,85 @@ Title-case Description into Name. Count matching normalized names across all sup
 
 Set `skill_package` to the folder containing `plugin.json`. Relative paths are resolved from the recipe process's working directory. You can also set `WRANGLES_AGENT_PLUGIN` to that folder and omit `skill_package`.
 
+### Examples
+
+### Apply a reusable product cleanup Skill
+
+The output below illustrates the transformation defined by the local Skill. A hosted runner needs the same Skill folder at its configured path, along with the optional runtime and AI credentials.
+
+```yaml
+wrangles:
+  - ai.skill:
+      input: Description
+      output:
+        Name:
+          type: string
+          description: Product description in title case.
+        Count:
+          type: integer
+          description: Number of rows with the same normalized Name.
+      skill: normalize-products
+      skill_package: ./product-skills
+      api_key: ${OPENAI_API_KEY}
+```
+
+<div className="ww-sample-grid">
+
+<div className="ww-sample-panel ww-sample-panel--input" data-sample-role="input">
+
+| Description |
+| --- |
+| PUMP seal |
+| valve kit |
+| pump SEAL |
+
+</div>
+
+<div className="ww-sample-panel ww-sample-panel--output" data-sample-role="output">
+
+| Name | Count |
+| --- | --- |
+| Pump Seal | 2 |
+| Valve Kit | 1 |
+| Pump Seal | 2 |
+
+</div>
+
+</div>
+
 <details className="ww-field-disclosure">
 
-<summary>Complete configuration schema</summary>
+<summary>Parameters</summary>
+
+<div className="ww-parameters-table">
+
+| Name | Description | Accepted Values | Default | Required |
+| --- | --- | --- | --- | --- |
+| <span className="ww-param-group-label">I/O</span> |  |  |  |  |
+| `input` | The input parameter. | string or array | — | Yes |
+| `output` | The output parameter. | object | — | Yes |
+| <span className="ww-param-group-label">Options</span> |  |  |  |  |
+| `skill` | The skill parameter. | string | `null` | Conditional; see schema |
+| `skill_package` | Agent Plugins directory. Defaults to WRANGLES_AGENT_PLUGIN. | string | `null` | No |
+| `model` | OpenAI inference model ID; distinct from the Skill name. | string | `"gpt-5-mini"` | No |
+| `api_key` | OpenAI BYOK key; defaults to OPENAI_API_KEY. | string | `null` | No |
+| `timeout` | The timeout parameter. | number | `120` | No |
+| `model_id` | The model_id parameter. | string | `null` | Conditional; see schema |
+| <span className="ww-param-group-label">Conditions</span> |  |  |  |  |
+| `if` | Condition that determines whether the wrangle runs as a whole. Recipe variables may be referenced with `${variable}`. | string | — | No |
+| `where` | Filter rows before applying the wrangle using SQL-like criteria, such as `column1 = 123 OR column2 = 'abc'`. | string | — | No |
+| `where_params` | Values used with `where` for parameterized criteria. Uses SQLite placeholder syntax such as `?` or `:name`. | array, object | — | No |
+
+</div>
+
+Required follows the recipe schema. Default records the Python argument default;
+a schema may require an argument even when Python provides a default.
+
+</details>
+
+<details className="ww-field-disclosure">
+
+<summary>JSON schema</summary>
 
 Schema source: upstream-docstring. Conditional and cross-parameter
 rules below apply in addition to the parameter table. References resolve against
@@ -2585,82 +2661,6 @@ the [complete recipe schema](/schemas/recipes/registry/schema.json).
 
 </details>
 
-### Examples
-
-### Apply a reusable product cleanup Skill
-
-The output below illustrates the transformation defined by the local Skill. A hosted runner needs the same Skill folder at its configured path, along with the optional runtime and AI credentials.
-
-```yaml
-wrangles:
-  - ai.skill:
-      input: Description
-      output:
-        Name:
-          type: string
-          description: Product description in title case.
-        Count:
-          type: integer
-          description: Number of rows with the same normalized Name.
-      skill: normalize-products
-      skill_package: ./product-skills
-      api_key: ${OPENAI_API_KEY}
-```
-
-<div className="ww-sample-grid">
-
-<div className="ww-sample-panel ww-sample-panel--input" data-sample-role="input">
-
-| Description |
-| --- |
-| PUMP seal |
-| valve kit |
-| pump SEAL |
-
-</div>
-
-<div className="ww-sample-panel ww-sample-panel--output" data-sample-role="output">
-
-| Name | Count |
-| --- | --- |
-| Pump Seal | 2 |
-| Valve Kit | 1 |
-| Pump Seal | 2 |
-
-</div>
-
-</div>
-
-<details className="ww-field-disclosure">
-
-<summary>Parameters</summary>
-
-<div className="ww-parameters-table">
-
-| Name | Description | Accepted Values | Default | Required |
-| --- | --- | --- | --- | --- |
-| <span className="ww-param-group-label">I/O</span> |  |  |  |  |
-| `input` | The input parameter. | string or array | — | Yes |
-| `output` | The output parameter. | object | — | Yes |
-| <span className="ww-param-group-label">Options</span> |  |  |  |  |
-| `skill` | The skill parameter. | string | `null` | Conditional; see schema |
-| `skill_package` | Agent Plugins directory. Defaults to WRANGLES_AGENT_PLUGIN. | string | `null` | No |
-| `model` | OpenAI inference model ID; distinct from the Skill name. | string | `"gpt-5-mini"` | No |
-| `api_key` | OpenAI BYOK key; defaults to OPENAI_API_KEY. | string | `null` | No |
-| `timeout` | The timeout parameter. | number | `120` | No |
-| `model_id` | The model_id parameter. | string | `null` | Conditional; see schema |
-| <span className="ww-param-group-label">Conditions</span> |  |  |  |  |
-| `if` | Condition that determines whether the wrangle runs as a whole. Recipe variables may be referenced with `${variable}`. | string | — | No |
-| `where` | Filter rows before applying the wrangle using SQL-like criteria, such as `column1 = 123 OR column2 = 'abc'`. | string | — | No |
-| `where_params` | Values used with `where` for parameterized criteria. Uses SQLite placeholder syntax such as `?` or `:name`. | array, object | — | No |
-
-</div>
-
-Required follows the recipe schema. Default records the Python argument default;
-a schema may require an argument even when Python provides a default.
-
-</details>
-
 <details className="ww-field-disclosure">
 
 <summary>Access</summary>
@@ -2712,9 +2712,84 @@ Define named questions with `instructions` describing the statement to evaluate.
 
 Guidance adapted from the [original AI Wrangles documentation](https://wrangles.io/en/python/recipes/wrangles/ai). Parameter tables and nested validation rules are generated from the pinned WranglesPY schema, not maintained separately here.
 
+### Examples
+
+### Identify repeat contact
+
+Set `TYPESAFE_API_KEY` in the recipe execution environment. The question label creates the probability column and its `_true_criteria` companion. Quote the `"true"` and `"false"` keys in YAML. The input column remains in the result.
+
+The output below is illustrative. AI probabilities can vary. A value of `0.94` represents a 94% probability that the statement is true.
+
+```yaml
+wrangles:
+  - ai.true_false:
+      input: Message
+      api_key: ${TYPESAFE_API_KEY}
+      questions:
+        is_repeat_contact:
+          instructions: Has the customer contacted support about this before?
+          criteria:
+            "true": Mentions an earlier attempt to contact support.
+            "false": Gives no indication of an earlier contact.
+```
+
+<div className="ww-sample-grid">
+
+<div className="ww-sample-panel ww-sample-panel--input" data-sample-role="input">
+
+| Message |
+| --- |
+| I have asked three times now. Can I please speak to a real person? |
+
+</div>
+
+<div className="ww-sample-panel ww-sample-panel--output" data-sample-role="output">
+
+| is_repeat_contact | is_repeat_contact_true_criteria |
+| --- | --- |
+| 0.94 | Mentions an earlier attempt to contact support. |
+
+</div>
+
+</div>
+
 <details className="ww-field-disclosure">
 
-<summary>Complete configuration schema</summary>
+<summary>Parameters</summary>
+
+<div className="ww-parameters-table">
+
+| Name | Description | Accepted Values | Default | Required |
+| --- | --- | --- | --- | --- |
+| <span className="ww-param-group-label">I/O</span> |  |  |  |  |
+| `input` | Input column(s) sent as the shared provider state; omit to supply all columns. Question templates and for_each sources can reference other columns in the row. | string, integer, array | `null` | No |
+| <span className="ww-param-group-label">Options</span> |  |  |  |  |
+| `questions` | Questions to answer for each input row, keyed by their distinct labels. | object | — | Yes |
+| `api_key` | Provider API key; defaults to TYPESAFE_API_KEY or OPENROUTER_API_KEY for the selected provider. | string | `null` | No |
+| `model` | Model ID; defaults to this wrangle's AI catalog selection. | string | `null` | No |
+| `provider` | The packaged default is TypeSafe. Composite decisions also accept Microsoft as the model owner. | string; one of:<ul className="ww-param-enum-values"><li>typesafe</li><li>openrouter</li></ul> | `null` | No |
+| `protocol` | Provider protocol selected through the AI catalog. | string; one of:<ul className="ww-param-enum-values"><li>systemone</li><li>decisions</li></ul> | `null` | No |
+| `threads` | Maximum row requests in parallel; defaults to the AI catalog. | integer | `null` | No |
+| `timeout` | Per-attempt request timeout in seconds; defaults to the AI catalog. | number | `null` | No |
+| `retries` | Additional attempts for retryable failures; defaults to the AI catalog. | integer | `null` | No |
+| `cache` | Reuse identical successful requests through the shared AI cache. Off by default for these wrangles; set true to enable. | boolean | `null` | No |
+| `cache_ttl` | Override the cache result lifetime in seconds. | number | `null` | No |
+| `decimals` | Decimal places for returned scores, confidence, and probabilities, including for_each answers. The packaged default is 2. Applies to output only. | integer | `2` | No |
+| <span className="ww-param-group-label">Conditions</span> |  |  |  |  |
+| `if` | Condition that determines whether the wrangle runs as a whole. Recipe variables may be referenced with `${variable}`. | string | — | No |
+| `where` | Filter rows before applying the wrangle using SQL-like criteria, such as `column1 = 123 OR column2 = 'abc'`. | string | — | No |
+| `where_params` | Values used with `where` for parameterized criteria. Uses SQLite placeholder syntax such as `?` or `:name`. | array, object | — | No |
+
+</div>
+
+Required follows the recipe schema. Default records the Python argument default;
+a schema may require an argument even when Python provides a default.
+
+</details>
+
+<details className="ww-field-disclosure">
+
+<summary>JSON schema</summary>
 
 Schema source: upstream-docstring. Conditional and cross-parameter
 rules below apply in addition to the parameter table. References resolve against
@@ -2969,81 +3044,6 @@ the [complete recipe schema](/schemas/recipes/registry/schema.json).
 
 </details>
 
-### Examples
-
-### Identify repeat contact
-
-Set `TYPESAFE_API_KEY` in the recipe execution environment. The question label creates the probability column and its `_true_criteria` companion. Quote the `"true"` and `"false"` keys in YAML. The input column remains in the result.
-
-The output below is illustrative. AI probabilities can vary. A value of `0.94` represents a 94% probability that the statement is true.
-
-```yaml
-wrangles:
-  - ai.true_false:
-      input: Message
-      api_key: ${TYPESAFE_API_KEY}
-      questions:
-        is_repeat_contact:
-          instructions: Has the customer contacted support about this before?
-          criteria:
-            "true": Mentions an earlier attempt to contact support.
-            "false": Gives no indication of an earlier contact.
-```
-
-<div className="ww-sample-grid">
-
-<div className="ww-sample-panel ww-sample-panel--input" data-sample-role="input">
-
-| Message |
-| --- |
-| I have asked three times now. Can I please speak to a real person? |
-
-</div>
-
-<div className="ww-sample-panel ww-sample-panel--output" data-sample-role="output">
-
-| is_repeat_contact | is_repeat_contact_true_criteria |
-| --- | --- |
-| 0.94 | Mentions an earlier attempt to contact support. |
-
-</div>
-
-</div>
-
-<details className="ww-field-disclosure">
-
-<summary>Parameters</summary>
-
-<div className="ww-parameters-table">
-
-| Name | Description | Accepted Values | Default | Required |
-| --- | --- | --- | --- | --- |
-| <span className="ww-param-group-label">I/O</span> |  |  |  |  |
-| `input` | Input column(s) sent as the shared provider state; omit to supply all columns. Question templates and for_each sources can reference other columns in the row. | string, integer, array | `null` | No |
-| <span className="ww-param-group-label">Options</span> |  |  |  |  |
-| `questions` | Questions to answer for each input row, keyed by their distinct labels. | object | — | Yes |
-| `api_key` | Provider API key; defaults to TYPESAFE_API_KEY or OPENROUTER_API_KEY for the selected provider. | string | `null` | No |
-| `model` | Model ID; defaults to this wrangle's AI catalog selection. | string | `null` | No |
-| `provider` | The packaged default is TypeSafe. Composite decisions also accept Microsoft as the model owner. | string; one of:<ul className="ww-param-enum-values"><li>typesafe</li><li>openrouter</li></ul> | `null` | No |
-| `protocol` | Provider protocol selected through the AI catalog. | string; one of:<ul className="ww-param-enum-values"><li>systemone</li><li>decisions</li></ul> | `null` | No |
-| `threads` | Maximum row requests in parallel; defaults to the AI catalog. | integer | `null` | No |
-| `timeout` | Per-attempt request timeout in seconds; defaults to the AI catalog. | number | `null` | No |
-| `retries` | Additional attempts for retryable failures; defaults to the AI catalog. | integer | `null` | No |
-| `cache` | Reuse identical successful requests through the shared AI cache. Off by default for these wrangles; set true to enable. | boolean | `null` | No |
-| `cache_ttl` | Override the cache result lifetime in seconds. | number | `null` | No |
-| `decimals` | Decimal places for returned scores, confidence, and probabilities, including for_each answers. The packaged default is 2. Applies to output only. | integer | `2` | No |
-| <span className="ww-param-group-label">Conditions</span> |  |  |  |  |
-| `if` | Condition that determines whether the wrangle runs as a whole. Recipe variables may be referenced with `${variable}`. | string | — | No |
-| `where` | Filter rows before applying the wrangle using SQL-like criteria, such as `column1 = 123 OR column2 = 'abc'`. | string | — | No |
-| `where_params` | Values used with `where` for parameterized criteria. Uses SQLite placeholder syntax such as `?` or `:name`. | array, object | — | No |
-
-</div>
-
-Required follows the recipe schema. Default records the Python argument default;
-a schema may require an argument even when Python provides a default.
-
-</details>
-
 <details className="ww-field-disclosure">
 
 <summary>Access</summary>
@@ -3090,66 +3090,6 @@ a schema may require an argument even when Python provides a default.
 ## Classify <CopyableCode value="classify" /> {#classify}
 
 Run a custom classification wrangle on the specified column or columns. A classification wrangle must be trained first.
-
-<details className="ww-field-disclosure">
-
-<summary>Complete configuration schema</summary>
-
-Schema source: upstream-docstring. Conditional and cross-parameter
-rules below apply in addition to the parameter table. References resolve against
-the [complete recipe schema](/schemas/recipes/registry/schema.json).
-
-
-
-```json
-{
-  "type": "object",
-  "catalog_id": "71",
-  "status": "active",
-  "description": "Run classify wrangles on the specified columns.\nRequires WrangleWorks Account and Subscription.\n",
-  "required": [
-    "input",
-    "output",
-    "model_id"
-  ],
-  "properties": {
-    "input": {
-      "type": [
-        "string",
-        "integer",
-        "array"
-      ],
-      "description": "Name of the input column."
-    },
-    "output": {
-      "type": [
-        "string",
-        "array"
-      ],
-      "description": "Name of the output column."
-    },
-    "model_id": {
-      "type": "string",
-      "description": "ID of the classification model to be used"
-    },
-    "include_confidence": {
-      "type": "boolean",
-      "description": "For models that support it, include the confidence level in the output"
-    },
-    "if": {
-      "$ref": "#/$defs/wrangles/commonProperties/if"
-    },
-    "where": {
-      "$ref": "#/$defs/wrangles/commonProperties/where"
-    },
-    "where_params": {
-      "$ref": "#/$defs/wrangles/commonProperties/where_params"
-    }
-  }
-}
-```
-
-</details>
 
 ### Examples
 
@@ -3213,6 +3153,66 @@ a schema may require an argument even when Python provides a default.
 
 <details className="ww-field-disclosure">
 
+<summary>JSON schema</summary>
+
+Schema source: upstream-docstring. Conditional and cross-parameter
+rules below apply in addition to the parameter table. References resolve against
+the [complete recipe schema](/schemas/recipes/registry/schema.json).
+
+
+
+```json
+{
+  "type": "object",
+  "catalog_id": "71",
+  "status": "active",
+  "description": "Run classify wrangles on the specified columns.\nRequires WrangleWorks Account and Subscription.\n",
+  "required": [
+    "input",
+    "output",
+    "model_id"
+  ],
+  "properties": {
+    "input": {
+      "type": [
+        "string",
+        "integer",
+        "array"
+      ],
+      "description": "Name of the input column."
+    },
+    "output": {
+      "type": [
+        "string",
+        "array"
+      ],
+      "description": "Name of the output column."
+    },
+    "model_id": {
+      "type": "string",
+      "description": "ID of the classification model to be used"
+    },
+    "include_confidence": {
+      "type": "boolean",
+      "description": "For models that support it, include the confidence level in the output"
+    },
+    "if": {
+      "$ref": "#/$defs/wrangles/commonProperties/if"
+    },
+    "where": {
+      "$ref": "#/$defs/wrangles/commonProperties/where"
+    },
+    "where_params": {
+      "$ref": "#/$defs/wrangles/commonProperties/where_params"
+    }
+  }
+}
+```
+
+</details>
+
+<details className="ww-field-disclosure">
+
 <summary>Access</summary>
 
 | Requirement | Value |
@@ -3257,9 +3257,78 @@ a schema may require an argument even when Python provides a default.
 
 Use a model from huggingface
 
+### Examples
+
+This template uses a Hugging Face summarization model. The exact response shape and text depend on the selected model.
+
+
+
+```yaml
+wrangles:
+  - huggingface:
+      input:
+        - Product Description
+      output:
+        - Summary
+      api_token: Your Hugging Face API token
+      model: facebook/bart-large-cnn
+```
+
+<div className="ww-sample-grid">
+
+<div className="ww-sample-panel ww-sample-panel--input" data-sample-role="input">
+
+| Product Description |
+| --- |
+| A cordless drill with two batteries, a charger, and a compact carrying case. |
+
+</div>
+
+<div className="ww-sample-panel ww-sample-panel--output" data-sample-role="output">
+
+| Summary |
+| --- |
+| Cordless drill kit with batteries, charger, and case. |
+
+</div>
+
+</div>
+
+_Template based on the documented parameters; no published source example is currently available._
+
 <details className="ww-field-disclosure">
 
-<summary>Complete configuration schema</summary>
+<summary>Parameters</summary>
+
+<div className="ww-parameters-table">
+
+| Name | Description | Accepted Values | Default | Required |
+| --- | --- | --- | --- | --- |
+| <span className="ww-param-group-label">I/O</span> |  |  |  |  |
+| `input` | Name of the input column. | string, integer, array | — | Yes |
+| `output` | Name of the output column. If not provided, will overwrite the input column<br /> | string, array | `null` | No |
+| <span className="ww-param-group-label">Options</span> |  |  |  |  |
+| `parameters` | Optionally, provide additional parameters to define the model behaviour | object | `null` | No |
+| `timeout` | Request timeout in seconds; defaults to the AI configuration. | number | `null` | No |
+| `retries` | Additional attempts after transient failures; defaults to the AI configuration. | integer | `null` | No |
+| <span className="ww-param-group-label">Details</span> |  |  |  |  |
+| `api_token` | Huggingface API Token | string | — | Yes |
+| `model` | Name of the model to use. e.g. facebook/bart-large-cnn | string | — | Yes |
+| <span className="ww-param-group-label">Conditions</span> |  |  |  |  |
+| `if` | Condition that determines whether the wrangle runs as a whole. Recipe variables may be referenced with `${variable}`. | string | — | No |
+| `where` | Filter rows before applying the wrangle using SQL-like criteria, such as `column1 = 123 OR column2 = 'abc'`. | string | — | No |
+| `where_params` | Values used with `where` for parameterized criteria. Uses SQLite placeholder syntax such as `?` or `:name`. | array, object | — | No |
+
+</div>
+
+Required follows the recipe schema. Default records the Python argument default;
+a schema may require an argument even when Python provides a default.
+
+</details>
+
+<details className="ww-field-disclosure">
+
+<summary>JSON schema</summary>
 
 Schema source: upstream-docstring. Conditional and cross-parameter
 rules below apply in addition to the parameter table. References resolve against
@@ -3328,75 +3397,6 @@ the [complete recipe schema](/schemas/recipes/registry/schema.json).
   }
 }
 ```
-
-</details>
-
-### Examples
-
-This template uses a Hugging Face summarization model. The exact response shape and text depend on the selected model.
-
-
-
-```yaml
-wrangles:
-  - huggingface:
-      input:
-        - Product Description
-      output:
-        - Summary
-      api_token: Your Hugging Face API token
-      model: facebook/bart-large-cnn
-```
-
-<div className="ww-sample-grid">
-
-<div className="ww-sample-panel ww-sample-panel--input" data-sample-role="input">
-
-| Product Description |
-| --- |
-| A cordless drill with two batteries, a charger, and a compact carrying case. |
-
-</div>
-
-<div className="ww-sample-panel ww-sample-panel--output" data-sample-role="output">
-
-| Summary |
-| --- |
-| Cordless drill kit with batteries, charger, and case. |
-
-</div>
-
-</div>
-
-_Template based on the documented parameters; no published source example is currently available._
-
-<details className="ww-field-disclosure">
-
-<summary>Parameters</summary>
-
-<div className="ww-parameters-table">
-
-| Name | Description | Accepted Values | Default | Required |
-| --- | --- | --- | --- | --- |
-| <span className="ww-param-group-label">I/O</span> |  |  |  |  |
-| `input` | Name of the input column. | string, integer, array | — | Yes |
-| `output` | Name of the output column. If not provided, will overwrite the input column<br /> | string, array | `null` | No |
-| <span className="ww-param-group-label">Options</span> |  |  |  |  |
-| `parameters` | Optionally, provide additional parameters to define the model behaviour | object | `null` | No |
-| `timeout` | Request timeout in seconds; defaults to the AI configuration. | number | `null` | No |
-| `retries` | Additional attempts after transient failures; defaults to the AI configuration. | integer | `null` | No |
-| <span className="ww-param-group-label">Details</span> |  |  |  |  |
-| `api_token` | Huggingface API Token | string | — | Yes |
-| `model` | Name of the model to use. e.g. facebook/bart-large-cnn | string | — | Yes |
-| <span className="ww-param-group-label">Conditions</span> |  |  |  |  |
-| `if` | Condition that determines whether the wrangle runs as a whole. Recipe variables may be referenced with `${variable}`. | string | — | No |
-| `where` | Filter rows before applying the wrangle using SQL-like criteria, such as `column1 = 123 OR column2 = 'abc'`. | string | — | No |
-| `where_params` | Values used with `where` for parameterized criteria. Uses SQLite placeholder syntax such as `?` or `:name`. | array, object | — | No |
-
-</div>
-
-Required follows the recipe schema. Default records the Python argument default;
-a schema may require an argument even when Python provides a default.
 
 </details>
 

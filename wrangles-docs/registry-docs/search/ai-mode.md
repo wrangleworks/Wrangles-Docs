@@ -16,136 +16,6 @@ Retrieve a Google AI Mode answer for each search query using SerpAPI. The wrangl
 
 Use `standardize.clean` afterwards to clean supported formatting, and `extract.ai` to turn the answer into structured fields.
 
-<details className="ww-field-disclosure">
-
-<summary>Complete configuration schema</summary>
-
-Schema source: upstream-docstring. Conditional and cross-parameter
-rules below apply in addition to the parameter table. References resolve against
-the [complete recipe schema](/schemas/recipes/registry/schema.json).
-
-
-
-```json
-{
-  "type": "object",
-  "catalog_id": "154",
-  "status": "active",
-  "description": "Retrieve Google AI Mode Markdown and metadata. Use standardize.clean and extract.ai afterwards for cleanup and structuring.",
-  "additionalProperties": false,
-  "required": [
-    "queries",
-    "id",
-    "output"
-  ],
-  "properties": {
-    "queries": {
-      "type": "string",
-      "description": "Column containing one query string per row. Explode query lists before searching."
-    },
-    "id": {
-      "type": "string",
-      "description": "Input row ID column, retained in metadata.input_row_id."
-    },
-    "output": {
-      "oneOf": [
-        {
-          "type": "string",
-          "minLength": 1
-        },
-        {
-          "type": "array",
-          "minItems": 1,
-          "maxItems": 2,
-          "uniqueItems": true,
-          "items": {
-            "type": "string",
-            "minLength": 1
-          }
-        }
-      ],
-      "description": "Outputs are ordered [ai_mode_results, ai_mode_metadata]. The first is\nthe untouched Markdown body; the optional second is the YAML frontmatter\nas a JSON-compatible dictionary, with query, query_index, input_row_id,\nsearch_id, status and error. Search requests output=md. It does not parse\nheadings, select references, clean the body or extract prices. Blank\nqueries have status Skipped. Missing/malformed metadata, provider errors\nand empty successful answers are explicit errors; non-success rows must\nnot be passed to extraction. query_config and the previous three-output\ncompact/complete/Markdown contract are no longer supported."
-    },
-    "client": {
-      "type": "string",
-      "enum": [
-        "serpapi"
-      ],
-      "default": "serpapi"
-    },
-    "api_key": {
-      "type": "string",
-      "description": "Search key; defaults to SERPAPI_API_KEY."
-    },
-    "threads": {
-      "type": "integer",
-      "minimum": 1,
-      "default": 10
-    },
-    "include_raw_response": {
-      "type": "boolean",
-      "default": false,
-      "description": "Retain the untouched Markdown response including frontmatter under metadata.raw_response for trial capture and replay."
-    },
-    "country": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "description": "Optional country code. Alias: gl. Null or empty means omit."
-    },
-    "gl": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "description": "Optional country code; omitted unless supplied."
-    },
-    "language": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "description": "Optional language code. Alias: hl. Null or empty means omit."
-    },
-    "hl": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "description": "Optional language code; omitted unless supplied."
-    },
-    "location": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "description": "Optional city or geographic location; omitted unless supplied."
-    },
-    "device": {
-      "type": "string",
-      "enum": [
-        "desktop",
-        "mobile",
-        "tablet"
-      ],
-      "description": "Optional device override."
-    },
-    "if": {
-      "$ref": "#/$defs/wrangles/commonProperties/if"
-    },
-    "where": {
-      "$ref": "#/$defs/wrangles/commonProperties/where"
-    },
-    "where_params": {
-      "$ref": "#/$defs/wrangles/commonProperties/where_params"
-    }
-  }
-}
-```
-
-</details>
-
 ## Examples
 
 ### Search for product information
@@ -323,6 +193,136 @@ The complete pipeline requires `SERPAPI_API_KEY` for search and `OPENAI_API_KEY`
 
 Required follows the recipe schema. Default records the Python argument default;
 a schema may require an argument even when Python provides a default.
+
+</details>
+
+<details className="ww-field-disclosure">
+
+<summary>JSON schema</summary>
+
+Schema source: upstream-docstring. Conditional and cross-parameter
+rules below apply in addition to the parameter table. References resolve against
+the [complete recipe schema](/schemas/recipes/registry/schema.json).
+
+
+
+```json
+{
+  "type": "object",
+  "catalog_id": "154",
+  "status": "active",
+  "description": "Retrieve Google AI Mode Markdown and metadata. Use standardize.clean and extract.ai afterwards for cleanup and structuring.",
+  "additionalProperties": false,
+  "required": [
+    "queries",
+    "id",
+    "output"
+  ],
+  "properties": {
+    "queries": {
+      "type": "string",
+      "description": "Column containing one query string per row. Explode query lists before searching."
+    },
+    "id": {
+      "type": "string",
+      "description": "Input row ID column, retained in metadata.input_row_id."
+    },
+    "output": {
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      ],
+      "description": "Outputs are ordered [ai_mode_results, ai_mode_metadata]. The first is\nthe untouched Markdown body; the optional second is the YAML frontmatter\nas a JSON-compatible dictionary, with query, query_index, input_row_id,\nsearch_id, status and error. Search requests output=md. It does not parse\nheadings, select references, clean the body or extract prices. Blank\nqueries have status Skipped. Missing/malformed metadata, provider errors\nand empty successful answers are explicit errors; non-success rows must\nnot be passed to extraction. query_config and the previous three-output\ncompact/complete/Markdown contract are no longer supported."
+    },
+    "client": {
+      "type": "string",
+      "enum": [
+        "serpapi"
+      ],
+      "default": "serpapi"
+    },
+    "api_key": {
+      "type": "string",
+      "description": "Search key; defaults to SERPAPI_API_KEY."
+    },
+    "threads": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 10
+    },
+    "include_raw_response": {
+      "type": "boolean",
+      "default": false,
+      "description": "Retain the untouched Markdown response including frontmatter under metadata.raw_response for trial capture and replay."
+    },
+    "country": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Optional country code. Alias: gl. Null or empty means omit."
+    },
+    "gl": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Optional country code; omitted unless supplied."
+    },
+    "language": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Optional language code. Alias: hl. Null or empty means omit."
+    },
+    "hl": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Optional language code; omitted unless supplied."
+    },
+    "location": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Optional city or geographic location; omitted unless supplied."
+    },
+    "device": {
+      "type": "string",
+      "enum": [
+        "desktop",
+        "mobile",
+        "tablet"
+      ],
+      "description": "Optional device override."
+    },
+    "if": {
+      "$ref": "#/$defs/wrangles/commonProperties/if"
+    },
+    "where": {
+      "$ref": "#/$defs/wrangles/commonProperties/where"
+    },
+    "where_params": {
+      "$ref": "#/$defs/wrangles/commonProperties/where_params"
+    }
+  }
+}
+```
 
 </details>
 

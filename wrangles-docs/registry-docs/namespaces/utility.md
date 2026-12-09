@@ -21,73 +21,6 @@ Utility wrangles, with recipe examples, parameters, and behavior.
 
 Apply a series of wrangles to the individual elements of one or more lists.
 
-<details className="ww-field-disclosure">
-
-<summary>Complete configuration schema</summary>
-
-Schema source: upstream-docstring. Conditional and cross-parameter
-rules below apply in addition to the parameter table. References resolve against
-the [complete recipe schema](/schemas/recipes/registry/schema.json).
-
-
-
-```json
-{
-  "type": "object",
-  "catalog_id": "69",
-  "status": "active",
-  "description": "Apply a series of wrangles to column(s) containing lists. The wrangles will be applied to each element in the list and the results will be returned back as a list.",
-  "additionalProperties": false,
-  "required": [
-    "input",
-    "wrangles"
-  ],
-  "properties": {
-    "input": {
-      "type": [
-        "string",
-        "integer",
-        "array"
-      ],
-      "description": "The column(s) containing the list(s) that the wrangles will be applied to the elements of."
-    },
-    "propagate": {
-      "type": [
-        "string",
-        "array"
-      ],
-      "description": "Limit the column(s) that will be available to the wrangles and replicated for each element. If not specified, all columns will be propogated. This may be useful to limit the memory use for large datasets."
-    },
-    "output": {
-      "type": [
-        "string",
-        "array"
-      ],
-      "description": "Output of the wrangles to save back to the dataframe."
-    },
-    "wrangles": {
-      "type": "array",
-      "description": "List of wrangles to apply",
-      "minItems": 1,
-      "items": {
-        "$ref": "#/$defs/wrangles/items"
-      }
-    },
-    "if": {
-      "$ref": "#/$defs/wrangles/commonProperties/if"
-    },
-    "where": {
-      "$ref": "#/$defs/wrangles/commonProperties/where"
-    },
-    "where_params": {
-      "$ref": "#/$defs/wrangles/commonProperties/where_params"
-    }
-  }
-}
-```
-
-</details>
-
 ### Examples
 
 This example applies `convert.case` to each string in a list, where the wrangle would not normally operate on the list as a whole.
@@ -156,6 +89,73 @@ a schema may require an argument even when Python provides a default.
 
 <details className="ww-field-disclosure">
 
+<summary>JSON schema</summary>
+
+Schema source: upstream-docstring. Conditional and cross-parameter
+rules below apply in addition to the parameter table. References resolve against
+the [complete recipe schema](/schemas/recipes/registry/schema.json).
+
+
+
+```json
+{
+  "type": "object",
+  "catalog_id": "69",
+  "status": "active",
+  "description": "Apply a series of wrangles to column(s) containing lists. The wrangles will be applied to each element in the list and the results will be returned back as a list.",
+  "additionalProperties": false,
+  "required": [
+    "input",
+    "wrangles"
+  ],
+  "properties": {
+    "input": {
+      "type": [
+        "string",
+        "integer",
+        "array"
+      ],
+      "description": "The column(s) containing the list(s) that the wrangles will be applied to the elements of."
+    },
+    "propagate": {
+      "type": [
+        "string",
+        "array"
+      ],
+      "description": "Limit the column(s) that will be available to the wrangles and replicated for each element. If not specified, all columns will be propogated. This may be useful to limit the memory use for large datasets."
+    },
+    "output": {
+      "type": [
+        "string",
+        "array"
+      ],
+      "description": "Output of the wrangles to save back to the dataframe."
+    },
+    "wrangles": {
+      "type": "array",
+      "description": "List of wrangles to apply",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/wrangles/items"
+      }
+    },
+    "if": {
+      "$ref": "#/$defs/wrangles/commonProperties/if"
+    },
+    "where": {
+      "$ref": "#/$defs/wrangles/commonProperties/where"
+    },
+    "where_params": {
+      "$ref": "#/$defs/wrangles/commonProperties/where_params"
+    }
+  }
+}
+```
+
+</details>
+
+<details className="ww-field-disclosure">
+
 <summary>Access</summary>
 
 | Requirement | Value |
@@ -200,67 +200,6 @@ a schema may require an argument even when Python provides a default.
 ## Batch <CopyableCode value="batch" /> {#batch}
 
 Execute a series of wrangles in batches. Batches can run in parallel with `threads` and can provide fallback output when an error occurs.
-
-<details className="ww-field-disclosure">
-
-<summary>Complete configuration schema</summary>
-
-Schema source: upstream-docstring. Conditional and cross-parameter
-rules below apply in addition to the parameter table. References resolve against
-the [complete recipe schema](/schemas/recipes/registry/schema.json).
-
-
-
-```json
-{
-  "type": "object",
-  "catalog_id": "70",
-  "status": "active",
-  "description": "Split the data into batches for executing a list of wrangles. Use this in situations such as where the intermediate data is too large to fit in memory.",
-  "additionalProperties": false,
-  "required": [
-    "wrangles"
-  ],
-  "properties": {
-    "batch_size": {
-      "type": "integer",
-      "description": "The number of rows to split each batch into",
-      "default": 1000
-    },
-    "wrangles": {
-      "type": "array",
-      "description": "The wrangles to execute on the data. Each series of wrangles\nwill be run agaisnst the data in batches of the size\ndefined by batch_size.",
-      "minItems": 1,
-      "items": {
-        "$ref": "#/$defs/wrangles/items"
-      }
-    },
-    "threads": {
-      "type": "integer",
-      "description": "The number of threads to use for parallel processing. Default 1."
-    },
-    "on_error": {
-      "type": "object",
-      "description": "A dictionary of column_name: value to return if an error occurs while attempting to run a batch"
-    },
-    "timeout": {
-      "type": "number",
-      "description": "The number of seconds to wait for a batch to complete before raising an error"
-    },
-    "if": {
-      "$ref": "#/$defs/wrangles/commonProperties/if"
-    },
-    "where": {
-      "$ref": "#/$defs/wrangles/commonProperties/where"
-    },
-    "where_params": {
-      "$ref": "#/$defs/wrangles/commonProperties/where_params"
-    }
-  }
-}
-```
-
-</details>
 
 ### Examples
 
@@ -339,6 +278,67 @@ a schema may require an argument even when Python provides a default.
 
 <details className="ww-field-disclosure">
 
+<summary>JSON schema</summary>
+
+Schema source: upstream-docstring. Conditional and cross-parameter
+rules below apply in addition to the parameter table. References resolve against
+the [complete recipe schema](/schemas/recipes/registry/schema.json).
+
+
+
+```json
+{
+  "type": "object",
+  "catalog_id": "70",
+  "status": "active",
+  "description": "Split the data into batches for executing a list of wrangles. Use this in situations such as where the intermediate data is too large to fit in memory.",
+  "additionalProperties": false,
+  "required": [
+    "wrangles"
+  ],
+  "properties": {
+    "batch_size": {
+      "type": "integer",
+      "description": "The number of rows to split each batch into",
+      "default": 1000
+    },
+    "wrangles": {
+      "type": "array",
+      "description": "The wrangles to execute on the data. Each series of wrangles\nwill be run agaisnst the data in batches of the size\ndefined by batch_size.",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/wrangles/items"
+      }
+    },
+    "threads": {
+      "type": "integer",
+      "description": "The number of threads to use for parallel processing. Default 1."
+    },
+    "on_error": {
+      "type": "object",
+      "description": "A dictionary of column_name: value to return if an error occurs while attempting to run a batch"
+    },
+    "timeout": {
+      "type": "number",
+      "description": "The number of seconds to wait for a batch to complete before raising an error"
+    },
+    "if": {
+      "$ref": "#/$defs/wrangles/commonProperties/if"
+    },
+    "where": {
+      "$ref": "#/$defs/wrangles/commonProperties/where"
+    },
+    "where_params": {
+      "$ref": "#/$defs/wrangles/commonProperties/where_params"
+    }
+  }
+}
+```
+
+</details>
+
+<details className="ww-field-disclosure">
+
 <summary>Access</summary>
 
 | Requirement | Value |
@@ -384,57 +384,6 @@ a schema may require an argument even when Python provides a default.
 Run multiple wrangles concurrently instead of sequentially. Concurrent wrangles must declare output columns, may finish in any order, and should not update overlapping columns.
 
 See the [Concurrent connector](/py/connectors/concurrent) for the connector equivalent.
-
-<details className="ww-field-disclosure">
-
-<summary>Complete configuration schema</summary>
-
-Schema source: upstream-docstring. Conditional and cross-parameter
-rules below apply in addition to the parameter table. References resolve against
-the [complete recipe schema](/schemas/recipes/registry/schema.json).
-
-
-
-```json
-{
-  "type": "object",
-  "catalog_id": "73",
-  "status": "active",
-  "description": "Run multiple wrangles concurrently rather than sequentially. Wrangles must specify output columns to be used concurrently. When using concurrent, Wrangles may not complete in a predictable order and it is not recommended to update overlapping columns with different wrangles.",
-  "additionalProperties": false,
-  "required": [
-    "wrangles"
-  ],
-  "properties": {
-    "wrangles": {
-      "type": "array",
-      "description": "The wrangles section of a recipe to execute for each combination of variables",
-      "minItems": 1,
-      "items": [
-        {
-          "$ref": "#/$defs/wrangles/items"
-        }
-      ]
-    },
-    "max_concurrency": {
-      "type": "integer",
-      "description": "The maximum number of wrangles to execute in parallel",
-      "minimum": 1
-    },
-    "if": {
-      "$ref": "#/$defs/wrangles/commonProperties/if"
-    },
-    "where": {
-      "$ref": "#/$defs/wrangles/commonProperties/where"
-    },
-    "where_params": {
-      "$ref": "#/$defs/wrangles/commonProperties/where_params"
-    }
-  }
-}
-```
-
-</details>
 
 ### Examples
 
@@ -500,6 +449,57 @@ a schema may require an argument even when Python provides a default.
 
 <details className="ww-field-disclosure">
 
+<summary>JSON schema</summary>
+
+Schema source: upstream-docstring. Conditional and cross-parameter
+rules below apply in addition to the parameter table. References resolve against
+the [complete recipe schema](/schemas/recipes/registry/schema.json).
+
+
+
+```json
+{
+  "type": "object",
+  "catalog_id": "73",
+  "status": "active",
+  "description": "Run multiple wrangles concurrently rather than sequentially. Wrangles must specify output columns to be used concurrently. When using concurrent, Wrangles may not complete in a predictable order and it is not recommended to update overlapping columns with different wrangles.",
+  "additionalProperties": false,
+  "required": [
+    "wrangles"
+  ],
+  "properties": {
+    "wrangles": {
+      "type": "array",
+      "description": "The wrangles section of a recipe to execute for each combination of variables",
+      "minItems": 1,
+      "items": [
+        {
+          "$ref": "#/$defs/wrangles/items"
+        }
+      ]
+    },
+    "max_concurrency": {
+      "type": "integer",
+      "description": "The maximum number of wrangles to execute in parallel",
+      "minimum": 1
+    },
+    "if": {
+      "$ref": "#/$defs/wrangles/commonProperties/if"
+    },
+    "where": {
+      "$ref": "#/$defs/wrangles/commonProperties/where"
+    },
+    "where_params": {
+      "$ref": "#/$defs/wrangles/commonProperties/where_params"
+    }
+  }
+}
+```
+
+</details>
+
+<details className="ww-field-disclosure">
+
 <summary>Access</summary>
 
 | Requirement | Value |
@@ -544,67 +544,6 @@ a schema may require an argument even when Python provides a default.
 ## Log <CopyableCode value="log" /> {#log}
 
 Print the current status of the dataframe. Only a sample of rows is logged.
-
-<details className="ww-field-disclosure">
-
-<summary>Complete configuration schema</summary>
-
-Schema source: upstream-docstring. Conditional and cross-parameter
-rules below apply in addition to the parameter table. References resolve against
-the [complete recipe schema](/schemas/recipes/registry/schema.json).
-
-
-
-```json
-{
-  "type": "object",
-  "catalog_id": "80",
-  "status": "active",
-  "description": "Log the current status of the dataframe.",
-  "additionalProperties": false,
-  "properties": {
-    "columns": {
-      "type": "array",
-      "description": "(Optional, default all columns) List of specific columns to log."
-    },
-    "write": {
-      "type": "array",
-      "description": "(Optional) Allows for an intermediate output to a file/dataframe/database etc.",
-      "minItems": 1,
-      "items": {
-        "$ref": "#/$defs/write/items"
-      }
-    },
-    "error": {
-      "type": "string",
-      "description": "Log an error to the console"
-    },
-    "warning": {
-      "type": "string",
-      "description": "Log a warning to the console"
-    },
-    "info": {
-      "type": "string",
-      "description": "Log info to the console"
-    },
-    "log_data": {
-      "type": "boolean",
-      "description": "Whether to log a sample of the contents of the dataframe. Default True if not logging to a write, error, warning or info. Default False otherwise."
-    },
-    "if": {
-      "$ref": "#/$defs/wrangles/commonProperties/if"
-    },
-    "where": {
-      "$ref": "#/$defs/wrangles/commonProperties/where"
-    },
-    "where_params": {
-      "$ref": "#/$defs/wrangles/commonProperties/where_params"
-    }
-  }
-}
-```
-
-</details>
 
 ### Examples
 
@@ -743,6 +682,67 @@ a schema may require an argument even when Python provides a default.
 
 <details className="ww-field-disclosure">
 
+<summary>JSON schema</summary>
+
+Schema source: upstream-docstring. Conditional and cross-parameter
+rules below apply in addition to the parameter table. References resolve against
+the [complete recipe schema](/schemas/recipes/registry/schema.json).
+
+
+
+```json
+{
+  "type": "object",
+  "catalog_id": "80",
+  "status": "active",
+  "description": "Log the current status of the dataframe.",
+  "additionalProperties": false,
+  "properties": {
+    "columns": {
+      "type": "array",
+      "description": "(Optional, default all columns) List of specific columns to log."
+    },
+    "write": {
+      "type": "array",
+      "description": "(Optional) Allows for an intermediate output to a file/dataframe/database etc.",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/write/items"
+      }
+    },
+    "error": {
+      "type": "string",
+      "description": "Log an error to the console"
+    },
+    "warning": {
+      "type": "string",
+      "description": "Log a warning to the console"
+    },
+    "info": {
+      "type": "string",
+      "description": "Log info to the console"
+    },
+    "log_data": {
+      "type": "boolean",
+      "description": "Whether to log a sample of the contents of the dataframe. Default True if not logging to a write, error, warning or info. Default False otherwise."
+    },
+    "if": {
+      "$ref": "#/$defs/wrangles/commonProperties/if"
+    },
+    "where": {
+      "$ref": "#/$defs/wrangles/commonProperties/where"
+    },
+    "where_params": {
+      "$ref": "#/$defs/wrangles/commonProperties/where_params"
+    }
+  }
+}
+```
+
+</details>
+
+<details className="ww-field-disclosure">
+
 <summary>Access</summary>
 
 | Requirement | Value |
@@ -789,62 +789,6 @@ a schema may require an argument even when Python provides a default.
 Apply a matrix of wrangles to the dataframe. Each wrangle runs for the configured combinations of variables, including recipe variables and variables declared by the `variables` parameter.
 
 See the [Matrix connector](/py/connectors/matrix) for the connector equivalent.
-
-<details className="ww-field-disclosure">
-
-<summary>Complete configuration schema</summary>
-
-Schema source: upstream-docstring. Conditional and cross-parameter
-rules below apply in addition to the parameter table. References resolve against
-the [complete recipe schema](/schemas/recipes/registry/schema.json).
-
-
-
-```json
-{
-  "type": "object",
-  "catalog_id": "84",
-  "status": "active",
-  "description": "Apply a matrix of wrangles to the dataframe.\nThis will run the wrangles for each combination of the variables.",
-  "required": [
-    "variables",
-    "wrangles"
-  ],
-  "properties": {
-    "variables": {
-      "type": "object",
-      "description": "A dictionary of variables to pass to the wrangle.\nThe key is the variable name and the value is a list of values."
-    },
-    "wrangles": {
-      "type": "array",
-      "description": "The wrangles to apply to the dataframe.\nEach wrangle will be run for each combination of the variables.",
-      "minItems": 1,
-      "items": {
-        "$ref": "#/$defs/wrangles/items"
-      }
-    },
-    "strategy": {
-      "type": "string",
-      "enum": [
-        "permutations",
-        "loop"
-      ],
-      "description": "Determines how to combine variables when there are multiple. loop (default) iterates over each set of variables, repeating shorter lists  until the longest is completed. permutations uses the combination of all  variables against all other variables."
-    },
-    "if": {
-      "$ref": "#/$defs/wrangles/commonProperties/if"
-    },
-    "where": {
-      "$ref": "#/$defs/wrangles/commonProperties/where"
-    },
-    "where_params": {
-      "$ref": "#/$defs/wrangles/commonProperties/where_params"
-    }
-  }
-}
-```
-
-</details>
 
 ### Examples
 
@@ -976,6 +920,62 @@ a schema may require an argument even when Python provides a default.
 
 <details className="ww-field-disclosure">
 
+<summary>JSON schema</summary>
+
+Schema source: upstream-docstring. Conditional and cross-parameter
+rules below apply in addition to the parameter table. References resolve against
+the [complete recipe schema](/schemas/recipes/registry/schema.json).
+
+
+
+```json
+{
+  "type": "object",
+  "catalog_id": "84",
+  "status": "active",
+  "description": "Apply a matrix of wrangles to the dataframe.\nThis will run the wrangles for each combination of the variables.",
+  "required": [
+    "variables",
+    "wrangles"
+  ],
+  "properties": {
+    "variables": {
+      "type": "object",
+      "description": "A dictionary of variables to pass to the wrangle.\nThe key is the variable name and the value is a list of values."
+    },
+    "wrangles": {
+      "type": "array",
+      "description": "The wrangles to apply to the dataframe.\nEach wrangle will be run for each combination of the variables.",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/wrangles/items"
+      }
+    },
+    "strategy": {
+      "type": "string",
+      "enum": [
+        "permutations",
+        "loop"
+      ],
+      "description": "Determines how to combine variables when there are multiple. loop (default) iterates over each set of variables, repeating shorter lists  until the longest is completed. permutations uses the combination of all  variables against all other variables."
+    },
+    "if": {
+      "$ref": "#/$defs/wrangles/commonProperties/if"
+    },
+    "where": {
+      "$ref": "#/$defs/wrangles/commonProperties/where"
+    },
+    "where_params": {
+      "$ref": "#/$defs/wrangles/commonProperties/where_params"
+    }
+  }
+}
+```
+
+</details>
+
+<details className="ww-field-disclosure">
+
 <summary>Access</summary>
 
 | Requirement | Value |
@@ -1025,9 +1025,38 @@ Run another recipe as a wrangle against the current dataframe.
 
 This guidance was derived from the callable signature and its embedded Python schema docstring.
 
+
+
 <details className="ww-field-disclosure">
 
-<summary>Complete configuration schema</summary>
+<summary>Parameters</summary>
+
+<div className="ww-parameters-table">
+
+| Name | Description | Accepted Values | Default | Required |
+| --- | --- | --- | --- | --- |
+| <span className="ww-param-group-label">I/O</span> |  |  |  |  |
+| `input` | Name, index, or list of input columns. | Any JSON value (not constrained upstream) | `null` | No |
+| `output` | Name or list of output columns. | Any JSON value (not constrained upstream) | `null` | No |
+| <span className="ww-param-group-label">Options</span> |  |  |  |  |
+| `name` | file name of the recipe | string | `null` | Conditional; see schema |
+| <span className="ww-param-group-label">Execution</span> |  |  |  |  |
+| `variables` | A dictionary of variables to pass to the recipe | object | `null` | No |
+| <span className="ww-param-group-label">Conditions</span> |  |  |  |  |
+| `if` | Condition that determines whether the wrangle runs as a whole. Recipe variables may be referenced with `${variable}`. | string | — | No |
+| `where` | Filter rows before applying the wrangle using SQL-like criteria, such as `column1 = 123 OR column2 = 'abc'`. | string | — | No |
+| `where_params` | Values used with `where` for parameterized criteria. Uses SQLite placeholder syntax such as `?` or `:name`. | array, object | — | No |
+
+</div>
+
+Required follows the recipe schema. Default records the Python argument default;
+a schema may require an argument even when Python provides a default.
+
+</details>
+
+<details className="ww-field-disclosure">
+
+<summary>JSON schema</summary>
 
 Schema source: upstream-docstring. Conditional and cross-parameter
 rules below apply in addition to the parameter table. References resolve against
@@ -1073,35 +1102,6 @@ the [complete recipe schema](/schemas/recipes/registry/schema.json).
   ]
 }
 ```
-
-</details>
-
-
-
-<details className="ww-field-disclosure">
-
-<summary>Parameters</summary>
-
-<div className="ww-parameters-table">
-
-| Name | Description | Accepted Values | Default | Required |
-| --- | --- | --- | --- | --- |
-| <span className="ww-param-group-label">I/O</span> |  |  |  |  |
-| `input` | Name, index, or list of input columns. | Any JSON value (not constrained upstream) | `null` | No |
-| `output` | Name or list of output columns. | Any JSON value (not constrained upstream) | `null` | No |
-| <span className="ww-param-group-label">Options</span> |  |  |  |  |
-| `name` | file name of the recipe | string | `null` | Conditional; see schema |
-| <span className="ww-param-group-label">Execution</span> |  |  |  |  |
-| `variables` | A dictionary of variables to pass to the recipe | object | `null` | No |
-| <span className="ww-param-group-label">Conditions</span> |  |  |  |  |
-| `if` | Condition that determines whether the wrangle runs as a whole. Recipe variables may be referenced with `${variable}`. | string | — | No |
-| `where` | Filter rows before applying the wrangle using SQL-like criteria, such as `column1 = 123 OR column2 = 'abc'`. | string | — | No |
-| `where_params` | Values used with `where` for parameterized criteria. Uses SQLite placeholder syntax such as `?` or `:name`. | array, object | — | No |
-
-</div>
-
-Required follows the recipe schema. Default records the Python argument default;
-a schema may require an argument even when Python provides a default.
 
 </details>
 
@@ -1153,64 +1153,6 @@ Run a list of wrangles and catch errors. When `except` is provided, its wrangles
 
 The runtime supports both forms, but the pinned upstream schema only permits a
 dictionary for `except`. Use fallback column values for schema-validated recipes.
-
-<details className="ww-field-disclosure">
-
-<summary>Complete configuration schema</summary>
-
-Schema source: upstream-docstring. Conditional and cross-parameter
-rules below apply in addition to the parameter table. References resolve against
-the [complete recipe schema](/schemas/recipes/registry/schema.json).
-
-
-
-```json
-{
-  "type": "object",
-  "catalog_id": "98",
-  "status": "active",
-  "description": "Try a list of wrangles and catch any errors that occur",
-  "required": [
-    "wrangles"
-  ],
-  "properties": {
-    "wrangles": {
-      "type": "array",
-      "description": "List of wrangles to apply",
-      "minItems": 1,
-      "items": {
-        "$ref": "#/$defs/wrangles/items"
-      }
-    },
-    "except": {
-      "type": [
-        "object"
-      ],
-      "description": "An action to take if the wrangles encounter an error.\nThis can contain a list of wrangles or a dictionary of column names and values.\nIf except is not provided, the error will be logged and the recipe will continue.",
-      "minItems": 1,
-      "items": {
-        "$ref": "#/$defs/wrangles/items"
-      }
-    },
-    "retries": {
-      "type": "integer",
-      "description": "Number of times to retry the wrangles if an error occurs. Default 0.",
-      "minimum": 0
-    },
-    "if": {
-      "$ref": "#/$defs/wrangles/commonProperties/if"
-    },
-    "where": {
-      "$ref": "#/$defs/wrangles/commonProperties/where"
-    },
-    "where_params": {
-      "$ref": "#/$defs/wrangles/commonProperties/where_params"
-    }
-  }
-}
-```
-
-</details>
 
 ### Examples
 
@@ -1306,6 +1248,64 @@ wrangles:
 
 Required follows the recipe schema. Default records the Python argument default;
 a schema may require an argument even when Python provides a default.
+
+</details>
+
+<details className="ww-field-disclosure">
+
+<summary>JSON schema</summary>
+
+Schema source: upstream-docstring. Conditional and cross-parameter
+rules below apply in addition to the parameter table. References resolve against
+the [complete recipe schema](/schemas/recipes/registry/schema.json).
+
+
+
+```json
+{
+  "type": "object",
+  "catalog_id": "98",
+  "status": "active",
+  "description": "Try a list of wrangles and catch any errors that occur",
+  "required": [
+    "wrangles"
+  ],
+  "properties": {
+    "wrangles": {
+      "type": "array",
+      "description": "List of wrangles to apply",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/wrangles/items"
+      }
+    },
+    "except": {
+      "type": [
+        "object"
+      ],
+      "description": "An action to take if the wrangles encounter an error.\nThis can contain a list of wrangles or a dictionary of column names and values.\nIf except is not provided, the error will be logged and the recipe will continue.",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/wrangles/items"
+      }
+    },
+    "retries": {
+      "type": "integer",
+      "description": "Number of times to retry the wrangles if an error occurs. Default 0.",
+      "minimum": 0
+    },
+    "if": {
+      "$ref": "#/$defs/wrangles/commonProperties/if"
+    },
+    "where": {
+      "$ref": "#/$defs/wrangles/commonProperties/where"
+    },
+    "where_params": {
+      "$ref": "#/$defs/wrangles/commonProperties/where_params"
+    }
+  }
+}
+```
 
 </details>
 

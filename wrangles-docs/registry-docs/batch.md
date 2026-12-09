@@ -14,67 +14,6 @@ import CopyableCode from '@site/src/components/CopyableCode';
 
 Execute a series of wrangles in batches. Batches can run in parallel with `threads` and can provide fallback output when an error occurs.
 
-<details className="ww-field-disclosure">
-
-<summary>Complete configuration schema</summary>
-
-Schema source: upstream-docstring. Conditional and cross-parameter
-rules below apply in addition to the parameter table. References resolve against
-the [complete recipe schema](/schemas/recipes/registry/schema.json).
-
-
-
-```json
-{
-  "type": "object",
-  "catalog_id": "70",
-  "status": "active",
-  "description": "Split the data into batches for executing a list of wrangles. Use this in situations such as where the intermediate data is too large to fit in memory.",
-  "additionalProperties": false,
-  "required": [
-    "wrangles"
-  ],
-  "properties": {
-    "batch_size": {
-      "type": "integer",
-      "description": "The number of rows to split each batch into",
-      "default": 1000
-    },
-    "wrangles": {
-      "type": "array",
-      "description": "The wrangles to execute on the data. Each series of wrangles\nwill be run agaisnst the data in batches of the size\ndefined by batch_size.",
-      "minItems": 1,
-      "items": {
-        "$ref": "#/$defs/wrangles/items"
-      }
-    },
-    "threads": {
-      "type": "integer",
-      "description": "The number of threads to use for parallel processing. Default 1."
-    },
-    "on_error": {
-      "type": "object",
-      "description": "A dictionary of column_name: value to return if an error occurs while attempting to run a batch"
-    },
-    "timeout": {
-      "type": "number",
-      "description": "The number of seconds to wait for a batch to complete before raising an error"
-    },
-    "if": {
-      "$ref": "#/$defs/wrangles/commonProperties/if"
-    },
-    "where": {
-      "$ref": "#/$defs/wrangles/commonProperties/where"
-    },
-    "where_params": {
-      "$ref": "#/$defs/wrangles/commonProperties/where_params"
-    }
-  }
-}
-```
-
-</details>
-
 ## Examples
 
 This example processes product descriptions in batches of two rows.
@@ -147,6 +86,67 @@ wrangles:
 
 Required follows the recipe schema. Default records the Python argument default;
 a schema may require an argument even when Python provides a default.
+
+</details>
+
+<details className="ww-field-disclosure">
+
+<summary>JSON schema</summary>
+
+Schema source: upstream-docstring. Conditional and cross-parameter
+rules below apply in addition to the parameter table. References resolve against
+the [complete recipe schema](/schemas/recipes/registry/schema.json).
+
+
+
+```json
+{
+  "type": "object",
+  "catalog_id": "70",
+  "status": "active",
+  "description": "Split the data into batches for executing a list of wrangles. Use this in situations such as where the intermediate data is too large to fit in memory.",
+  "additionalProperties": false,
+  "required": [
+    "wrangles"
+  ],
+  "properties": {
+    "batch_size": {
+      "type": "integer",
+      "description": "The number of rows to split each batch into",
+      "default": 1000
+    },
+    "wrangles": {
+      "type": "array",
+      "description": "The wrangles to execute on the data. Each series of wrangles\nwill be run agaisnst the data in batches of the size\ndefined by batch_size.",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/wrangles/items"
+      }
+    },
+    "threads": {
+      "type": "integer",
+      "description": "The number of threads to use for parallel processing. Default 1."
+    },
+    "on_error": {
+      "type": "object",
+      "description": "A dictionary of column_name: value to return if an error occurs while attempting to run a batch"
+    },
+    "timeout": {
+      "type": "number",
+      "description": "The number of seconds to wait for a batch to complete before raising an error"
+    },
+    "if": {
+      "$ref": "#/$defs/wrangles/commonProperties/if"
+    },
+    "where": {
+      "$ref": "#/$defs/wrangles/commonProperties/where"
+    },
+    "where_params": {
+      "$ref": "#/$defs/wrangles/commonProperties/where_params"
+    }
+  }
+}
+```
 
 </details>
 

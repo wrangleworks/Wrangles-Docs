@@ -101,11 +101,29 @@ test('schema descriptions seed missing introductions once and preserve manual ed
   assert.equal(editorialOnly.description, 'Original manual prose.');
 });
 
-test('parameter disclosures follow examples and precede access and technical details', () => {
+test('every Registry JSON schema disclosure immediately follows Parameters', () => {
+  const root = path.join(__dirname, '../registry-docs');
+  let schemas = 0;
+  for (const filename of fs.readdirSync(root, {recursive: true}).filter(name => name.endsWith('.md'))) {
+    const content = fs.readFileSync(path.join(root, filename), 'utf8');
+    assert.doesNotMatch(content, /<summary>(?:Complete configuration schema|Full operation schema \(including nested constraints\))<\/summary>/, filename);
+    const summaries = [...content.matchAll(/<summary>([^<]+)<\/summary>/g)].map(match => match[1]);
+    for (let index = 0; index < summaries.length; index++) {
+      if (summaries[index] === 'Parameters') {
+        assert.equal(summaries[index + 1], 'JSON schema', filename);
+        schemas++;
+      }
+      if (summaries[index] === 'JSON schema') {
+        assert.equal(summaries[index - 1], 'Parameters', filename);
+      }
+    }
+  }
+  assert.ok(schemas > 0, 'checked generated schema disclosures');
   const page = fs.readFileSync(path.join(__dirname, '../registry-docs/convert/case.md'), 'utf8');
   const parameters = page.indexOf('<summary>Parameters</summary>');
   assert.ok(page.indexOf('## Examples') < parameters);
-  assert.ok(parameters < page.indexOf('<summary>Access</summary>'));
+  assert.ok(parameters < page.indexOf('<summary>JSON schema</summary>'));
+  assert.ok(page.indexOf('<summary>JSON schema</summary>') < page.indexOf('<summary>Access</summary>'));
   assert.ok(page.indexOf('<summary>Access</summary>') < page.indexOf('<summary>Technical details</summary>'));
   assert.match(page, /<details className="ww-field-disclosure">\s*<summary>Parameters<\/summary>/);
   const connector = fs.readFileSync(path.join(__dirname, '../registry-docs/connectors/file.md'), 'utf8');

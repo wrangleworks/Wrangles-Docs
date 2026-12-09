@@ -36,8 +36,46 @@ Import data from a Microsoft Access Database
 | `where_params` | No | array / object | Variables to use in conjunctions with where. This allows the query to be parameterized. This uses sqlite syntax (? or :name) |
 | `if` | No | string | Specify a condition to determine if this will execute or not. e.g. $&#123;variable&#125; == 1. Recipe variables $&#123;variable&#125; are parameterized and may be used within the statement. Additional variables 'columns', 'row_count', 'column_count' and 'df' (the entire dataframe) are available. |
 
-<details>
-<summary>Full operation schema (including nested constraints)</summary>
+### Run
+
+Run a command against a Microsoft Access Database
+
+| Parameter | Required | Type | Description |
+| --- | --- | --- | --- |
+| `database` | No | string | Access database file path. Not required if connection_string is supplied. |
+| `connection_string` | No | string | Full ODBC connection string. If provided, database, driver, and password are ignored. |
+| `driver` | No | string | ODBC driver name. Defaults to Microsoft Access Driver (*.mdb, *.accdb). |
+| `password` | No | string | Optional database password. |
+| `command` | Yes | string / array | SQL command or a list of SQL commands to execute |
+| `params` | No | array | Variables to pass to a parameterized query. |
+| `if` | No | string | Specify a condition to determine if this will execute or not. e.g. $&#123;variable&#125; == 1. Recipe variables $&#123;variable&#125; are parameterized and may be used within the statement. |
+
+### Write
+
+Export data to a Microsoft Access Database
+
+| Parameter | Required | Type | Description |
+| --- | --- | --- | --- |
+| `database` | No | string | Access database file path. Not required if connection_string is supplied. |
+| `connection_string` | No | string | Full ODBC connection string. If provided, database, driver, and password are ignored. |
+| `driver` | No | string | ODBC driver name. Defaults to Microsoft Access Driver (*.mdb, *.accdb). |
+| `password` | No | string | Optional database password. |
+| `table` | Yes | string | The table to write to |
+| `action` | No | string | INSERT appends, REPLACE recreates the table, FAIL errors if the table exists. Defaults to INSERT. |
+| `columns` | No | array / integer / string | Specify a subset of the columns to include. Accepts wildcards using * or prefix with 'regex:' to use a regex pattern. Indicate a column is optional with column_name? If not provided, all columns will be included |
+| `not_columns` | No | array / integer / string | Specify a subset of the columns to ignore. Accepts wildcards using * or prefix with 'regex:' to use a regex pattern. Indicate a column is optional with column_name? If not provided, all columns will be included |
+| `order_by` | No | string | Order the data by one or more columns. Use a comma to separate multiple columns. Use DESC to sort in descending order. Example: column1 DESC, column2 Columns with spaces should be enclosed in double quotes. |
+| `where` | No | string | Filter the data to include using an equivalent to a SQL where criteria, such as column1 = 123 OR column2 = 'a' |
+| `where_params` | No | array / object | Variables to use in conjunctions with where. This allows the query to be parameterized. This uses sqlite syntax (? or :name) |
+| `if` | No | string | Specify a condition to determine if this will execute or not. e.g. $&#123;variable&#125; == 1. Recipe variables $&#123;variable&#125; are parameterized and may be used within the statement. Additional variables 'columns', 'row_count', 'column_count' and 'df' (the entire dataframe) are available. |
+
+</details>
+
+<details className="ww-field-disclosure">
+
+<summary>JSON schema</summary>
+
+### Read
 
 ```json
 {
@@ -93,24 +131,7 @@ Import data from a Microsoft Access Database
 }
 ```
 
-</details>
-
 ### Run
-
-Run a command against a Microsoft Access Database
-
-| Parameter | Required | Type | Description |
-| --- | --- | --- | --- |
-| `database` | No | string | Access database file path. Not required if connection_string is supplied. |
-| `connection_string` | No | string | Full ODBC connection string. If provided, database, driver, and password are ignored. |
-| `driver` | No | string | ODBC driver name. Defaults to Microsoft Access Driver (*.mdb, *.accdb). |
-| `password` | No | string | Optional database password. |
-| `command` | Yes | string / array | SQL command or a list of SQL commands to execute |
-| `params` | No | array | Variables to pass to a parameterized query. |
-| `if` | No | string | Specify a condition to determine if this will execute or not. e.g. $&#123;variable&#125; == 1. Recipe variables $&#123;variable&#125; are parameterized and may be used within the statement. |
-
-<details>
-<summary>Full operation schema (including nested constraints)</summary>
 
 ```json
 {
@@ -154,29 +175,7 @@ Run a command against a Microsoft Access Database
 }
 ```
 
-</details>
-
 ### Write
-
-Export data to a Microsoft Access Database
-
-| Parameter | Required | Type | Description |
-| --- | --- | --- | --- |
-| `database` | No | string | Access database file path. Not required if connection_string is supplied. |
-| `connection_string` | No | string | Full ODBC connection string. If provided, database, driver, and password are ignored. |
-| `driver` | No | string | ODBC driver name. Defaults to Microsoft Access Driver (*.mdb, *.accdb). |
-| `password` | No | string | Optional database password. |
-| `table` | Yes | string | The table to write to |
-| `action` | No | string | INSERT appends, REPLACE recreates the table, FAIL errors if the table exists. Defaults to INSERT. |
-| `columns` | No | array / integer / string | Specify a subset of the columns to include. Accepts wildcards using * or prefix with 'regex:' to use a regex pattern. Indicate a column is optional with column_name? If not provided, all columns will be included |
-| `not_columns` | No | array / integer / string | Specify a subset of the columns to ignore. Accepts wildcards using * or prefix with 'regex:' to use a regex pattern. Indicate a column is optional with column_name? If not provided, all columns will be included |
-| `order_by` | No | string | Order the data by one or more columns. Use a comma to separate multiple columns. Use DESC to sort in descending order. Example: column1 DESC, column2 Columns with spaces should be enclosed in double quotes. |
-| `where` | No | string | Filter the data to include using an equivalent to a SQL where criteria, such as column1 = 123 OR column2 = 'a' |
-| `where_params` | No | array / object | Variables to use in conjunctions with where. This allows the query to be parameterized. This uses sqlite syntax (? or :name) |
-| `if` | No | string | Specify a condition to determine if this will execute or not. e.g. $&#123;variable&#125; == 1. Recipe variables $&#123;variable&#125; are parameterized and may be used within the statement. Additional variables 'columns', 'row_count', 'column_count' and 'df' (the entire dataframe) are available. |
-
-<details>
-<summary>Full operation schema (including nested constraints)</summary>
 
 ```json
 {
@@ -236,8 +235,6 @@ Export data to a Microsoft Access Database
   }
 }
 ```
-
-</details>
 
 </details>
 

@@ -209,8 +209,42 @@ The matrix connector lets you use variables to automatically execute multiple re
 | `where_params` | No | array / object | Variables to use in conjunctions with where. This allows the query to be parameterized. This uses sqlite syntax (? or :name) |
 | `if` | No | string | Specify a condition to determine if this will execute or not. e.g. $&#123;variable&#125; == 1. Recipe variables $&#123;variable&#125; are parameterized and may be used within the statement. Additional variables 'columns', 'row_count', 'column_count' and 'df' (the entire dataframe) are available. |
 
-<details>
-<summary>Full operation schema (including nested constraints)</summary>
+### Run
+
+The matrix connector lets you use variables to automatically execute multiple actions based on the combinations of those variables.
+
+| Parameter | Required | Type | Description |
+| --- | --- | --- | --- |
+| `variables` | Yes | object | A set of variables as key/values. The action will be execute once for each combination of variables. Values may be a single value or a list or reference a custom function. |
+| `run` | Yes | array | The run section of a recipe to execute for each combination of variables |
+| `strategy` | No | string | Determines how to combine variables when there are multiple. loop (default) iterates over each set of variables, repeating shorter lists  until the longest is completed. permutations uses the combination of all  variables against all other variables. |
+| `max_concurrency` | No | integer | The maximum number to execute in parallel. If there are more than this, the rest will be queued. Default 10. |
+| `if` | No | string | Specify a condition to determine if this will execute or not. e.g. $&#123;variable&#125; == 1. Recipe variables $&#123;variable&#125; are parameterized and may be used within the statement. |
+
+### Write
+
+The matrix connector lets you use variables in a single write definition to automatically execute multiple writes that are based on the combinations of the variables.
+
+| Parameter | Required | Type | Description |
+| --- | --- | --- | --- |
+| `variables` | Yes | object | A set of variables as key/values. The write will be execute once for each combination of variables. Values may be a single value or a list, may use custom functions and may use the special syntax set(column_name) to use the unique values from a column. |
+| `write` | Yes | array | The write section of a recipe to execute for each combination of variables |
+| `strategy` | No | string | Determines how to combine variables when there are multiple. loop (default) iterates over each set of variables, repeating shorter lists  until the longest is completed. permutations uses the combination of all  variables against all other variables. |
+| `max_concurrency` | No | integer | The maximum number to execute in parallel. If there are more than this, the rest will be queued. Default 10. |
+| `columns` | No | array / integer / string | Specify a subset of the columns to include. Accepts wildcards using * or prefix with 'regex:' to use a regex pattern. Indicate a column is optional with column_name? If not provided, all columns will be included |
+| `not_columns` | No | array / integer / string | Specify a subset of the columns to ignore. Accepts wildcards using * or prefix with 'regex:' to use a regex pattern. Indicate a column is optional with column_name? If not provided, all columns will be included |
+| `order_by` | No | string | Order the data by one or more columns. Use a comma to separate multiple columns. Use DESC to sort in descending order. Example: column1 DESC, column2 Columns with spaces should be enclosed in double quotes. |
+| `where` | No | string | Filter the data to include using an equivalent to a SQL where criteria, such as column1 = 123 OR column2 = 'a' |
+| `where_params` | No | array / object | Variables to use in conjunctions with where. This allows the query to be parameterized. This uses sqlite syntax (? or :name) |
+| `if` | No | string | Specify a condition to determine if this will execute or not. e.g. $&#123;variable&#125; == 1. Recipe variables $&#123;variable&#125; are parameterized and may be used within the statement. Additional variables 'columns', 'row_count', 'column_count' and 'df' (the entire dataframe) are available. |
+
+</details>
+
+<details className="ww-field-disclosure">
+
+<summary>JSON schema</summary>
+
+### Read
 
 ```json
 {
@@ -270,22 +304,7 @@ The matrix connector lets you use variables to automatically execute multiple re
 }
 ```
 
-</details>
-
 ### Run
-
-The matrix connector lets you use variables to automatically execute multiple actions based on the combinations of those variables.
-
-| Parameter | Required | Type | Description |
-| --- | --- | --- | --- |
-| `variables` | Yes | object | A set of variables as key/values. The action will be execute once for each combination of variables. Values may be a single value or a list or reference a custom function. |
-| `run` | Yes | array | The run section of a recipe to execute for each combination of variables |
-| `strategy` | No | string | Determines how to combine variables when there are multiple. loop (default) iterates over each set of variables, repeating shorter lists  until the longest is completed. permutations uses the combination of all  variables against all other variables. |
-| `max_concurrency` | No | integer | The maximum number to execute in parallel. If there are more than this, the rest will be queued. Default 10. |
-| `if` | No | string | Specify a condition to determine if this will execute or not. e.g. $&#123;variable&#125; == 1. Recipe variables $&#123;variable&#125; are parameterized and may be used within the statement. |
-
-<details>
-<summary>Full operation schema (including nested constraints)</summary>
 
 ```json
 {
@@ -330,27 +349,7 @@ The matrix connector lets you use variables to automatically execute multiple ac
 }
 ```
 
-</details>
-
 ### Write
-
-The matrix connector lets you use variables in a single write definition to automatically execute multiple writes that are based on the combinations of the variables.
-
-| Parameter | Required | Type | Description |
-| --- | --- | --- | --- |
-| `variables` | Yes | object | A set of variables as key/values. The write will be execute once for each combination of variables. Values may be a single value or a list, may use custom functions and may use the special syntax set(column_name) to use the unique values from a column. |
-| `write` | Yes | array | The write section of a recipe to execute for each combination of variables |
-| `strategy` | No | string | Determines how to combine variables when there are multiple. loop (default) iterates over each set of variables, repeating shorter lists  until the longest is completed. permutations uses the combination of all  variables against all other variables. |
-| `max_concurrency` | No | integer | The maximum number to execute in parallel. If there are more than this, the rest will be queued. Default 10. |
-| `columns` | No | array / integer / string | Specify a subset of the columns to include. Accepts wildcards using * or prefix with 'regex:' to use a regex pattern. Indicate a column is optional with column_name? If not provided, all columns will be included |
-| `not_columns` | No | array / integer / string | Specify a subset of the columns to ignore. Accepts wildcards using * or prefix with 'regex:' to use a regex pattern. Indicate a column is optional with column_name? If not provided, all columns will be included |
-| `order_by` | No | string | Order the data by one or more columns. Use a comma to separate multiple columns. Use DESC to sort in descending order. Example: column1 DESC, column2 Columns with spaces should be enclosed in double quotes. |
-| `where` | No | string | Filter the data to include using an equivalent to a SQL where criteria, such as column1 = 123 OR column2 = 'a' |
-| `where_params` | No | array / object | Variables to use in conjunctions with where. This allows the query to be parameterized. This uses sqlite syntax (? or :name) |
-| `if` | No | string | Specify a condition to determine if this will execute or not. e.g. $&#123;variable&#125; == 1. Recipe variables $&#123;variable&#125; are parameterized and may be used within the statement. Additional variables 'columns', 'row_count', 'column_count' and 'df' (the entire dataframe) are available. |
-
-<details>
-<summary>Full operation schema (including nested constraints)</summary>
 
 ```json
 {
@@ -409,8 +408,6 @@ The matrix connector lets you use variables in a single write definition to auto
   }
 }
 ```
-
-</details>
 
 </details>
 

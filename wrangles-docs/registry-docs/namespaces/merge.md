@@ -21,54 +21,6 @@ Merge wrangles, with recipe examples, parameters, and behavior.
 
 Take the first non-empty value from a series of columns.
 
-<details className="ww-field-disclosure">
-
-<summary>Complete configuration schema</summary>
-
-Schema source: upstream-docstring. Conditional and cross-parameter
-rules below apply in addition to the parameter table. References resolve against
-the [complete recipe schema](/schemas/recipes/registry/schema.json).
-
-
-
-```json
-{
-  "type": "object",
-  "catalog_id": "40",
-  "status": "active",
-  "description": "Take the first non-empty value from a series of columns or lists.",
-  "additionalProperties": false,
-  "required": [
-    "input"
-  ],
-  "properties": {
-    "input": {
-      "type": [
-        "array",
-        "string",
-        "integer"
-      ],
-      "description": "List of input columns or a single column containing lists"
-    },
-    "output": {
-      "type": "string",
-      "description": "Name of the output columns. This is required if multiple input columns are provided."
-    },
-    "if": {
-      "$ref": "#/$defs/wrangles/commonProperties/if"
-    },
-    "where": {
-      "$ref": "#/$defs/wrangles/commonProperties/where"
-    },
-    "where_params": {
-      "$ref": "#/$defs/wrangles/commonProperties/where_params"
-    }
-  }
-}
-```
-
-</details>
-
 ### Examples
 
 ```yaml
@@ -131,6 +83,54 @@ a schema may require an argument even when Python provides a default.
 
 <details className="ww-field-disclosure">
 
+<summary>JSON schema</summary>
+
+Schema source: upstream-docstring. Conditional and cross-parameter
+rules below apply in addition to the parameter table. References resolve against
+the [complete recipe schema](/schemas/recipes/registry/schema.json).
+
+
+
+```json
+{
+  "type": "object",
+  "catalog_id": "40",
+  "status": "active",
+  "description": "Take the first non-empty value from a series of columns or lists.",
+  "additionalProperties": false,
+  "required": [
+    "input"
+  ],
+  "properties": {
+    "input": {
+      "type": [
+        "array",
+        "string",
+        "integer"
+      ],
+      "description": "List of input columns or a single column containing lists"
+    },
+    "output": {
+      "type": "string",
+      "description": "Name of the output columns. This is required if multiple input columns are provided."
+    },
+    "if": {
+      "$ref": "#/$defs/wrangles/commonProperties/if"
+    },
+    "where": {
+      "$ref": "#/$defs/wrangles/commonProperties/where"
+    },
+    "where_params": {
+      "$ref": "#/$defs/wrangles/commonProperties/where_params"
+    }
+  }
+}
+```
+
+</details>
+
+<details className="ww-field-disclosure">
+
 <summary>Access</summary>
 
 | Requirement | Value |
@@ -174,65 +174,6 @@ a schema may require an argument even when Python provides a default.
 ## Concatenate <CopyableCode value="merge.concatenate" /> {#concatenate}
 
 If the input is a list of columns, concatenate multiple columns into one as a delimited string. If the input is a single column, concatenate a list within that column into a delimited string.
-
-<details className="ww-field-disclosure">
-
-<summary>Complete configuration schema</summary>
-
-Schema source: upstream-docstring. Conditional and cross-parameter
-rules below apply in addition to the parameter table. References resolve against
-the [complete recipe schema](/schemas/recipes/registry/schema.json).
-
-
-
-```json
-{
-  "type": "object",
-  "catalog_id": "41",
-  "status": "active",
-  "description": "Concatenate a list of columns or a list within a single column.",
-  "additionalProperties": false,
-  "required": [
-    "input",
-    "output",
-    "char"
-  ],
-  "properties": {
-    "input": {
-      "type": [
-        "array",
-        "string",
-        "integer"
-      ],
-      "description": "Either a single column name or list of columns"
-    },
-    "output": {
-      "type": "string",
-      "description": "Name of the output column"
-    },
-    "char": {
-      "type": "string",
-      "description": "(Optional) Character to add between successive values"
-    },
-    "skip_empty": {
-      "type": "boolean",
-      "desription": "Whether to skip empty values",
-      "default": false
-    },
-    "if": {
-      "$ref": "#/$defs/wrangles/commonProperties/if"
-    },
-    "where": {
-      "$ref": "#/$defs/wrangles/commonProperties/where"
-    },
-    "where_params": {
-      "$ref": "#/$defs/wrangles/commonProperties/where_params"
-    }
-  }
-}
-```
-
-</details>
 
 ### Examples
 
@@ -330,6 +271,65 @@ a schema may require an argument even when Python provides a default.
 
 <details className="ww-field-disclosure">
 
+<summary>JSON schema</summary>
+
+Schema source: upstream-docstring. Conditional and cross-parameter
+rules below apply in addition to the parameter table. References resolve against
+the [complete recipe schema](/schemas/recipes/registry/schema.json).
+
+
+
+```json
+{
+  "type": "object",
+  "catalog_id": "41",
+  "status": "active",
+  "description": "Concatenate a list of columns or a list within a single column.",
+  "additionalProperties": false,
+  "required": [
+    "input",
+    "output",
+    "char"
+  ],
+  "properties": {
+    "input": {
+      "type": [
+        "array",
+        "string",
+        "integer"
+      ],
+      "description": "Either a single column name or list of columns"
+    },
+    "output": {
+      "type": "string",
+      "description": "Name of the output column"
+    },
+    "char": {
+      "type": "string",
+      "description": "(Optional) Character to add between successive values"
+    },
+    "skip_empty": {
+      "type": "boolean",
+      "desription": "Whether to skip empty values",
+      "default": false
+    },
+    "if": {
+      "$ref": "#/$defs/wrangles/commonProperties/if"
+    },
+    "where": {
+      "$ref": "#/$defs/wrangles/commonProperties/where"
+    },
+    "where_params": {
+      "$ref": "#/$defs/wrangles/commonProperties/where_params"
+    }
+  }
+}
+```
+
+</details>
+
+<details className="ww-field-disclosure">
+
 <summary>Access</summary>
 
 | Requirement | Value |
@@ -377,56 +377,6 @@ Take dictionaries in multiple columns and merge them to a single dictionary.
 :::note
 For duplicate keys, the last key in the input list takes precedence in the merged dictionary.
 :::
-
-<details className="ww-field-disclosure">
-
-<summary>Complete configuration schema</summary>
-
-Schema source: upstream-docstring. Conditional and cross-parameter
-rules below apply in addition to the parameter table. References resolve against
-the [complete recipe schema](/schemas/recipes/registry/schema.json).
-
-
-
-```json
-{
-  "type": "object",
-  "catalog_id": "42",
-  "status": "active",
-  "description": "Take dictionaries in multiple columns and merge them to a single dictionary.",
-  "additionalProperties": false,
-  "required": [
-    "input",
-    "output"
-  ],
-  "properties": {
-    "input": {
-      "type": "array",
-      "description": "list of input columns"
-    },
-    "output": {
-      "type": "string",
-      "description": "Name of the output column"
-    },
-    "skip_empty": {
-      "type": "boolean",
-      "description": "Whether to skip empty dictionaries when merging",
-      "default": false
-    },
-    "if": {
-      "$ref": "#/$defs/wrangles/commonProperties/if"
-    },
-    "where": {
-      "$ref": "#/$defs/wrangles/commonProperties/where"
-    },
-    "where_params": {
-      "$ref": "#/$defs/wrangles/commonProperties/where_params"
-    }
-  }
-}
-```
-
-</details>
 
 ### Examples
 
@@ -558,6 +508,56 @@ a schema may require an argument even when Python provides a default.
 
 <details className="ww-field-disclosure">
 
+<summary>JSON schema</summary>
+
+Schema source: upstream-docstring. Conditional and cross-parameter
+rules below apply in addition to the parameter table. References resolve against
+the [complete recipe schema](/schemas/recipes/registry/schema.json).
+
+
+
+```json
+{
+  "type": "object",
+  "catalog_id": "42",
+  "status": "active",
+  "description": "Take dictionaries in multiple columns and merge them to a single dictionary.",
+  "additionalProperties": false,
+  "required": [
+    "input",
+    "output"
+  ],
+  "properties": {
+    "input": {
+      "type": "array",
+      "description": "list of input columns"
+    },
+    "output": {
+      "type": "string",
+      "description": "Name of the output column"
+    },
+    "skip_empty": {
+      "type": "boolean",
+      "description": "Whether to skip empty dictionaries when merging",
+      "default": false
+    },
+    "if": {
+      "$ref": "#/$defs/wrangles/commonProperties/if"
+    },
+    "where": {
+      "$ref": "#/$defs/wrangles/commonProperties/where"
+    },
+    "where_params": {
+      "$ref": "#/$defs/wrangles/commonProperties/where_params"
+    }
+  }
+}
+```
+
+</details>
+
+<details className="ww-field-disclosure">
+
 <summary>Access</summary>
 
 | Requirement | Value |
@@ -601,56 +601,6 @@ a schema may require an argument even when Python provides a default.
 ## Key Value Pairs <CopyableCode value="merge.key_value_pairs" /> {#key-value-pairs}
 
 Create a dictionary from keys and values in paired columns.
-
-<details className="ww-field-disclosure">
-
-<summary>Complete configuration schema</summary>
-
-Schema source: upstream-docstring. Conditional and cross-parameter
-rules below apply in addition to the parameter table. References resolve against
-the [complete recipe schema](/schemas/recipes/registry/schema.json).
-
-
-
-```json
-{
-  "type": "object",
-  "catalog_id": "43",
-  "status": "active",
-  "description": "Create a dictionary from keys and values in paired columns e.g. COLUMN_NAME_1, COLUMN_VALUE_1, COLUMN_NAME_2, COLUMN_VALUE_2 ...",
-  "additionalProperties": false,
-  "required": [
-    "input",
-    "output"
-  ],
-  "properties": {
-    "input": {
-      "type": "object",
-      "description": "Matched pairs of key and value columns"
-    },
-    "output": {
-      "type": "string",
-      "description": "Name of the output column"
-    },
-    "skip_empty": {
-      "type": "boolean",
-      "description": "Whether to skip empty keys or values when creating the dictionary",
-      "default": false
-    },
-    "if": {
-      "$ref": "#/$defs/wrangles/commonProperties/if"
-    },
-    "where": {
-      "$ref": "#/$defs/wrangles/commonProperties/where"
-    },
-    "where_params": {
-      "$ref": "#/$defs/wrangles/commonProperties/where_params"
-    }
-  }
-}
-```
-
-</details>
 
 ### Examples
 
@@ -750,6 +700,56 @@ a schema may require an argument even when Python provides a default.
 
 <details className="ww-field-disclosure">
 
+<summary>JSON schema</summary>
+
+Schema source: upstream-docstring. Conditional and cross-parameter
+rules below apply in addition to the parameter table. References resolve against
+the [complete recipe schema](/schemas/recipes/registry/schema.json).
+
+
+
+```json
+{
+  "type": "object",
+  "catalog_id": "43",
+  "status": "active",
+  "description": "Create a dictionary from keys and values in paired columns e.g. COLUMN_NAME_1, COLUMN_VALUE_1, COLUMN_NAME_2, COLUMN_VALUE_2 ...",
+  "additionalProperties": false,
+  "required": [
+    "input",
+    "output"
+  ],
+  "properties": {
+    "input": {
+      "type": "object",
+      "description": "Matched pairs of key and value columns"
+    },
+    "output": {
+      "type": "string",
+      "description": "Name of the output column"
+    },
+    "skip_empty": {
+      "type": "boolean",
+      "description": "Whether to skip empty keys or values when creating the dictionary",
+      "default": false
+    },
+    "if": {
+      "$ref": "#/$defs/wrangles/commonProperties/if"
+    },
+    "where": {
+      "$ref": "#/$defs/wrangles/commonProperties/where"
+    },
+    "where_params": {
+      "$ref": "#/$defs/wrangles/commonProperties/where_params"
+    }
+  }
+}
+```
+
+</details>
+
+<details className="ww-field-disclosure">
+
 <summary>Access</summary>
 
 | Requirement | Value |
@@ -793,63 +793,6 @@ a schema may require an argument even when Python provides a default.
 ## Lists <CopyableCode value="merge.lists" /> {#lists}
 
 Take lists in multiple columns and merge them to a single list.
-
-<details className="ww-field-disclosure">
-
-<summary>Complete configuration schema</summary>
-
-Schema source: upstream-docstring. Conditional and cross-parameter
-rules below apply in addition to the parameter table. References resolve against
-the [complete recipe schema](/schemas/recipes/registry/schema.json).
-
-
-
-```json
-{
-  "type": "object",
-  "catalog_id": "44",
-  "status": "active",
-  "description": "Take lists in multiple columns and merge them to a single list.",
-  "additionalProperties": false,
-  "required": [
-    "input",
-    "output"
-  ],
-  "properties": {
-    "input": {
-      "type": "array",
-      "description": "List of input columns"
-    },
-    "output": {
-      "type": "string",
-      "description": "Name of the output column"
-    },
-    "remove_duplicates": {
-      "type": "boolean",
-      "description": "Whether to remove duplicates from the created list"
-    },
-    "ignore_case": {
-      "type": "boolean",
-      "description": "Ignore case when removing duplicates"
-    },
-    "include_empty": {
-      "type": "boolean",
-      "description": "Whether to include empty values in the created list"
-    },
-    "if": {
-      "$ref": "#/$defs/wrangles/commonProperties/if"
-    },
-    "where": {
-      "$ref": "#/$defs/wrangles/commonProperties/where"
-    },
-    "where_params": {
-      "$ref": "#/$defs/wrangles/commonProperties/where_params"
-    }
-  }
-}
-```
-
-</details>
 
 ### Examples
 
@@ -912,6 +855,63 @@ a schema may require an argument even when Python provides a default.
 
 <details className="ww-field-disclosure">
 
+<summary>JSON schema</summary>
+
+Schema source: upstream-docstring. Conditional and cross-parameter
+rules below apply in addition to the parameter table. References resolve against
+the [complete recipe schema](/schemas/recipes/registry/schema.json).
+
+
+
+```json
+{
+  "type": "object",
+  "catalog_id": "44",
+  "status": "active",
+  "description": "Take lists in multiple columns and merge them to a single list.",
+  "additionalProperties": false,
+  "required": [
+    "input",
+    "output"
+  ],
+  "properties": {
+    "input": {
+      "type": "array",
+      "description": "List of input columns"
+    },
+    "output": {
+      "type": "string",
+      "description": "Name of the output column"
+    },
+    "remove_duplicates": {
+      "type": "boolean",
+      "description": "Whether to remove duplicates from the created list"
+    },
+    "ignore_case": {
+      "type": "boolean",
+      "description": "Ignore case when removing duplicates"
+    },
+    "include_empty": {
+      "type": "boolean",
+      "description": "Whether to include empty values in the created list"
+    },
+    "if": {
+      "$ref": "#/$defs/wrangles/commonProperties/if"
+    },
+    "where": {
+      "$ref": "#/$defs/wrangles/commonProperties/where"
+    },
+    "where_params": {
+      "$ref": "#/$defs/wrangles/commonProperties/where_params"
+    }
+  }
+}
+```
+
+</details>
+
+<details className="ww-field-disclosure">
+
 <summary>Access</summary>
 
 | Requirement | Value |
@@ -955,59 +955,6 @@ a schema may require an argument even when Python provides a default.
 ## To Dict <CopyableCode value="merge.to_dict" /> {#to-dict}
 
 Take multiple columns and merge them to a dictionary (aka object) using the column headers as keys.
-
-<details className="ww-field-disclosure">
-
-<summary>Complete configuration schema</summary>
-
-Schema source: upstream-docstring. Conditional and cross-parameter
-rules below apply in addition to the parameter table. References resolve against
-the [complete recipe schema](/schemas/recipes/registry/schema.json).
-
-
-
-```json
-{
-  "type": "object",
-  "catalog_id": "45",
-  "status": "active",
-  "description": "Take multiple columns and merge them to a dictionary (aka object) using the column headers as keys.",
-  "additionalProperties": false,
-  "required": [
-    "input",
-    "output"
-  ],
-  "properties": {
-    "input": {
-      "type": [
-        "array",
-        "string",
-        "integer"
-      ],
-      "description": "List of input columns"
-    },
-    "output": {
-      "type": "string",
-      "description": "Name of the output column"
-    },
-    "include_empty": {
-      "type": "boolean",
-      "description": "Whether to include empty columns in the created dictionary"
-    },
-    "if": {
-      "$ref": "#/$defs/wrangles/commonProperties/if"
-    },
-    "where": {
-      "$ref": "#/$defs/wrangles/commonProperties/where"
-    },
-    "where_params": {
-      "$ref": "#/$defs/wrangles/commonProperties/where_params"
-    }
-  }
-}
-```
-
-</details>
 
 ### Examples
 
@@ -1067,6 +1014,59 @@ a schema may require an argument even when Python provides a default.
 
 <details className="ww-field-disclosure">
 
+<summary>JSON schema</summary>
+
+Schema source: upstream-docstring. Conditional and cross-parameter
+rules below apply in addition to the parameter table. References resolve against
+the [complete recipe schema](/schemas/recipes/registry/schema.json).
+
+
+
+```json
+{
+  "type": "object",
+  "catalog_id": "45",
+  "status": "active",
+  "description": "Take multiple columns and merge them to a dictionary (aka object) using the column headers as keys.",
+  "additionalProperties": false,
+  "required": [
+    "input",
+    "output"
+  ],
+  "properties": {
+    "input": {
+      "type": [
+        "array",
+        "string",
+        "integer"
+      ],
+      "description": "List of input columns"
+    },
+    "output": {
+      "type": "string",
+      "description": "Name of the output column"
+    },
+    "include_empty": {
+      "type": "boolean",
+      "description": "Whether to include empty columns in the created dictionary"
+    },
+    "if": {
+      "$ref": "#/$defs/wrangles/commonProperties/if"
+    },
+    "where": {
+      "$ref": "#/$defs/wrangles/commonProperties/where"
+    },
+    "where_params": {
+      "$ref": "#/$defs/wrangles/commonProperties/where_params"
+    }
+  }
+}
+```
+
+</details>
+
+<details className="ww-field-disclosure">
+
 <summary>Access</summary>
 
 | Requirement | Value |
@@ -1110,59 +1110,6 @@ a schema may require an argument even when Python provides a default.
 ## To List <CopyableCode value="merge.to_list" /> {#to-list}
 
 Take multiple columns and merge them to a list.
-
-<details className="ww-field-disclosure">
-
-<summary>Complete configuration schema</summary>
-
-Schema source: upstream-docstring. Conditional and cross-parameter
-rules below apply in addition to the parameter table. References resolve against
-the [complete recipe schema](/schemas/recipes/registry/schema.json).
-
-
-
-```json
-{
-  "type": "object",
-  "catalog_id": "46",
-  "status": "active",
-  "description": "Take multiple columns and merge them to a list.",
-  "additionalProperties": false,
-  "required": [
-    "input",
-    "output"
-  ],
-  "properties": {
-    "input": {
-      "type": [
-        "array",
-        "string",
-        "integer"
-      ],
-      "description": "List of input columns"
-    },
-    "output": {
-      "type": "string",
-      "description": "Name of the output column"
-    },
-    "include_empty": {
-      "type": "boolean",
-      "description": "Whether to include empty columns in the created list"
-    },
-    "if": {
-      "$ref": "#/$defs/wrangles/commonProperties/if"
-    },
-    "where": {
-      "$ref": "#/$defs/wrangles/commonProperties/where"
-    },
-    "where_params": {
-      "$ref": "#/$defs/wrangles/commonProperties/where_params"
-    }
-  }
-}
-```
-
-</details>
 
 ### Examples
 
@@ -1218,6 +1165,59 @@ wrangles:
 
 Required follows the recipe schema. Default records the Python argument default;
 a schema may require an argument even when Python provides a default.
+
+</details>
+
+<details className="ww-field-disclosure">
+
+<summary>JSON schema</summary>
+
+Schema source: upstream-docstring. Conditional and cross-parameter
+rules below apply in addition to the parameter table. References resolve against
+the [complete recipe schema](/schemas/recipes/registry/schema.json).
+
+
+
+```json
+{
+  "type": "object",
+  "catalog_id": "46",
+  "status": "active",
+  "description": "Take multiple columns and merge them to a list.",
+  "additionalProperties": false,
+  "required": [
+    "input",
+    "output"
+  ],
+  "properties": {
+    "input": {
+      "type": [
+        "array",
+        "string",
+        "integer"
+      ],
+      "description": "List of input columns"
+    },
+    "output": {
+      "type": "string",
+      "description": "Name of the output column"
+    },
+    "include_empty": {
+      "type": "boolean",
+      "description": "Whether to include empty columns in the created list"
+    },
+    "if": {
+      "$ref": "#/$defs/wrangles/commonProperties/if"
+    },
+    "where": {
+      "$ref": "#/$defs/wrangles/commonProperties/where"
+    },
+    "where_params": {
+      "$ref": "#/$defs/wrangles/commonProperties/where_params"
+    }
+  }
+}
+```
 
 </details>
 

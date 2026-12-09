@@ -14,63 +14,6 @@ import CopyableCode from '@site/src/components/CopyableCode';
 
 Take lists in multiple columns and merge them to a single list.
 
-<details className="ww-field-disclosure">
-
-<summary>Complete configuration schema</summary>
-
-Schema source: upstream-docstring. Conditional and cross-parameter
-rules below apply in addition to the parameter table. References resolve against
-the [complete recipe schema](/schemas/recipes/registry/schema.json).
-
-
-
-```json
-{
-  "type": "object",
-  "catalog_id": "44",
-  "status": "active",
-  "description": "Take lists in multiple columns and merge them to a single list.",
-  "additionalProperties": false,
-  "required": [
-    "input",
-    "output"
-  ],
-  "properties": {
-    "input": {
-      "type": "array",
-      "description": "List of input columns"
-    },
-    "output": {
-      "type": "string",
-      "description": "Name of the output column"
-    },
-    "remove_duplicates": {
-      "type": "boolean",
-      "description": "Whether to remove duplicates from the created list"
-    },
-    "ignore_case": {
-      "type": "boolean",
-      "description": "Ignore case when removing duplicates"
-    },
-    "include_empty": {
-      "type": "boolean",
-      "description": "Whether to include empty values in the created list"
-    },
-    "if": {
-      "$ref": "#/$defs/wrangles/commonProperties/if"
-    },
-    "where": {
-      "$ref": "#/$defs/wrangles/commonProperties/where"
-    },
-    "where_params": {
-      "$ref": "#/$defs/wrangles/commonProperties/where_params"
-    }
-  }
-}
-```
-
-</details>
-
 ## Examples
 
 ```yaml
@@ -127,6 +70,63 @@ wrangles:
 
 Required follows the recipe schema. Default records the Python argument default;
 a schema may require an argument even when Python provides a default.
+
+</details>
+
+<details className="ww-field-disclosure">
+
+<summary>JSON schema</summary>
+
+Schema source: upstream-docstring. Conditional and cross-parameter
+rules below apply in addition to the parameter table. References resolve against
+the [complete recipe schema](/schemas/recipes/registry/schema.json).
+
+
+
+```json
+{
+  "type": "object",
+  "catalog_id": "44",
+  "status": "active",
+  "description": "Take lists in multiple columns and merge them to a single list.",
+  "additionalProperties": false,
+  "required": [
+    "input",
+    "output"
+  ],
+  "properties": {
+    "input": {
+      "type": "array",
+      "description": "List of input columns"
+    },
+    "output": {
+      "type": "string",
+      "description": "Name of the output column"
+    },
+    "remove_duplicates": {
+      "type": "boolean",
+      "description": "Whether to remove duplicates from the created list"
+    },
+    "ignore_case": {
+      "type": "boolean",
+      "description": "Ignore case when removing duplicates"
+    },
+    "include_empty": {
+      "type": "boolean",
+      "description": "Whether to include empty values in the created list"
+    },
+    "if": {
+      "$ref": "#/$defs/wrangles/commonProperties/if"
+    },
+    "where": {
+      "$ref": "#/$defs/wrangles/commonProperties/where"
+    },
+    "where_params": {
+      "$ref": "#/$defs/wrangles/commonProperties/where_params"
+    }
+  }
+}
+```
 
 </details>
 

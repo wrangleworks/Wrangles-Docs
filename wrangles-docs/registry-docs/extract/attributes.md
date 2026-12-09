@@ -14,128 +14,6 @@ import CopyableCode from '@site/src/components/CopyableCode';
 
 Extract numeric attributes from unstructured text such as lengths, voltages, weights, or temperatures. Requires WrangleWorks Account.
 
-<details className="ww-field-disclosure">
-
-<summary>Complete configuration schema</summary>
-
-Schema source: upstream-docstring. Conditional and cross-parameter
-rules below apply in addition to the parameter table. References resolve against
-the [complete recipe schema](/schemas/recipes/registry/schema.json).
-
-
-
-```json
-{
-  "type": "object",
-  "catalog_id": "22",
-  "status": "active",
-  "description": "Extract numeric attributes from the input such as weights or lengths. Requires WrangleWorks Account.",
-  "required": [
-    "input",
-    "output"
-  ],
-  "properties": {
-    "input": {
-      "type": [
-        "string",
-        "integer",
-        "array"
-      ],
-      "description": "Name of the input column."
-    },
-    "output": {
-      "type": [
-        "string",
-        "array"
-      ],
-      "description": "Name of the output column."
-    },
-    "attribute_type": {
-      "type": "string",
-      "description": "Request only a specific type of attribute",
-      "enum": [
-        "angle",
-        "area",
-        "capacitance",
-        "charge",
-        "current",
-        "data transfer rate",
-        "electrical conductance",
-        "electrical resistance",
-        "energy",
-        "force",
-        "frequency",
-        "inductance",
-        "instance frequency",
-        "length",
-        "luminous flux",
-        "weight",
-        "power",
-        "pressure",
-        "speed",
-        "velocity",
-        "temperature",
-        "time",
-        "voltage",
-        "volume",
-        "volumetric flow"
-      ]
-    },
-    "responseContent": {
-      "type": "string",
-      "description": "span - returns the text found. object - returns an object with the value and unit",
-      "enum": [
-        "span",
-        "object"
-      ]
-    },
-    "bound": {
-      "type": "string",
-      "description": "When returning an object, if the input is a range (e.g. 10-20mm) set the value to return. min, mid or max. Default mid.",
-      "enum": [
-        "min",
-        "mid",
-        "max"
-      ]
-    },
-    "desired_unit": {
-      "type": "string",
-      "description": "Convert the extracted unit to the desired unit"
-    },
-    "first_element": {
-      "type": "boolean",
-      "description": "Get the first element from results"
-    },
-    "output_format": {
-      "type": "string",
-      "description": "Format of the extract output",
-      "enum": [
-        "list",
-        "dictionary",
-        "columns",
-        "concatenate"
-      ]
-    },
-    "char": {
-      "type": "string",
-      "description": "Character to use when output_format is concatenate"
-    },
-    "if": {
-      "$ref": "#/$defs/wrangles/commonProperties/if"
-    },
-    "where": {
-      "$ref": "#/$defs/wrangles/commonProperties/where"
-    },
-    "where_params": {
-      "$ref": "#/$defs/wrangles/commonProperties/where_params"
-    }
-  },
-  "$ref": "#/$defs/misc/unit_entity_map"
-}
-```
-
-</details>
-
 ## Examples
 
 ```yaml
@@ -256,6 +134,128 @@ _No sample available._
 
 Required follows the recipe schema. Default records the Python argument default;
 a schema may require an argument even when Python provides a default.
+
+</details>
+
+<details className="ww-field-disclosure">
+
+<summary>JSON schema</summary>
+
+Schema source: upstream-docstring. Conditional and cross-parameter
+rules below apply in addition to the parameter table. References resolve against
+the [complete recipe schema](/schemas/recipes/registry/schema.json).
+
+
+
+```json
+{
+  "type": "object",
+  "catalog_id": "22",
+  "status": "active",
+  "description": "Extract numeric attributes from the input such as weights or lengths. Requires WrangleWorks Account.",
+  "required": [
+    "input",
+    "output"
+  ],
+  "properties": {
+    "input": {
+      "type": [
+        "string",
+        "integer",
+        "array"
+      ],
+      "description": "Name of the input column."
+    },
+    "output": {
+      "type": [
+        "string",
+        "array"
+      ],
+      "description": "Name of the output column."
+    },
+    "attribute_type": {
+      "type": "string",
+      "description": "Request only a specific type of attribute",
+      "enum": [
+        "angle",
+        "area",
+        "capacitance",
+        "charge",
+        "current",
+        "data transfer rate",
+        "electrical conductance",
+        "electrical resistance",
+        "energy",
+        "force",
+        "frequency",
+        "inductance",
+        "instance frequency",
+        "length",
+        "luminous flux",
+        "weight",
+        "power",
+        "pressure",
+        "speed",
+        "velocity",
+        "temperature",
+        "time",
+        "voltage",
+        "volume",
+        "volumetric flow"
+      ]
+    },
+    "responseContent": {
+      "type": "string",
+      "description": "span - returns the text found. object - returns an object with the value and unit",
+      "enum": [
+        "span",
+        "object"
+      ]
+    },
+    "bound": {
+      "type": "string",
+      "description": "When returning an object, if the input is a range (e.g. 10-20mm) set the value to return. min, mid or max. Default mid.",
+      "enum": [
+        "min",
+        "mid",
+        "max"
+      ]
+    },
+    "desired_unit": {
+      "type": "string",
+      "description": "Convert the extracted unit to the desired unit"
+    },
+    "first_element": {
+      "type": "boolean",
+      "description": "Get the first element from results"
+    },
+    "output_format": {
+      "type": "string",
+      "description": "Format of the extract output",
+      "enum": [
+        "list",
+        "dictionary",
+        "columns",
+        "concatenate"
+      ]
+    },
+    "char": {
+      "type": "string",
+      "description": "Character to use when output_format is concatenate"
+    },
+    "if": {
+      "$ref": "#/$defs/wrangles/commonProperties/if"
+    },
+    "where": {
+      "$ref": "#/$defs/wrangles/commonProperties/where"
+    },
+    "where_params": {
+      "$ref": "#/$defs/wrangles/commonProperties/where_params"
+    }
+  },
+  "$ref": "#/$defs/misc/unit_entity_map"
+}
+```
 
 </details>
 

@@ -14,58 +14,6 @@ import CopyableCode from '@site/src/components/CopyableCode';
 
 Select the first option if it exceeds a given threshold, else the second option.
 
-<details className="ww-field-disclosure">
-
-<summary>Complete configuration schema</summary>
-
-Schema source: upstream-docstring. Conditional and cross-parameter
-rules below apply in addition to the parameter table. References resolve against
-the [complete recipe schema](/schemas/recipes/registry/schema.json).
-
-
-
-```json
-{
-  "type": "object",
-  "catalog_id": "62",
-  "status": "active",
-  "description": "Select the first option if it exceeds a given threshold, else the second option.",
-  "additionalProperties": false,
-  "required": [
-    "input",
-    "output",
-    "threshold"
-  ],
-  "properties": {
-    "input": {
-      "type": "array",
-      "description": "List of the input columns to select from"
-    },
-    "output": {
-      "type": "string",
-      "description": "Name of the output column"
-    },
-    "threshold": {
-      "type": "number",
-      "description": "Threshold above which to choose the first option, otherwise the second",
-      "minimum": 0,
-      "maximum": 1
-    },
-    "if": {
-      "$ref": "#/$defs/wrangles/commonProperties/if"
-    },
-    "where": {
-      "$ref": "#/$defs/wrangles/commonProperties/where"
-    },
-    "where_params": {
-      "$ref": "#/$defs/wrangles/commonProperties/where_params"
-    }
-  }
-}
-```
-
-</details>
-
 ## Examples
 
 ```yaml
@@ -120,6 +68,58 @@ wrangles:
 
 Required follows the recipe schema. Default records the Python argument default;
 a schema may require an argument even when Python provides a default.
+
+</details>
+
+<details className="ww-field-disclosure">
+
+<summary>JSON schema</summary>
+
+Schema source: upstream-docstring. Conditional and cross-parameter
+rules below apply in addition to the parameter table. References resolve against
+the [complete recipe schema](/schemas/recipes/registry/schema.json).
+
+
+
+```json
+{
+  "type": "object",
+  "catalog_id": "62",
+  "status": "active",
+  "description": "Select the first option if it exceeds a given threshold, else the second option.",
+  "additionalProperties": false,
+  "required": [
+    "input",
+    "output",
+    "threshold"
+  ],
+  "properties": {
+    "input": {
+      "type": "array",
+      "description": "List of the input columns to select from"
+    },
+    "output": {
+      "type": "string",
+      "description": "Name of the output column"
+    },
+    "threshold": {
+      "type": "number",
+      "description": "Threshold above which to choose the first option, otherwise the second",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "if": {
+      "$ref": "#/$defs/wrangles/commonProperties/if"
+    },
+    "where": {
+      "$ref": "#/$defs/wrangles/commonProperties/where"
+    },
+    "where_params": {
+      "$ref": "#/$defs/wrangles/commonProperties/where_params"
+    }
+  }
+}
+```
 
 </details>
 

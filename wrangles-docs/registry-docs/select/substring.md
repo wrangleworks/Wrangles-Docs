@@ -14,69 +14,6 @@ import CopyableCode from '@site/src/components/CopyableCode';
 
 Return characters from the middle of text.
 
-<details className="ww-field-disclosure">
-
-<summary>Complete configuration schema</summary>
-
-Schema source: upstream-docstring. Conditional and cross-parameter
-rules below apply in addition to the parameter table. References resolve against
-the [complete recipe schema](/schemas/recipes/registry/schema.json).
-
-
-
-```json
-{
-  "type": "object",
-  "catalog_id": "60",
-  "status": "active",
-  "description": "Return characters from the middle of text.",
-  "additionalProperties": false,
-  "required": [
-    "input",
-    "start",
-    "length"
-  ],
-  "properties": {
-    "input": {
-      "type": [
-        "string",
-        "integer",
-        "array"
-      ],
-      "description": "Name of the column(s) to edit"
-    },
-    "output": {
-      "type": [
-        "string",
-        "array"
-      ],
-      "description": "Name of the output column(s)"
-    },
-    "start": {
-      "type": "integer",
-      "description": "The position of the first character to select.\nIf ommited will start from the beginning and length must \nbe provided.\n",
-      "minimum": 1
-    },
-    "length": {
-      "type": "integer",
-      "description": "The length of the string to select. If ommited\nwill select to the end of the string and start must be provided.\n",
-      "minimum": 1
-    },
-    "if": {
-      "$ref": "#/$defs/wrangles/commonProperties/if"
-    },
-    "where": {
-      "$ref": "#/$defs/wrangles/commonProperties/where"
-    },
-    "where_params": {
-      "$ref": "#/$defs/wrangles/commonProperties/where_params"
-    }
-  }
-}
-```
-
-</details>
-
 ## Examples
 
 ```yaml
@@ -202,6 +139,69 @@ wrangles:
 
 Required follows the recipe schema. Default records the Python argument default;
 a schema may require an argument even when Python provides a default.
+
+</details>
+
+<details className="ww-field-disclosure">
+
+<summary>JSON schema</summary>
+
+Schema source: upstream-docstring. Conditional and cross-parameter
+rules below apply in addition to the parameter table. References resolve against
+the [complete recipe schema](/schemas/recipes/registry/schema.json).
+
+
+
+```json
+{
+  "type": "object",
+  "catalog_id": "60",
+  "status": "active",
+  "description": "Return characters from the middle of text.",
+  "additionalProperties": false,
+  "required": [
+    "input",
+    "start",
+    "length"
+  ],
+  "properties": {
+    "input": {
+      "type": [
+        "string",
+        "integer",
+        "array"
+      ],
+      "description": "Name of the column(s) to edit"
+    },
+    "output": {
+      "type": [
+        "string",
+        "array"
+      ],
+      "description": "Name of the output column(s)"
+    },
+    "start": {
+      "type": "integer",
+      "description": "The position of the first character to select.\nIf ommited will start from the beginning and length must \nbe provided.\n",
+      "minimum": 1
+    },
+    "length": {
+      "type": "integer",
+      "description": "The length of the string to select. If ommited\nwill select to the end of the string and start must be provided.\n",
+      "minimum": 1
+    },
+    "if": {
+      "$ref": "#/$defs/wrangles/commonProperties/if"
+    },
+    "where": {
+      "$ref": "#/$defs/wrangles/commonProperties/where"
+    },
+    "where_params": {
+      "$ref": "#/$defs/wrangles/commonProperties/where_params"
+    }
+  }
+}
+```
 
 </details>
 
